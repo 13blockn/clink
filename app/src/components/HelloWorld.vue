@@ -1,13 +1,25 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import axios from 'axios'
 
 defineProps<{ msg: string }>()
 
 const count = ref(0)
+const message = ref('Loading')
+
+// TODO: Add environment variables
+onMounted(async () => {
+  try {
+    const response = await axios.get('http://localhost:3000')
+    message.value = response.data
+  } catch (error) {
+    console.error('Error fetching data:', error)
+  }
+})
 </script>
 
 <template>
-  <h1>{{ msg }}</h1>
+  <h1>{{ message }}</h1>
 
   <div class="card">
     <button type="button" @click="count++">count is {{ count }}</button>
