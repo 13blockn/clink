@@ -1,9 +1,14 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { MenuModule } from './db/menu.module';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [],
+  imports: [MenuModule,
+    ConfigModule.forRoot(), // Load environment variables from .env file
+    MongooseModule.forRoot(process.env.CONNECTION_STRING)],
   controllers: [AppController],
   providers: [AppService],
 })
