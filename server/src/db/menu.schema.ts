@@ -25,7 +25,7 @@ export class MenuItem {
 }
 
 
-@Schema()
+@Schema({ collection: 'menus' })
 export class Menu {
   @Prop({ type: [MenuItem], required: true })
   menu_items: MenuItem[];
