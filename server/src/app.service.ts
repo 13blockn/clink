@@ -11,6 +11,8 @@ export class AppService {
   }
 
   async getHello(): Promise<string> {
-    return 'Hello World!';
+    //const menu = await this.getMenu();
+    //console.log(menu);
+    return 'Welcome to Clink!';
   }
 }
