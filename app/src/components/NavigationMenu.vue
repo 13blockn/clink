@@ -1,9 +1,7 @@
-
 <script lang="ts">
 export default {
-  name: 'NavigationMenu',
+  name: "NavigationMenu",
 };
-
 </script>
 <template>
   <nav class="navbar">

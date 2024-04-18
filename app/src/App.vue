@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NavigationMenu from './components/NavigationMenu.vue';
+import NavigationMenu from "./components/NavigationMenu.vue";
 </script>
 
 <template>
@@ -7,5 +7,4 @@ import NavigationMenu from './components/NavigationMenu.vue';
   <NavigationMenu></NavigationMenu>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>
