@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
+import { Menu } from './db/menu.schema';
 
 @Controller()
 export class AppController {
@@ -8,5 +9,10 @@ export class AppController {
   @Get()
   async getHello(): Promise<string> {
     return await this.appService.getHello();
+  }
+
+  @Get('/restaurants')
+  async getRestaurants(): Promise<Menu> {
+    return await this.appService.getMenu();
   }
 }

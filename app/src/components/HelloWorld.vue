@@ -7,7 +7,7 @@ const message = ref("Loading");
 // TODO: Add environment variables
 onMounted(async () => {
   try {
-    const response = await axios.get("http://localhost:3000");
+    const response = await axios.get(import.meta.env.VITE_SERVICE_URL);
     message.value = response.data;
   } catch (error) {
     console.error("Error fetching data:", error);
