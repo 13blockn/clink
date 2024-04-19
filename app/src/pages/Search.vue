@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
 
 const restaurant = ref("");
-const map = ref<google.maps.Map | null>(null);
+const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
 
 const loader = new Loader({
@@ -26,11 +26,6 @@ onMounted(async () => {
     const { Map } = (await loader.importLibrary(
       "maps",
     )) as google.maps.MapsLibrary;
-
-    const response = await axios.get(
-      `${import.meta.env.VITE_SERVICE_URL}/restaurants`,
-    );
-    restaurant.value = response.data.name;
 
     // Once both libraries are loaded, create the map
     map.value = new Map(document.getElementById("map"), mapOptions);
@@ -74,23 +69,21 @@ const search = async () => {
           const place = results[0];
           console.log(place);
 
-          // Create a marker for the restaurant
+          map.value.setCenter(place.geometry.location);
+
           const marker = new AdvancedMarkerElement({
             position: place.geometry.location,
             map: map.value,
-            title: place.name,
+            title: place.name!,
           });
 
           const infoWindow = new google.maps.InfoWindow({
             content: `<div>${place.name}</div>`,
           });
 
-          // Show the info window when the marker is clicked
           marker.addListener("click", () => {
             infoWindow.open(map.value, marker);
           });
-
-          map.value.setCenter(place.geometry.location);
         } else {
           console.error("Error fetching restaurant information:", status);
         }
@@ -100,8 +93,6 @@ const search = async () => {
     console.error("Failed to load Google Maps:", error);
   }
 };
-
-//export { query, search };
 </script>
 
 <template>
