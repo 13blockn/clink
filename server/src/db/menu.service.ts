@@ -12,4 +12,8 @@ export class MenuService {
   async findOne(): Promise<Menu> {
     return this.menuModel.findOne().exec();
   }
+
+  async getMenusByName(name: string): Promise<Menu[]> {
+    return this.menuModel.find({ name: { $regex: name, $options: 'i' } }).exec();
+  }
 }

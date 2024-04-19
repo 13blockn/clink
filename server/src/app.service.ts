@@ -15,4 +15,8 @@ export class AppService {
     //console.log(menu);
     return 'Welcome to Clink!';
   }
+
+  async getMenusByName(name: string): Promise<Menu[]> {
+    return await this.menuService.getMenusByName(name);
+  }
 }

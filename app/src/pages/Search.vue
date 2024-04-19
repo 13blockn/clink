@@ -3,7 +3,7 @@ import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
 
-const restaurant = ref("");
+const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
 
@@ -53,6 +53,12 @@ const search = async () => {
       "places",
     )) as google.maps.PlacesLibrary;
 
+    // TODO: Create shared types package for APIs
+    const response = await axios.get(
+      `${import.meta.env.VITE_SERVICE_URL}/menus?name=${query.value}`,
+    );
+    restaurant_menu.value = response.data[0].menu_items;
+
     const request = {
       query: query.value,
       fields: ["name", "geometry"],
@@ -77,8 +83,12 @@ const search = async () => {
             title: place.name!,
           });
 
+          const menuItemsString = restaurant_menu.value
+            .map((item) => `- ${item.name}`)
+            .join("\n");
+          // If I want to have more control over the overlay, use Popup https://developers.google.com/maps/documentation/javascript/examples/overlay-popup
           const infoWindow = new google.maps.InfoWindow({
-            content: `<div>${place.name}</div>`,
+            content: `<div style="color: black;">${menuItemsString}</div>`,
           });
 
           marker.addListener("click", () => {
