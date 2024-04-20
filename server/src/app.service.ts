@@ -28,6 +28,14 @@ export class AppService {
     return await this.menuService.getCocktails(liquor);
   }
 
+  async getRestaurantDetails(id: string): Promise<MenuShared> {
+    // TODO: Add integration with google places API for more enriched data
+    const clinkDetails = await this.menuService.getRestaurant(id);
+
+    console.log(clinkDetails);
+    return clinkDetails;
+  }
+
   // Eventually use LLM to more flexibly process the input
   /*
   private async inerpretQuery(query: string): Promise<string[]> {

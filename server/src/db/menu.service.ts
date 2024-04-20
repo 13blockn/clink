@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { Menu, MenuDocument } from './menu.schema';
 import { MenuItemShared, MenuItemWithRestaurantShared, MenuShared } from '../../../shared/types';
 
@@ -29,5 +29,21 @@ export class MenuService {
     });
 
     return results;
+  }
+
+  // TODO: Failing to query by ID, even when directly retrieved from the object
+  async getRestaurant(id: string): Promise<MenuShared | null> {
+    try {
+      //const newId = (await this.findOne())._id;
+      //console.log(newId);
+      //const object_id = Types.ObjectId.createFromHexString(newId);
+      const menu = await this.menuModel.findById(id).exec();
+      //const menu = await this.menuModel.findOne({ _id: object_id }).exec();
+      console.log(`Found menu ${JSON.stringify(menu)}`);
+      return menu;
+    } catch (error) {
+      console.error('Error fetching restaurant details:', error);
+      return null;
+    }
   }
 }

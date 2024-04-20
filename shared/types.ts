@@ -8,6 +8,7 @@ export type MenuItemShared = {
 }
 
 export type MenuShared = {
+  _id: string;
   menu_items: MenuItemShared[];
   url: string;
   name: string;

@@ -44,6 +44,9 @@ export class MenuItem {
 
 @Schema({ collection: 'menus' })
 export class Menu {
+  @Prop({ required: true })
+  _id: string;
+
   @Prop({ type: [MenuItem], required: true })
   menu_items: MenuItem[];
 
