@@ -20,6 +20,7 @@ const loader = new Loader({
   libraries: ["places", "maps", "marker"], // This can't dynamically change, import all necessary libraries once at runtime
 });
 
+let markers: any[] = [];
 onMounted(async () => {
   try {
     const mapOptions = {
@@ -122,6 +123,8 @@ const searchDrinks = async () => {
     return;
   }
 
+  clearMarkers();
+
   try {
     const { AdvancedMarkerElement } = (await loader.importLibrary(
       "marker",
@@ -173,6 +176,7 @@ const searchDrinks = async () => {
               console.log(`Clicked on ${JSON.stringify(menuItem)}`);
               selectedMenuItem.value = menuItem;
             });
+            markers.push(marker);
           } else {
             console.error("Error fetching restaurant information:", status);
           }
@@ -182,6 +186,14 @@ const searchDrinks = async () => {
   } catch (error) {
     console.error("Failed to load Google Maps:", error);
   }
+};
+
+const clearMarkers = () => {
+  markers.forEach((marker) => {
+    marker.setMap(null);
+  });
+
+  markers = [];
 };
 </script>
 
