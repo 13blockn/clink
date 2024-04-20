@@ -167,7 +167,6 @@ const searchDrinks = async () => {
             });
 
             marker.addListener("click", () => {
-              console.log(`Clicked on ${JSON.stringify(menuItem)}`);
               selectedMenuItem.value = menuItem;
             });
             markers.push(marker);

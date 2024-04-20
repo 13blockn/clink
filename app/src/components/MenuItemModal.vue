@@ -6,8 +6,8 @@
       <h2>{{ menuItem.restaurant }}</h2>
       <div v-for="item in menuItem.menuItems" :key="item.name">
         <h3>{{ item.name }}</h3>
-        <p>Description: {{ item.description }}</p>
-        <p>Cost: {{ item.cost }}</p>
+        <p>{{ item.description }}</p>
+        <p>Price: ${{ item.cost }}</p>
       </div>
     </div>
   </div>
@@ -44,12 +44,15 @@ export default {
   width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, 0.5);
+  color: black; /* My computer/chrome's night mode messes up background color so the text becomes invisible */
 }
 
 .modal-content {
   background-color: white;
   padding: 20px;
   border-radius: 8px;
+  overflow: auto;
+  max-height: 400px;
 }
 
 .close {

@@ -21,7 +21,6 @@ export class MenuService {
   async getCocktails(liquor: string): Promise<MenuItemWithRestaurantShared[]> {
     const menus = await this.menuModel.find().exec();
 
-    // This now fails, I'm guessing it has to do with the typing?
     const results = menus.map((menu: MenuShared) => ({
       menuItems: menu.menu_items.filter((menuItem) => menuItem.liquor.includes(liquor)),
       restaurant: menu.name,
