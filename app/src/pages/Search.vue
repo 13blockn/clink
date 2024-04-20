@@ -4,7 +4,6 @@ import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
 import MenuItemModal from "../components/MenuItemModal.vue";
 import {
-  MenuShared,
   MenuItemWithRestaurantShared,
 } from "../../../shared/types";
 
@@ -139,14 +138,9 @@ const searchDrinks = async () => {
     );
 
     let count = 0;
-    const uniqueRestaurants = new Set<string>();
     for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
-      if (uniqueRestaurants.has(menuItem.restaurant)) {
-        continue;
-      } else {
-        uniqueRestaurants.add(menuItem.restaurant);
-        count++;
-      }
+      count++;
+      console.log(menuItem);
       if (count > 5) {
         // Limit to 5 restaurants
         break;

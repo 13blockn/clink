@@ -17,6 +17,6 @@ export type MenuShared = {
 }
 
 export type MenuItemWithRestaurantShared = {
-  menuItem: MenuItemShared;
+  menuItems: MenuItemShared[];
   restaurant: string;
 }
