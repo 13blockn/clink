@@ -1,0 +1,22 @@
+export type MenuItemShared = {
+  name: string;
+  description: string;
+  cost: string;
+  liquor: string[];
+  beverageType: string[];
+  cocktailCategory?: string;
+}
+
+export type MenuShared = {
+  menu_items: MenuItemShared[];
+  url: string;
+  name: string;
+  model: string;
+  preProcessorType?: string;
+  prePreprocessorDescriptor?: string;
+}
+
+export type MenuItemWithRestaurantShared = {
+  menuItem: MenuItemShared;
+  restaurant: string;
+}

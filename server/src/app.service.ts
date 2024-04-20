@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { MenuService } from './db/menu.service';
-import { Menu, MenuItemWithRestaurant } from './db/menu.schema';
+import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
 import OpenAI from 'openai';
 import { LiquorType } from './types/liquors';
 
@@ -8,7 +8,7 @@ import { LiquorType } from './types/liquors';
 export class AppService {
   constructor(private readonly menuService: MenuService) {}
 
-  async getMenu(): Promise<Menu> {
+  async getMenu(): Promise<MenuShared> {
     return this.menuService.findOne();
   }
 
@@ -18,14 +18,14 @@ export class AppService {
     return 'Welcome to Clink!';
   }
 
-  async getMenusByName(name: string): Promise<Menu[]> {
+  async getMenusByName(name: string): Promise<MenuShared[]> {
     return await this.menuService.getMenusByName(name);
   }
 
   // Start simple. Assume liquor input, return resturants that have said liquor + the specific drinks of that liquor type
   async getRestaurantsByQuery(
     query: string,
-  ): Promise<MenuItemWithRestaurant[]> {
+  ): Promise<MenuItemWithRestaurantShared[]> {
     const liquor: LiquorType = query as LiquorType;
     if (!liquor) {
       throw new Error(`Liquor type not recognized: ${query}`);

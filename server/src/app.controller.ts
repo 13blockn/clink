@@ -1,6 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { AppService } from './app.service';
-import { Menu, MenuItemWithRestaurant } from './db/menu.schema';
+import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
 
 @Controller()
 export class AppController {
@@ -12,13 +12,13 @@ export class AppController {
   }
 
   @Get('/restaurants')
-  async getRestaurants(): Promise<Menu> {
+  async getRestaurants(): Promise<MenuShared> {
     console.log('GetRestaurants');
     return await this.appService.getMenu();
   }
 
   @Get('/menus')
-  async getMenusByName(@Query('name') name: string): Promise<Menu[]> {
+  async getMenusByName(@Query('name') name: string): Promise<MenuShared[]> {
     console.log('GetMenusByName');
     return await this.appService.getMenusByName(name);
   }
@@ -27,7 +27,7 @@ export class AppController {
   @Get('/menus/drink')
   async getMenuItemsByCocktail(
     @Query('drink') query: string,
-  ): Promise<MenuItemWithRestaurant[]> {
+  ): Promise<MenuItemWithRestaurantShared[]> {
     console.log('GetMenuItemsByCocktail');
     return await this.appService.getRestaurantsByQuery(query);
   }

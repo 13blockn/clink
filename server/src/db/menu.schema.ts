@@ -2,10 +2,6 @@ import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
 export type MenuDocument = Menu & Document;
-export type MenuItemWithRestaurant = {
-  menuItem: MenuItem;
-  restaurant: string;
-};
 
 @Schema()
 export class MenuItem {
@@ -42,7 +38,7 @@ export class MenuItem {
   @Prop({ type: [String], enum: ['cocktail', 'beer', 'wine', 'non-alcoholic'] })
   beverageType: string[];
 
-  @Prop()
+  @Prop({ required: false })
   cocktailCategory: string;
 }
 
