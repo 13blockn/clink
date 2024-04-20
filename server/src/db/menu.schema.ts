@@ -2,6 +2,10 @@ import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
 export type MenuDocument = Menu & Document;
+export type MenuItemWithRestaurant = {
+  menuItem: MenuItem;
+  restaurant: string;
+};
 
 @Schema()
 export class MenuItem {
@@ -14,7 +18,25 @@ export class MenuItem {
   @Prop({ required: true })
   cost: string;
 
-  @Prop({ type: [String], enum: ['vodka', 'tequila', 'rum', 'gin', 'whiskey', 'sake', 'wine', 'beer', 'cognac', 'cider', 'prosecco', 'liqueur', 'champagne', 'sparkling wine'] })
+  @Prop({
+    type: [String],
+    enum: [
+      'vodka',
+      'tequila',
+      'rum',
+      'gin',
+      'whiskey',
+      'sake',
+      'wine',
+      'beer',
+      'cognac',
+      'cider',
+      'prosecco',
+      'liqueur',
+      'champagne',
+      'sparkling wine',
+    ],
+  })
   liquor: string[];
 
   @Prop({ type: [String], enum: ['cocktail', 'beer', 'wine', 'non-alcoholic'] })
@@ -23,7 +45,6 @@ export class MenuItem {
   @Prop()
   cocktailCategory: string;
 }
-
 
 @Schema({ collection: 'menus' })
 export class Menu {
@@ -36,7 +57,7 @@ export class Menu {
   @Prop({ required: true })
   name: string;
 
-  @Prop({ required: true})
+  @Prop({ required: true })
   model: string;
 
   @Prop({ name: 'pre-processor-type' })

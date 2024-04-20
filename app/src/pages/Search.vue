@@ -2,10 +2,13 @@
 import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
+import MenuItemModal from "../components/MenuItemModal.vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
+const queryDrink = ref("");
+const selectedMenuItem = ref(null); // MenuItem
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -103,18 +106,104 @@ const search = async () => {
     console.error("Failed to load Google Maps:", error);
   }
 };
+
+const searchDrinks = async () => {
+  if (!queryDrink.value) {
+    console.error("Please enter a restaurant name");
+    return;
+  }
+
+  if (!loader || !map.value) {
+    console.error("Google Maps loader not provided");
+    return;
+  }
+
+  try {
+    const { AdvancedMarkerElement } = (await loader.importLibrary(
+      "marker",
+    )) as google.maps.MarkerLibrary;
+    const { PlacesService } = (await loader.importLibrary(
+      "places",
+    )) as google.maps.PlacesLibrary;
+
+    // TODO: Create shared types package for APIs
+    const response = await axios.get(
+      `${import.meta.env.VITE_SERVICE_URL}/menus/drink?drink=${queryDrink.value}`,
+    );
+
+    let count = 0;
+    const uniqueRestaurants = new Set<string>();
+    for (const menuItem of response.data) {
+      if (uniqueRestaurants.has(menuItem.restaurant)) {
+        continue;
+      } else {
+        uniqueRestaurants.add(menuItem.restaurant);
+        count++;
+      }
+      if (count > 5) {
+        // Limit to 5 restaurants
+        break;
+      }
+      const request = {
+        query: menuItem.restaurant,
+        fields: ["name", "geometry"],
+      };
+
+      const service = new PlacesService(map.value);
+      service.findPlaceFromQuery(
+        request,
+        (
+          results: google.maps.places.PlaceResult[] | null,
+          status: google.maps.places.PlacesServiceStatus,
+        ) => {
+          if (status === google.maps.places.PlacesServiceStatus.OK) {
+            const place = results[0];
+
+            const marker = new AdvancedMarkerElement({
+              position: place.geometry.location,
+              map: map.value,
+              title: place.name!,
+            });
+
+            marker.addListener("click", () => {
+              console.log(`Clicked on ${JSON.stringify(menuItem)}`);
+              selectedMenuItem.value = menuItem;
+            });
+          } else {
+            console.error("Error fetching restaurant information:", status);
+          }
+        },
+      );
+    }
+  } catch (error) {
+    console.error("Failed to load Google Maps:", error);
+  }
+};
 </script>
 
 <template>
   <div class="search-container">
-    <h1>This is the Search Page</h1>
+    <h1>Your Favorite Drink Awaits</h1>
     <div class="search-input">
       <input type="text" v-model="query" placeholder="Enter restaurant name" />
-      <button @click="search">Search</button>
+      <button @click="search">Search Restaurants</button>
+    </div>
+    <div class="search-cocktail-input">
+      <input
+        type="text"
+        v-model="queryDrink"
+        placeholder="Enter restaurant name"
+      />
+      <button @click="searchDrinks">Search By Drink</button>
     </div>
     <div class="map-container">
       <div id="map"></div>
     </div>
+    <menu-item-modal
+      v-if="selectedMenuItem"
+      :menu-item="selectedMenuItem"
+      @close="selectedMenuItem = null"
+    />
   </div>
 </template>
 
