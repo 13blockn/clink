@@ -3,12 +3,16 @@ import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
 import MenuItemModal from "../components/MenuItemModal.vue";
+import {
+  MenuShared,
+  MenuItemWithRestaurantShared,
+} from "../../../shared/types";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
 const queryDrink = ref("");
-const selectedMenuItem = ref(null); // MenuItem
+const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null); // MenuItem
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -133,7 +137,7 @@ const searchDrinks = async () => {
 
     let count = 0;
     const uniqueRestaurants = new Set<string>();
-    for (const menuItem of response.data) {
+    for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
       if (uniqueRestaurants.has(menuItem.restaurant)) {
         continue;
       } else {
