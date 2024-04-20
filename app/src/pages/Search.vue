@@ -3,9 +3,7 @@ import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
 import MenuItemModal from "../components/MenuItemModal.vue";
-import {
-  MenuItemWithRestaurantShared,
-} from "../../../shared/types";
+import { MenuItemWithRestaurantShared } from "../../../shared/types";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
@@ -22,10 +20,20 @@ const loader = new Loader({
 let markers: any[] = [];
 onMounted(async () => {
   try {
+    // Styles doesn't work here, need to set up in cloud console. I need a map ID to show markers.
+    // Google Maps JavaScript API: A Map's styles property cannot be set when a mapId is present. When a mapId is present, Map styles are controlled via the cloud console.
+    // Please see documentation at https://developers.google.com/maps/documentation/javascript/styling#cloud_tooling
     const mapOptions = {
       center: { lat: 41.92717361450195, lng: -87.6483383178711 },
       zoom: 14,
       mapId: "DEMO_MAP_ID",
+      styles: [
+        {
+          featureType: "poi",
+          elementType: "labels",
+          stylers: [{ visibility: "off" }],
+        },
+      ],
     };
 
     // TODO: The second import load causes an unecessary load
@@ -141,8 +149,8 @@ const searchDrinks = async () => {
     for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
       count++;
       console.log(menuItem);
-      if (count > 5) {
-        // Limit to 5 restaurants
+      if (count > 9) {
+        // Limit to 10 restaurants
         break;
       }
       const request = {

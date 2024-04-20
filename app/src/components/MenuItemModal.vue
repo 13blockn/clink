@@ -4,6 +4,7 @@
     <div class="modal-content" @click.stop>
       <span class="close" @click="closeModal">&times;</span>
       <h2>{{ menuItem.restaurant }}</h2>
+      <button @click="viewRestaurant">View Restaurant</button>
       <div v-for="item in menuItem.menuItems" :key="item.name">
         <h3>{{ item.name }}</h3>
         <p>{{ item.description }}</p>
@@ -25,8 +26,11 @@ export default {
   },
   methods: {
     closeModal() {
-      // Emit an event to close the modal
       this.$emit("close");
+    },
+    viewRestaurant() {
+      // Navigate to the RestaurantView page
+      this.$router.push({ name: "RestaurantView" });
     },
   },
 };
