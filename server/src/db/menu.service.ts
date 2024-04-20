@@ -8,7 +8,7 @@ import { MenuItemShared, MenuItemWithRestaurantShared, MenuShared } from '../../
 export class MenuService {
   constructor(@InjectModel(Menu.name) private menuModel: Model<MenuDocument>) {}
 
-  async findOne(): Promise<Menu> {
+  async findOne(): Promise<MenuShared> {
     return this.menuModel.findOne().exec();
   }
 
@@ -32,15 +32,17 @@ export class MenuService {
   }
 
   // TODO: Failing to query by ID, even when directly retrieved from the object
+  // https://stackoverflow.com/questions/52147649/mongoose-findbyid-return-null
   async getRestaurant(id: string): Promise<MenuShared | null> {
     try {
-      //const newId = (await this.findOne())._id;
-      //console.log(newId);
+      const newId = (await this.findOne())._id;
+      console.log(newId);
       //const object_id = Types.ObjectId.createFromHexString(newId);
-      const menu = await this.menuModel.findById(id).exec();
-      //const menu = await this.menuModel.findOne({ _id: object_id }).exec();
-      console.log(`Found menu ${JSON.stringify(menu)}`);
-      return menu;
+      //const menu = await this.menuModel.findById(id).exec();
+      const menu_via_findOne = await this.menuModel.findOne({ _id: newId[0]}).exec(); // This one works
+      //const menu = await this.menuModel.findOne({ _id: newId }).exec();
+      console.log(`Found menu via find one ${JSON.stringify(menu_via_findOne)}`);
+      return menu_via_findOne;
     } catch (error) {
       console.error('Error fetching restaurant details:', error);
       return null;

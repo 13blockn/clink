@@ -1,5 +1,5 @@
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Document, ObjectId, Types } from 'mongoose';
 
 export type MenuDocument = Menu & Document;
 
@@ -44,8 +44,8 @@ export class MenuItem {
 
 @Schema({ collection: 'menus' })
 export class Menu {
-  @Prop({ required: true })
-  _id: string;
+  @Prop({ type: [Types.ObjectId], required: true })
+  _id: Types.ObjectId;
 
   @Prop({ type: [MenuItem], required: true })
   menu_items: MenuItem[];
