@@ -6,11 +6,6 @@ import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get()
-  async getHello(): Promise<string> {
-    return await this.appService.getHello();
-  }
-
   @Get('/restaurants')
   async getRestaurants(): Promise<MenuShared> {
     console.log('GetRestaurants');

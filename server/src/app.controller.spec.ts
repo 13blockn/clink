@@ -16,7 +16,8 @@ describe('AppController', () => {
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+      // This will fail because resposne is not mocked out
+      expect(appController.getRestaurants()).toBe('Hello World!');
     });
   });
 });

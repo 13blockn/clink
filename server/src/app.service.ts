@@ -12,10 +12,6 @@ export class AppService {
     return this.menuService.findOne();
   }
 
-  async getHello(): Promise<string> {
-    return 'Welcome to Clink!';
-  }
-
   async getMenusByName(name: string): Promise<MenuShared[]> {
     return await this.menuService.getMenusByName(name);
   }
