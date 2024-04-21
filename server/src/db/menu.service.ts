@@ -44,7 +44,7 @@ export class MenuService {
     try {
       const object_id = Types.ObjectId.createFromHexString(id);
       const menu = await this.menuModel.findById(object_id).exec();
-      return menu;
+      return menu.toObject();
     } catch (error) {
       console.error('Error fetching restaurant details:', error);
       return null;

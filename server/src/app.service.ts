@@ -35,7 +35,6 @@ export class AppService {
   }
 
   async getRestaurantDetails(id: string): Promise<RestuarantDetailsDto> {
-    // TODO: Add integration with google places API for more enriched data
     const clinkDetails = await this.menuService.getRestaurant(id);
     const client = new Client({ axiosInstance: googleAxiosInstance });
 
@@ -48,20 +47,7 @@ export class AppService {
           fields: ['place_id'],
         },
       });
-      /**
-       * Example response, will need to use details API for more info, it would be best to maintain some sort of map between mongoDB ID and place_id.
-       * {
-  candidates: [
-    {
-      formatted_address: '435 N Clark St, Chicago, IL 60654, United States',
-      name: 'Three Dots and a Dash',
-      place_id: 'ChIJiX4KgLEsDogR8gugSnSptzY'
-    }
-  ],
-  status: 'OK'
-}
 
-       */
       // TODO: Add some error handling for no candidates found, or more than 1.
       const detailsResponse = await client.placeDetails({
         params: {
@@ -82,7 +68,8 @@ export class AppService {
       // Should include status check before continuing
       const result = detailsResponse.data.result;
 
-      const fullDetails: RestuarantDetailsDto = {
+      return {
+        ...clinkDetails,
         googleName: result.name,
         address: result.formatted_address,
         geometry: result.geometry,
@@ -90,10 +77,7 @@ export class AppService {
         openingHours: result.opening_hours,
         googleRating: result.rating,
         googlePhotos: result.photos,
-        ...clinkDetails,
       };
-
-      return fullDetails;
     } catch (err: any) {
       console.log(err);
       throw err;

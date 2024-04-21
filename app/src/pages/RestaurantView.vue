@@ -1,7 +1,8 @@
 <template>
   <div v-if="restaurant" class="restaurant-view">
-    <h1>Restaurant Details</h1>
-    <p>Name: {{ restaurant.name }}</p>
+    <h1> {{  restaurant.googleName }}</h1>
+    <p>Address: {{ restaurant.address }}</p>
+    <a :href="restaurant.website" target="_blank">Website</a>
     <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
       <h2>{{ menuItem.name }}</h2>
       <p>Description: {{ menuItem.description }}</p>
@@ -12,10 +13,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import axios from "axios";
-import { MenuShared } from "../../../shared/types";
+import { RestuarantDetailsDto } from "../../../shared/types";
 import { RouteLocationNormalizedLoaded, useRoute } from "vue-router";
 
-const restaurant = ref<MenuShared | null>(null);
+const restaurant = ref<RestuarantDetailsDto | null>(null);
 
 const fetchRestaurantDetails = async () => {
   const route: RouteLocationNormalizedLoaded = useRoute();
