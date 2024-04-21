@@ -15,7 +15,6 @@
     </div>
     <!-- Dev menu -->
     <div v-if="showDevMenu" class="dev-menu">
-      <!-- Your dev menu content goes here -->
       <CheckboxRoot v-model:checked="llmEnabed" @click="setLlm">
         <CheckboxIndicator class="CheckboxIndicator">
           <Icon icon="radix-icons:check" />
@@ -41,8 +40,9 @@ const toggleDevMenu = () => {
 };
 
 const setLlm = async () => {
+  llmEnabed.value = !llmEnabed.value;
   await axios.patch(`${import.meta.env.VITE_SERVICE_URL}/dev/setLlm`, {
-    enableLlm: true,
+    isEnabled: llmEnabed.value,
   });
 };
 </script>
