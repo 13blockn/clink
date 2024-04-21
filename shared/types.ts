@@ -23,3 +23,13 @@ export type MenuItemWithRestaurantShared = {
   restaurant: string;
   restaurantId: string;
 }
+
+export type RestuarantDetailsDto = MenuShared & {
+  website: string;
+  googleName: string;
+  address: string;
+  geometry: any;
+  openingHours: any;
+  googleRating: any;
+  googlePhotos: any;
+}

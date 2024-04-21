@@ -1,7 +1,11 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { AppService } from './app.service';
-import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
+import {
+  MenuShared,
+  MenuItemWithRestaurantShared,
+  RestuarantDetailsDto,
+} from '../../shared/types';
 
 @Controller()
 export class AppController {
@@ -46,7 +50,9 @@ export class AppController {
     status: 200,
     description: 'Restaurant details. See MenuShared',
   })
-  async getRestaurantDetails(@Param('id') menuId: string): Promise<MenuShared> {
+  async getRestaurantDetails(
+    @Param('id') menuId: string,
+  ): Promise<RestuarantDetailsDto> {
     console.log('GetRestaurantDetails');
     return await this.appService.getRestaurantDetails(menuId);
   }

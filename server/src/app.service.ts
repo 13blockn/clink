@@ -1,9 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { MenuService } from './db/menu.service';
-import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
+import {
+  MenuShared,
+  MenuItemWithRestaurantShared,
+  RestuarantDetailsDto,
+} from '../../shared/types';
 import OpenAI from 'openai';
 import { LiquorType } from './types/liquors';
-import { Client } from '@googlemaps/google-maps-services-js';
+import { Client, PlaceInputType } from '@googlemaps/google-maps-services-js';
 import googleAxiosInstance from './gateways/google.maps.gateway';
 
 @Injectable()
@@ -30,24 +34,70 @@ export class AppService {
     return await this.menuService.getCocktails(liquor);
   }
 
-  async getRestaurantDetails(id: string): Promise<MenuShared> {
+  async getRestaurantDetails(id: string): Promise<RestuarantDetailsDto> {
     // TODO: Add integration with google places API for more enriched data
     const clinkDetails = await this.menuService.getRestaurant(id);
     const client = new Client({ axiosInstance: googleAxiosInstance });
 
     try {
-      const response = await client.elevation({
+      const findPlaceResponse = await client.findPlaceFromText({
         params: {
-          locations: [{ lat: 45, lng: -110 }],
           key: process.env.GOOGLE_MAPS_API_KEY,
+          input: clinkDetails.name,
+          inputtype: PlaceInputType.textQuery,
+          fields: ['place_id'],
         },
       });
-      console.log(response.data.results[0]);
+      /**
+       * Example response, will need to use details API for more info, it would be best to maintain some sort of map between mongoDB ID and place_id.
+       * {
+  candidates: [
+    {
+      formatted_address: '435 N Clark St, Chicago, IL 60654, United States',
+      name: 'Three Dots and a Dash',
+      place_id: 'ChIJiX4KgLEsDogR8gugSnSptzY'
+    }
+  ],
+  status: 'OK'
+}
+
+       */
+      // TODO: Add some error handling for no candidates found, or more than 1.
+      const detailsResponse = await client.placeDetails({
+        params: {
+          place_id: findPlaceResponse.data.candidates[0].place_id,
+          key: process.env.GOOGLE_MAPS_API_KEY,
+          fields: [
+            'name',
+            'formatted_address',
+            'geometry',
+            'website',
+            'opening_hours',
+            'rating',
+            'photos',
+          ],
+        },
+      });
+
+      // Should include status check before continuing
+      const result = detailsResponse.data.result;
+
+      const fullDetails: RestuarantDetailsDto = {
+        googleName: result.name,
+        address: result.formatted_address,
+        geometry: result.geometry,
+        website: result.website,
+        openingHours: result.opening_hours,
+        googleRating: result.rating,
+        googlePhotos: result.photos,
+        ...clinkDetails,
+      };
+
+      return fullDetails;
     } catch (err: any) {
       console.log(err);
+      throw err;
     }
-
-    return clinkDetails;
   }
 
   // Eventually use LLM to more flexibly process the input
