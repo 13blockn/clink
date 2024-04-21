@@ -11,17 +11,18 @@
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^1.16.6",
+    "@iconify/vue": "^4.1.2",
     "axios": "^1.6.8",
-    "radix-vue": "^1.7.0",
+    "radix-vue": "^1.7.1",
     "vue": "^3.4.19",
     "vue-router": "^4.3.0"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-vue": "^9.25.0",
     "prettier": "^3.2.5",
-    "@vitejs/plugin-vue": "^5.0.4",
     "typescript": "^5.2.2",
     "vite": "^5.1.4",
     "vue-tsc": "^1.8.27"

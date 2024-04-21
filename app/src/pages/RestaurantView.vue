@@ -1,6 +1,6 @@
 <template>
   <div v-if="restaurant" class="restaurant-view">
-    <h1> {{  restaurant.googleName }}</h1>
+    <h1>{{ restaurant.googleName }}</h1>
     <p>Address: {{ restaurant.address }}</p>
     <a :href="restaurant.website" target="_blank">Website</a>
     <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
