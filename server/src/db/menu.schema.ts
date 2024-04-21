@@ -1,10 +1,14 @@
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Document, ObjectId, Types } from 'mongoose';
 
 export type MenuDocument = Menu & Document;
 
 @Schema()
 export class MenuItem {
+  // This might be a little hacky, be wary to use ID much
+  @Prop({ type: Types.ObjectId, required: true })
+  _id: string;
+
   @Prop({ required: true })
   name: string;
 
@@ -44,6 +48,10 @@ export class MenuItem {
 
 @Schema({ collection: 'menus' })
 export class Menu {
+  // This is a BSON representation of a string, but can use it like a string on the .ts code
+  @Prop({ type: Types.ObjectId, required: true })
+  _id: Types.ObjectId;
+
   @Prop({ type: [MenuItem], required: true })
   menu_items: MenuItem[];
 

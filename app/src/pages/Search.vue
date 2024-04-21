@@ -68,7 +68,6 @@ const search = async () => {
       "places",
     )) as google.maps.PlacesLibrary;
 
-    // TODO: Create shared types package for APIs
     const response = await axios.get(
       `${import.meta.env.VITE_SERVICE_URL}/menus?name=${query.value}`,
     );
@@ -148,7 +147,6 @@ const searchDrinks = async () => {
     let count = 0;
     for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
       count++;
-      console.log(menuItem);
       if (count > 9) {
         // Limit to 10 restaurants
         break;

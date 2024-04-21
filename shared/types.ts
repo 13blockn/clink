@@ -1,4 +1,5 @@
 export type MenuItemShared = {
+  _id: string;
   name: string;
   description: string;
   cost: string;
@@ -8,6 +9,7 @@ export type MenuItemShared = {
 }
 
 export type MenuShared = {
+  _id: string;
   menu_items: MenuItemShared[];
   url: string;
   name: string;
@@ -19,4 +21,5 @@ export type MenuShared = {
 export type MenuItemWithRestaurantShared = {
   menuItems: MenuItemShared[];
   restaurant: string;
+  restaurantId: string;
 }
