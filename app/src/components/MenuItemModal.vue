@@ -24,14 +24,9 @@ export default {
       required: true,
     },
   },
-  data() {
-    return {
-      showRestaurantView: false,
-    };
-  },
   methods: {
     closeModal() {
-      this.showRestaurantView = false;
+      this.$emit('close');
     },
     viewRestaurant() {
       this.$router.push({
