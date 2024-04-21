@@ -31,4 +31,5 @@ export class AppController {
   async getRestaurantDetails(@Param('id') menuId: string): Promise<MenuShared> {
     console.log('GetRestaurantDetails');
     return await this.appService.getRestaurantDetails(menuId);
-  }}
+  }
+}

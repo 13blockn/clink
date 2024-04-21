@@ -1,12 +1,7 @@
 <!-- MenuItemModal.vue -->
 <template>
   <div class="modal" @click="closeModal">
-    <RestaurantView
-      :menuItems="menuItem"
-      v-if="showRestaurantView"
-      @close="closeModal"
-    />
-    <div class="modal-content" v-else @click.stop>
+    <div class="modal-content" @click.stop>
       <span class="close" @click="closeModal">&times;</span>
       <h2>{{ menuItem.restaurant }}</h2>
       <button @click="viewRestaurant">View Restaurant</button>
@@ -21,7 +16,6 @@
 
 <script lang="ts">
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
-import RestaurantView from "./RestaurantView.vue";
 
 export default {
   props: {
@@ -29,9 +23,6 @@ export default {
       type: Object as () => MenuItemWithRestaurantShared,
       required: true,
     },
-  },
-  components: {
-    RestaurantView,
   },
   data() {
     return {
@@ -43,7 +34,10 @@ export default {
       this.showRestaurantView = false;
     },
     viewRestaurant() {
-      this.showRestaurantView = true;
+      this.$router.push({
+        name: "RestaurantView",
+        params: { id: this.menuItem.restaurantId },
+      });
     },
   },
 };

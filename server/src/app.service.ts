@@ -32,7 +32,6 @@ export class AppService {
     // TODO: Add integration with google places API for more enriched data
     const clinkDetails = await this.menuService.getRestaurant(id);
 
-    console.log(clinkDetails);
     return clinkDetails;
   }
 
