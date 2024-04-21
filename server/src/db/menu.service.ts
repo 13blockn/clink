@@ -43,7 +43,6 @@ export class MenuService {
   async getRestaurant(id: string): Promise<MenuShared | null> {
     try {
       const object_id = Types.ObjectId.createFromHexString(id);
-      console.log(object_id);
       const menu = await this.menuModel.findById(object_id).exec();
       return menu;
     } catch (error) {

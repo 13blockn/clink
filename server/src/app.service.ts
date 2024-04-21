@@ -3,6 +3,8 @@ import { MenuService } from './db/menu.service';
 import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
 import OpenAI from 'openai';
 import { LiquorType } from './types/liquors';
+import { Client } from '@googlemaps/google-maps-services-js';
+import googleAxiosInstance from './gateways/google.maps.gateway';
 
 @Injectable()
 export class AppService {
@@ -31,6 +33,19 @@ export class AppService {
   async getRestaurantDetails(id: string): Promise<MenuShared> {
     // TODO: Add integration with google places API for more enriched data
     const clinkDetails = await this.menuService.getRestaurant(id);
+    const client = new Client({ axiosInstance: googleAxiosInstance });
+
+    try {
+      const response = await client.elevation({
+        params: {
+          locations: [{ lat: 45, lng: -110 }],
+          key: process.env.GOOGLE_MAPS_API_KEY,
+        },
+      });
+      console.log(response.data.results[0]);
+    } catch (err: any) {
+      console.log(err);
+    }
 
     return clinkDetails;
   }
