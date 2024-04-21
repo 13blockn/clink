@@ -1,4 +1,5 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
+import { ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { AppService } from './app.service';
 import { MenuShared, MenuItemWithRestaurantShared } from '../../shared/types';
 
@@ -7,19 +8,30 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get('/restaurants')
+  @ApiOperation({
+    summary: 'Return one restaurant from the list. Used for proof of concept',
+  })
+  @ApiResponse({ status: 200, description: 'A single menu object' })
   async getRestaurants(): Promise<MenuShared> {
     console.log('GetRestaurants');
     return await this.appService.getMenu();
   }
 
   @Get('/menus')
+  @ApiOperation({ summary: 'Get a single menu via restaurant name' })
+  @ApiResponse({ status: 200, description: 'A single menu object' })
   async getMenusByName(@Query('name') name: string): Promise<MenuShared[]> {
     console.log('GetMenusByName');
     return await this.appService.getMenusByName(name);
   }
 
-  // Start simple. Assume liquor input, return resturants that have said liquor + the specific drinks of that liquor type
   @Get('/menus/drink')
+  @ApiOperation({
+    summary:
+      'Get a list of menus from different restaurants that use the input liquor',
+  })
+  @ApiParam({ name: 'drink', description: 'Cocktail name' })
+  @ApiResponse({ status: 200, description: 'A list of relevant menu subsets' })
   async getMenuItemsByCocktail(
     @Query('drink') query: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
@@ -28,6 +40,12 @@ export class AppController {
   }
 
   @Get('/restaurant/:id')
+  @ApiOperation({ summary: 'Get restaurant details by ID' })
+  @ApiParam({ name: 'id', description: 'Restaurant ID' })
+  @ApiResponse({
+    status: 200,
+    description: 'Restaurant details. See MenuShared',
+  })
   async getRestaurantDetails(@Param('id') menuId: string): Promise<MenuShared> {
     console.log('GetRestaurantDetails');
     return await this.appService.getRestaurantDetails(menuId);

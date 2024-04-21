@@ -5,7 +5,7 @@
       <span class="close" @click="closeModal">&times;</span>
       <h2>{{ menuItem.restaurant }}</h2>
       <button @click="viewRestaurant">View Restaurant</button>
-      <div v-for="item in menuItem.menuItems" :key="item.name">
+      <div v-for="item in menuItem.menuItems" :key="item._id">
         <h3>{{ item.name }}</h3>
         <p>{{ item.description }}</p>
         <p>Price: ${{ item.cost }}</p>
