@@ -22,16 +22,28 @@ export class AppService {
     return await this.menuService.getMenusByName(name);
   }
 
-  // Start simple. Assume liquor input, return resturants that have said liquor + the specific drinks of that liquor type
   async getRestaurantsByQuery(
     query: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
-    const liquor: LiquorType = query as LiquorType;
-    if (!liquor) {
+    // I think it's only matching one LiquorType per input. This was copied pulled from ChatGPT
+    const pattern = new RegExp(
+      Object.values(LiquorType)
+      .map(type => `\\b${type}\\b`)
+      .join('|'),
+      'ig'
+    );
+    const items: MenuItemWithRestaurantShared[] = [];
+    const matches = query.match(pattern);
+    if (!matches) {
       throw new Error(`Liquor type not recognized: ${query}`);
     }
+    for (const match of matches) {
+      const liquor: LiquorType = match as LiquorType;
+      const cocktails: MenuItemWithRestaurantShared[] = await this.menuService.getCocktails(liquor);
+      items.push(...cocktails);
+    }
 
-    return await this.menuService.getCocktails(liquor);
+    return items;
   }
 
   async getRestaurantDetails(id: string): Promise<RestuarantDetailsDto> {

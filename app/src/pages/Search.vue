@@ -207,7 +207,7 @@ const clearMarkers = () => {
       <input
         type="text"
         v-model="queryDrink"
-        placeholder="Enter restaurant name"
+        placeholder="Enter a liquor (i.e. Gin, Vodka, Beer)"
       />
       <button @click="searchDrinks">Search By Drink</button>
     </div>
