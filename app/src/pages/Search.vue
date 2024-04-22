@@ -4,12 +4,14 @@ import { Loader } from "@googlemaps/js-api-loader";
 import axios from "axios";
 import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import SearchResults from "../components/SearchResults.vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
 const queryDrink = ref("");
-const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null); // MenuItem
+const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
+const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -20,20 +22,10 @@ const loader = new Loader({
 let markers: any[] = [];
 onMounted(async () => {
   try {
-    // Styles doesn't work here, need to set up in cloud console. I need a map ID to show markers.
-    // Google Maps JavaScript API: A Map's styles property cannot be set when a mapId is present. When a mapId is present, Map styles are controlled via the cloud console.
-    // Please see documentation at https://developers.google.com/maps/documentation/javascript/styling#cloud_tooling
     const mapOptions = {
       center: { lat: 41.92717361450195, lng: -87.6483383178711 },
       zoom: 14,
-      mapId: "DEMO_MAP_ID",
-      styles: [
-        {
-          featureType: "poi",
-          elementType: "labels",
-          stylers: [{ visibility: "off" }],
-        },
-      ],
+      mapId: "68a6932c070b07d5",
     };
 
     // TODO: The second import load causes an unecessary load
@@ -130,6 +122,7 @@ const searchDrinks = async () => {
   }
 
   clearMarkers();
+  clearSearchResults();
 
   try {
     const { AdvancedMarkerElement } = (await loader.importLibrary(
@@ -139,7 +132,6 @@ const searchDrinks = async () => {
       "places",
     )) as google.maps.PlacesLibrary;
 
-    // TODO: Create shared types package for APIs
     const response = await axios.get(
       `${import.meta.env.VITE_SERVICE_URL}/menus/drink?drink=${queryDrink.value}`,
     );
@@ -153,7 +145,7 @@ const searchDrinks = async () => {
       }
       const request = {
         query: menuItem.restaurant,
-        fields: ["name", "geometry"],
+        fields: ["name", "geometry", "place_id", "formatted_address"],
       };
 
       const service = new PlacesService(map.value);
@@ -165,6 +157,7 @@ const searchDrinks = async () => {
         ) => {
           if (status === google.maps.places.PlacesServiceStatus.OK) {
             const place = results[0];
+            searchResults.value.push(results[0]);
 
             const marker = new AdvancedMarkerElement({
               position: place.geometry.location,
@@ -194,6 +187,10 @@ const clearMarkers = () => {
 
   markers = [];
 };
+
+const clearSearchResults = () => {
+  searchResults.value = [];
+};
 </script>
 
 <template>
@@ -219,6 +216,7 @@ const clearMarkers = () => {
       :menu-item="selectedMenuItem"
       @close="selectedMenuItem = null"
     />
+    <SearchResults v-if="searchResults.length > 0" :hits="searchResults" />
   </div>
 </template>
 
