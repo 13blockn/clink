@@ -216,7 +216,11 @@ const clearSearchResults = () => {
       :menu-item="selectedMenuItem"
       @close="selectedMenuItem = null"
     />
-    <SearchResults v-if="searchResults.length > 0" :hits="searchResults" />
+    <SearchResults
+      v-if="searchResults.length > 0"
+      :hits="searchResults"
+      :menu-item="selectedMenuItem!"
+    />
   </div>
 </template>
 

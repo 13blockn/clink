@@ -5,6 +5,7 @@
       <li class="result-card" v-for="hit in hits" :key="hit.place_id">
         <div class="name">{{ hit.name }}</div>
         <div>{{ hit.formatted_address }}</div>
+        <button @click="viewRestaurant">View Restaurant</button>
         <!-- You can display other details as needed -->
       </li>
     </ul>
@@ -12,11 +13,25 @@
 </template>
 
 <script lang="ts">
+import { MenuItemWithRestaurantShared } from "../../../shared/types";
+
 export default {
   props: {
     hits: {
       type: Array as () => google.maps.places.PlaceResult[],
       required: true,
+    },
+    menuItem: {
+      type: Object as () => MenuItemWithRestaurantShared,
+      required: true,
+    },
+  },
+  methods: {
+    viewRestaurant() {
+      this.$router.push({
+        name: "RestaurantView",
+        params: { id: this.menuItem.restaurantId },
+      });
     },
   },
 };
