@@ -5,8 +5,8 @@
     <a :href="restaurant.website" target="_blank">Website</a>
     <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
       <h2>{{ menuItem.name }}</h2>
-      <p>Description: {{ menuItem.description }}</p>
-      <p>Cost: {{ menuItem.cost }}</p>
+      <p>{{ menuItem.description }}</p>
+      <p>Cost: ${{ menuItem.cost }}</p>
     </div>
   </div>
 </template>

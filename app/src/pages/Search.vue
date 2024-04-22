@@ -12,6 +12,7 @@ const query = ref("");
 const queryDrink = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
+const searchResultMenuIds = ref<String[]>([]);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -158,6 +159,7 @@ const searchDrinks = async () => {
           if (status === google.maps.places.PlacesServiceStatus.OK) {
             const place = results[0];
             searchResults.value.push(results[0]);
+            searchResultMenuIds.value.push(menuItem.restaurantId);
 
             const marker = new AdvancedMarkerElement({
               position: place.geometry.location,
@@ -190,6 +192,7 @@ const clearMarkers = () => {
 
 const clearSearchResults = () => {
   searchResults.value = [];
+  searchResultMenuIds.value = [];
 };
 </script>
 
@@ -217,9 +220,9 @@ const clearSearchResults = () => {
       @close="selectedMenuItem = null"
     />
     <SearchResults
-      v-if="searchResults.length > 0"
+      v-if="searchResults.length > 0 && searchResultMenuIds.length > 0"
       :hits="searchResults"
-      :menu-item="selectedMenuItem!"
+      :menu-ids="searchResultMenuIds"
     />
   </div>
 </template>
