@@ -66,7 +66,7 @@ export class MenuService {
             query,
           );
           // Customize the similarity threshold as needed
-          const similarityThreshold = 0.5;
+          const similarityThreshold = 0.8;
           return similarity >= similarityThreshold;
         },
       );
