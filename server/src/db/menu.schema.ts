@@ -39,10 +39,14 @@ export class MenuItem {
   })
   liquor: string[];
 
-  @Prop({ type: [String], enum: ['cocktail', 'beer', 'wine', 'non-alcoholic'] })
+  @Prop({
+    type: [String],
+    enum: ['cocktail', 'beer', 'wine', 'non-alcoholic'],
+    name: 'beverage-type',
+  })
   beverageType: string[];
 
-  @Prop({ required: false })
+  @Prop({ required: false, name: 'cocktail-category' })
   cocktailCategory: string;
 }
 

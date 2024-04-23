@@ -57,20 +57,43 @@ export class MenuService {
       },
     ];
     const response = await this.menuModel.aggregate(atlasSearchQuery);
-    const results = response
-      .map((menu: MenuShared) => ({
-        // menuItems: menu.menu_items.filter((menuItem) =>
-        //   menuItem.liquor.includes(liquor),
-        // ),
-        menuItems: menu.menu_items,
-        restaurant: menu.name,
-        restaurantId: menu._id,
-      }))
-      .filter((menu: MenuItemWithRestaurantShared) => {
-        return menu.menuItems.length > 0;
-      });
+    const results: MenuItemWithRestaurantShared[] = [];
+    for (const menu of response) {
+      const filteredMenuItems = menu.menu_items.filter(
+        (menuItem: MenuItemShared) => {
+          const similarity = this.calculateSimilarity(
+            menuItem['cocktail-category'],
+            query,
+          );
+          // Customize the similarity threshold as needed
+          const similarityThreshold = 0.5;
+          return similarity >= similarityThreshold;
+        },
+      );
+
+      // Add menu items with matching cocktailCategory to results
+      if (filteredMenuItems.length > 0) {
+        results.push({
+          menuItems: filteredMenuItems,
+          restaurant: menu.name,
+          restaurantId: menu._id,
+        });
+      }
+    }
 
     return results;
+  }
+  // Function to calculate similarity between two strings
+  calculateSimilarity(str1: string, str2: string): number {
+    if (!str1 || !str2) return 0;
+
+    const str1Upper = str1.toUpperCase();
+    const str2Upper = str2.toUpperCase();
+    // Find some utility that would use Levenshtein distance?
+    const commonChars = new Set(
+      [...str1Upper].filter((char) => str2Upper.includes(char)),
+    );
+    return commonChars.size / Math.max(str1Upper.length, str2Upper.length);
   }
 
   async getRestaurant(id: string): Promise<MenuShared | null> {
