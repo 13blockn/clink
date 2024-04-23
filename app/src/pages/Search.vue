@@ -5,6 +5,7 @@ import axios from "axios";
 import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import SearchResults from "../components/SearchResults.vue";
+import RestaurantMapService from "../utils/search";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
@@ -20,7 +21,17 @@ const loader = new Loader({
   libraries: ["places", "maps", "marker"], // This can't dynamically change, import all necessary libraries once at runtime
 });
 
-let markers: any[] = [];
+const restaurantMapService = new RestaurantMapService(
+  loader,
+  map,
+  restaurant_menu,
+  query,
+  queryDrink,
+  searchResults,
+  searchResultMenuIds,
+  selectedMenuItem,
+);
+
 onMounted(async () => {
   try {
     const mapOptions = {
@@ -42,157 +53,12 @@ onMounted(async () => {
   }
 });
 
-const search = async () => {
-  if (!query.value) {
-    console.error("Please enter a restaurant name");
-    return;
-  }
-
-  if (!loader || !map.value) {
-    console.error("Google Maps loader not provided");
-    return;
-  }
-
-  try {
-    const { AdvancedMarkerElement } = (await loader.importLibrary(
-      "marker",
-    )) as google.maps.MarkerLibrary;
-    const { PlacesService } = (await loader.importLibrary(
-      "places",
-    )) as google.maps.PlacesLibrary;
-
-    const response = await axios.get(
-      `${import.meta.env.VITE_SERVICE_URL}/menus?name=${query.value}`,
-    );
-    restaurant_menu.value = response.data[0].menu_items;
-
-    const request = {
-      query: query.value,
-      fields: ["name", "geometry"],
-    };
-
-    const service = new PlacesService(map.value);
-    service.findPlaceFromQuery(
-      request,
-      (
-        results: google.maps.places.PlaceResult[] | null,
-        status: google.maps.places.PlacesServiceStatus,
-      ) => {
-        if (status === google.maps.places.PlacesServiceStatus.OK) {
-          const place = results[0];
-          console.log(place);
-
-          map.value.setCenter(place.geometry.location);
-
-          const marker = new AdvancedMarkerElement({
-            position: place.geometry.location,
-            map: map.value,
-            title: place.name!,
-          });
-
-          const menuItemsString = restaurant_menu.value
-            .map((item) => `- ${item.name}`)
-            .join("\n");
-          // If I want to have more control over the overlay, use Popup https://developers.google.com/maps/documentation/javascript/examples/overlay-popup
-          const infoWindow = new google.maps.InfoWindow({
-            content: `<div style="color: black;">${menuItemsString}</div>`,
-          });
-
-          marker.addListener("click", () => {
-            infoWindow.open(map.value, marker);
-          });
-        } else {
-          console.error("Error fetching restaurant information:", status);
-        }
-      },
-    );
-  } catch (error) {
-    console.error("Failed to load Google Maps:", error);
-  }
+const handleSearch = async () => {
+  await restaurantMapService.search();
 };
 
-const searchDrinks = async () => {
-  if (!queryDrink.value) {
-    console.error("Please enter a restaurant name");
-    return;
-  }
-
-  if (!loader || !map.value) {
-    console.error("Google Maps loader not provided");
-    return;
-  }
-
-  clearMarkers();
-  clearSearchResults();
-
-  try {
-    const { AdvancedMarkerElement } = (await loader.importLibrary(
-      "marker",
-    )) as google.maps.MarkerLibrary;
-    const { PlacesService } = (await loader.importLibrary(
-      "places",
-    )) as google.maps.PlacesLibrary;
-
-    const response = await axios.get(
-      `${import.meta.env.VITE_SERVICE_URL}/menus/drink?drink=${queryDrink.value}`,
-    );
-
-    let count = 0;
-    for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
-      count++;
-      if (count > 9) {
-        // Limit to 10 restaurants
-        break;
-      }
-      const request = {
-        query: menuItem.restaurant,
-        fields: ["name", "geometry", "place_id", "formatted_address"],
-      };
-
-      const service = new PlacesService(map.value);
-      service.findPlaceFromQuery(
-        request,
-        (
-          results: google.maps.places.PlaceResult[] | null,
-          status: google.maps.places.PlacesServiceStatus,
-        ) => {
-          if (status === google.maps.places.PlacesServiceStatus.OK) {
-            const place = results[0];
-            searchResults.value.push(results[0]);
-            searchResultMenuIds.value.push(menuItem.restaurantId);
-
-            const marker = new AdvancedMarkerElement({
-              position: place.geometry.location,
-              map: map.value,
-              title: place.name!,
-            });
-
-            marker.addListener("click", () => {
-              selectedMenuItem.value = menuItem;
-            });
-            markers.push(marker);
-          } else {
-            console.error("Error fetching restaurant information:", status);
-          }
-        },
-      );
-    }
-  } catch (error) {
-    console.error("Failed to load Google Maps:", error);
-  }
-};
-
-const clearMarkers = () => {
-  markers.forEach((marker) => {
-    marker.setMap(null);
-  });
-
-  markers = [];
-};
-
-const clearSearchResults = () => {
-  searchResults.value = [];
-  searchResultMenuIds.value = [];
+const handleSearchDrinks = async () => {
+  await restaurantMapService.searchDrinks();
 };
 </script>
 
@@ -201,7 +67,7 @@ const clearSearchResults = () => {
     <h1>Your Favorite Drink Awaits</h1>
     <div class="search-input">
       <input type="text" v-model="query" placeholder="Enter restaurant name" />
-      <button @click="search">Search Restaurants</button>
+      <button @click="handleSearch">Search Restaurants</button>
     </div>
     <div class="search-cocktail-input">
       <input
@@ -209,7 +75,7 @@ const clearSearchResults = () => {
         v-model="queryDrink"
         placeholder="Enter a liquor (i.e. Gin, Vodka, Beer)"
       />
-      <button @click="searchDrinks">Search By Drink</button>
+      <button @click="handleSearchDrinks">Search By Drink</button>
     </div>
     <div class="map-container">
       <div id="map"></div>
