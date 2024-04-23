@@ -1,4 +1,4 @@
-import { ref, shallowRef, Ref } from "vue";
+import { Ref } from "vue";
 import axios from "axios";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 
@@ -27,6 +27,8 @@ class RestaurantMapService {
       console.error("Google Maps loader not provided");
       return;
     }
+
+    this.clearMarkers();
 
     try {
       const { AdvancedMarkerElement } = (await this.loader.importLibrary(
@@ -110,6 +112,77 @@ class RestaurantMapService {
 
       const response = await axios.get(
         `${import.meta.env.VITE_SERVICE_URL}/menus/drink?drink=${queryDrink.value}`,
+      );
+
+      let count = 0;
+      for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
+        count++;
+        if (count > 9) {
+          // Limit to 10 restaurants
+          break;
+        }
+        const request = {
+          query: menuItem.restaurant,
+          fields: ["name", "geometry", "place_id", "formatted_address"],
+        };
+
+        const service = new PlacesService(this.map.value);
+        service.findPlaceFromQuery(
+          request,
+          (
+            results: google.maps.places.PlaceResult[] | null,
+            status: google.maps.places.PlacesServiceStatus,
+          ) => {
+            if (status === google.maps.places.PlacesServiceStatus.OK) {
+              const place = results[0];
+              this.searchResults.value.push(results[0]);
+              this.searchResultMenuIds.value.push(menuItem.restaurantId);
+
+              const marker = new AdvancedMarkerElement({
+                position: place.geometry.location,
+                map: this.map.value,
+                title: place.name!,
+              });
+
+              marker.addListener("click", () => {
+                this.selectedMenuItem.value = menuItem;
+              });
+              this.markers.push(marker);
+            } else {
+              console.error("Error fetching restaurant information:", status);
+            }
+          },
+        );
+      }
+    } catch (error) {
+      console.error("Failed to load Google Maps:", error);
+    }
+  }
+
+  async searchCocktails(queryCocktail: Ref<string>) {
+    if (!queryCocktail.value) {
+      console.error("Please enter a restaurant name");
+      return;
+    }
+
+    if (!this.loader || !this.map.value) {
+      console.error("Google Maps loader not provided");
+      return;
+    }
+
+    this.clearMarkers();
+    this.clearSearchResults();
+
+    try {
+      const { AdvancedMarkerElement } = (await this.loader.importLibrary(
+        "marker",
+      )) as google.maps.MarkerLibrary;
+      const { PlacesService } = (await this.loader.importLibrary(
+        "places",
+      )) as google.maps.PlacesLibrary;
+
+      const response = await axios.get(
+        `${import.meta.env.VITE_SERVICE_URL}/menus/cocktail?input=${queryCocktail.value}`,
       );
 
       let count = 0;

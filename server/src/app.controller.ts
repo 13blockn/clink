@@ -35,13 +35,27 @@ export class AppController {
     summary:
       'Get a list of menus from different restaurants that use the input liquor',
   })
-  @ApiParam({ name: 'drink', description: 'Cocktail name' })
+  @ApiParam({ name: 'drink', description: 'Liquor name' })
   @ApiResponse({ status: 200, description: 'A list of relevant menu subsets' })
-  async getMenuItemsByCocktail(
+  async getMenuItemsBySpirit(
     @Query('drink') query: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
-    console.log('GetMenuItemsByCocktail');
+    console.log('GetMenuItemsBySpirit');
     return await this.appService.getRestaurantsByQuery(query);
+  }
+
+  @Get('/menus/cocktail')
+  @ApiOperation({
+    summary:
+      'Get a list of menus from different restaurants that have a relevant cocktail',
+  })
+  @ApiParam({ name: 'input', description: 'Cocktail name' })
+  @ApiResponse({ status: 200, description: 'A list of relevant menu subsets' })
+  async getMenuItemsByCocktail(
+    @Query('input') query: string,
+  ): Promise<MenuItemWithRestaurantShared[]> {
+    console.log('GetMenuItemsByCocktail');
+    return await this.appService.getRestaurantsByCocktail(query);
   }
 
   @Get('/restaurant/:id')

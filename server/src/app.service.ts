@@ -28,9 +28,9 @@ export class AppService {
     // I think it's only matching one LiquorType per input. This was copied pulled from ChatGPT
     const pattern = new RegExp(
       Object.values(LiquorType)
-      .map(type => `\\b${type}\\b`)
-      .join('|'),
-      'ig'
+        .map((type) => `\\b${type}\\b`)
+        .join('|'),
+      'ig',
     );
     const items: MenuItemWithRestaurantShared[] = [];
     const matches = query.match(pattern);
@@ -39,11 +39,18 @@ export class AppService {
     }
     for (const match of matches) {
       const liquor: LiquorType = match as LiquorType;
-      const cocktails: MenuItemWithRestaurantShared[] = await this.menuService.getCocktails(liquor);
+      const cocktails: MenuItemWithRestaurantShared[] =
+        await this.menuService.getCocktails(liquor);
       items.push(...cocktails);
     }
 
     return items;
+  }
+
+  async getRestaurantsByCocktail(
+    query: string,
+  ): Promise<MenuItemWithRestaurantShared[]> {
+    return await this.menuService.getCocktailsTextSearch(query);
   }
 
   async getRestaurantDetails(id: string): Promise<RestuarantDetailsDto> {

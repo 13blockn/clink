@@ -11,6 +11,7 @@ const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
 const queryDrink = ref("");
+const queryCocktail = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenuIds = ref<String[]>([]);
@@ -58,22 +59,36 @@ const handleSearch = async () => {
 const handleSearchDrinks = async () => {
   await restaurantMapService.searchDrinks(queryDrink);
 };
+
+const handleSearchCocktails = async () => {
+  await restaurantMapService.searchCocktails(queryCocktail);
+}
 </script>
 
 <template>
   <div class="search-container">
     <h1>Your Favorite Drink Awaits</h1>
-    <div class="search-input">
+    <div class="search-restaurant">
       <input type="text" v-model="query" placeholder="Enter restaurant name" />
       <button @click="handleSearch">Search Restaurants</button>
     </div>
-    <div class="search-cocktail-input">
+    <div class="search-liquor-input">
       <input
+        class="search-input"
         type="text"
         v-model="queryDrink"
-        placeholder="Enter a liquor (i.e. Gin, Vodka, Beer)"
+        placeholder="Gin, Vodka, Beer, etc."
       />
       <button @click="handleSearchDrinks">Search By Drink</button>
+    </div>
+    <div>
+      <input
+        class="search-input"
+        type="text"
+        v-model="queryCocktail"
+        placeholder="Gin + Tonic, Manhattan, etc."
+      />
+      <button @click="handleSearchCocktails">Search By Cocktail</button>
     </div>
     <div class="map-container">
       <div id="map"></div>
@@ -95,6 +110,16 @@ const handleSearchDrinks = async () => {
 .search-container {
   width: 100%;
   padding: 20px; /* Add padding for spacing */
+}
+
+.search-restaurant {
+  visibility: hidden;
+  height: 0px;
+}
+
+.search-input {
+  width: 200px;
+  text-align: center;
 }
 
 .map-container {
