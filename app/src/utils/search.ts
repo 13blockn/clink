@@ -9,8 +9,6 @@ class RestaurantMapService {
     private readonly loader: any,
     private readonly map: Ref<google.maps.Map | null>,
     private readonly restaurantMenu: Ref<any[]>,
-    private readonly query: Ref<string>,
-    private readonly queryDrink: Ref<string>,
     private readonly searchResults: Ref<google.maps.places.PlaceResult[]>,
     private readonly searchResultMenuIds: Ref<string[]>,
     private readonly selectedMenuItem: Ref<MenuItemWithRestaurantShared | null>,
@@ -19,8 +17,8 @@ class RestaurantMapService {
   }
 
   // TODO: Pass in restaurantMenu, query as params here
-  async search() {
-    if (!this.query.value) {
+  async search(query: Ref<string>) {
+    if (!query.value) {
       console.error("Please enter a restaurant name");
       return;
     }
@@ -39,12 +37,12 @@ class RestaurantMapService {
       )) as google.maps.PlacesLibrary;
 
       const response = await axios.get(
-        `${import.meta.env.VITE_SERVICE_URL}/menus?name=${this.query.value}`,
+        `${import.meta.env.VITE_SERVICE_URL}/menus?name=${query.value}`,
       );
       this.restaurantMenu.value = response.data[0].menu_items;
 
       const request = {
-        query: this.query.value,
+        query: query.value,
         fields: ["name", "geometry"],
       };
 
@@ -88,8 +86,8 @@ class RestaurantMapService {
     }
   }
 
-  async searchDrinks() {
-    if (!this.queryDrink.value) {
+  async searchDrinks(queryDrink: Ref<string>) {
+    if (!queryDrink.value) {
       console.error("Please enter a restaurant name");
       return;
     }
@@ -111,7 +109,7 @@ class RestaurantMapService {
       )) as google.maps.PlacesLibrary;
 
       const response = await axios.get(
-        `${import.meta.env.VITE_SERVICE_URL}/menus/drink?drink=${this.queryDrink.value}`,
+        `${import.meta.env.VITE_SERVICE_URL}/menus/drink?drink=${queryDrink.value}`,
       );
 
       let count = 0;

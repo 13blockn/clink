@@ -25,8 +25,6 @@ const restaurantMapService = new RestaurantMapService(
   loader,
   map,
   restaurant_menu,
-  query,
-  queryDrink,
   searchResults,
   searchResultMenuIds,
   selectedMenuItem,
@@ -54,11 +52,11 @@ onMounted(async () => {
 });
 
 const handleSearch = async () => {
-  await restaurantMapService.search();
+  await restaurantMapService.search(query);
 };
 
 const handleSearchDrinks = async () => {
-  await restaurantMapService.searchDrinks();
+  await restaurantMapService.searchDrinks(queryDrink);
 };
 </script>
 
