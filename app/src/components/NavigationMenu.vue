@@ -8,7 +8,7 @@ export default {
     <ul class="nav-list">
       <li><router-link to="/search">Search</router-link></li>
       <li><router-link to="/browse">Browse</router-link></li>
-      <li><router-link to="/account">Account</router-link></li>
+      <li><router-link to="/profile">Profile</router-link></li>
     </ul>
   </nav>
 </template>

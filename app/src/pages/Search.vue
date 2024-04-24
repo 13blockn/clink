@@ -62,7 +62,7 @@ const handleSearchDrinks = async () => {
 
 const handleSearchCocktails = async () => {
   await restaurantMapService.searchCocktails(queryCocktail);
-}
+};
 </script>
 
 <template>

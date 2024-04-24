@@ -83,6 +83,7 @@ export class MenuService {
 
     return results;
   }
+
   // Function to calculate similarity between two strings
   calculateSimilarity(str1: string, str2: string): number {
     if (!str1 || !str2) return 0;
