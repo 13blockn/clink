@@ -12,6 +12,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { DevModule } from './dev/dev.module';
 import { UserModule } from './profile/user.module';
 import { auth } from 'express-openid-connect';
+import { AuthService } from './auth/auth.service';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { auth } from 'express-openid-connect';
     MongooseModule.forRoot(process.env.CONNECTION_STRING, {
       dbName: 'clink',
     }),
+    AuthService
   ],
   controllers: [AppController],
   providers: [AppService],
