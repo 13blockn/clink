@@ -11,6 +11,9 @@ export class User extends Document {
   username: string;
 
   @Prop()
+  email: string;
+
+  @Prop()
   fullName: string;
 
   @Prop()

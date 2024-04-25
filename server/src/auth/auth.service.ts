@@ -5,7 +5,9 @@ import { User } from '../db/profile.schema';
 
 @Injectable()
 export class AuthService {
-  constructor(@InjectModel(User.name) private readonly userModel: Model<User>) {}
+  constructor(
+    @InjectModel(User.name) private readonly userModel: Model<User>,
+  ) {}
 
   async createUserFromAuth0Profile(auth0Profile: any): Promise<User> {
     // Extract user information from the Auth0 profile

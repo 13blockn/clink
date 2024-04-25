@@ -6,10 +6,16 @@ import { User, UserSchema } from './profile.schema';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Menu.name, schema: MenuSchema }, { name: User.name, schema: UserSchema}]),
+    MongooseModule.forFeature([
+      { name: Menu.name, schema: MenuSchema },
+      { name: User.name, schema: UserSchema },
+    ]),
   ],
   providers: [MenuService],
-  exports: [MenuService],
+  exports: [
+    MenuService,
+    MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
+  ],
 })
 
 // TODO: Rename to be more accurate

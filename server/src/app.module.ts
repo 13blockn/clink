@@ -23,10 +23,9 @@ import { AuthService } from './auth/auth.service';
     MongooseModule.forRoot(process.env.CONNECTION_STRING, {
       dbName: 'clink',
     }),
-    AuthService
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, AuthService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
