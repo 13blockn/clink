@@ -12,7 +12,6 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { DevModule } from './dev/dev.module';
 import { UserModule } from './profile/user.module';
 import { auth } from 'express-openid-connect';
-import { AuthService } from './auth/auth.service';
 
 @Module({
   imports: [
@@ -25,7 +24,7 @@ import { AuthService } from './auth/auth.service';
     }),
   ],
   controllers: [AppController],
-  providers: [AppService, AuthService],
+  providers: [AppService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
