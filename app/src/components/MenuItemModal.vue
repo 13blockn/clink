@@ -6,9 +6,7 @@
       <h2>{{ menuItem.restaurant }}</h2>
       <button @click="viewRestaurant">View Restaurant</button>
       <div v-for="item in menuItem.menuItems" :key="item._id">
-        <h3>{{ item.name }}</h3>
-        <p>{{ item.description }}</p>
-        <p>Price: ${{ item.cost }}</p>
+        <MenuItem :item="item"></MenuItem>
       </div>
     </div>
   </div>
@@ -16,6 +14,7 @@
 
 <script lang="ts">
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import MenuItem from "./MenuItem.vue";
 
 export default {
   props: {
@@ -35,6 +34,7 @@ export default {
       });
     },
   },
+  components: { MenuItem },
 };
 </script>
 
