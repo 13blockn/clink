@@ -2,9 +2,16 @@
 <template>
   <div class="modal" @click="closeModal">
     <div class="modal-content" @click.stop>
-      <span class="close" @click="closeModal">&times;</span>
-      <h2>{{ menuItem.restaurant }}</h2>
-      <button @click="viewRestaurant">View Restaurant</button>
+      <div class="close-header">
+        <span class="close" @click="closeModal">&times;</span>
+      </div>
+      <div class="header-content">
+        <div class="header-row">
+          <div class="header-title">{{ menuItem.restaurant }}</div>
+          <div class="rating-chip">3.8</div>
+        </div>
+        <FullButton :onClick="viewRestaurant"></FullButton>
+      </div>
       <div v-for="item in menuItem.menuItems" :key="item._id">
         <MenuItem :item="item"></MenuItem>
       </div>
@@ -14,6 +21,7 @@
 
 <script lang="ts">
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import FullButton from "./FullButton.vue";
 import MenuItem from "./MenuItem.vue";
 
 export default {
@@ -34,12 +42,13 @@ export default {
       });
     },
   },
-  components: { MenuItem },
+  components: { MenuItem, FullButton },
 };
 </script>
 
 <style scoped>
-/* Styles for the modal */
+@import "@radix-ui/colors/amber.css";
+
 .modal {
   display: flex;
   justify-content: center;
@@ -52,19 +61,75 @@ export default {
   background-color: rgba(0, 0, 0, 0.5);
   color: black; /* My computer/chrome's night mode messes up background color so the text becomes invisible */
 }
-
 .modal-content {
   background-color: white;
-  padding: 20px;
   border-radius: 8px;
   overflow: auto;
   max-height: 400px;
+  flex-direction: column;
+  display: flex;
+  align-items: flex-start;
 }
 
+.close-header {
+  display: flex;
+  padding: var(--Space-5, 24px) var(--Space-3, 12px) var(--Space-3, 12px)
+    var(--Space-3, 12px);
+  justify-content: flex-end;
+  align-items: center;
+  align-self: stretch;
+}
 .close {
-  position: absolute;
   top: 10px;
   right: 10px;
   cursor: pointer;
+}
+.header-content {
+  display: flex;
+  padding: 0px var(--Space-3, 12px) var(--Space-3, 12px) var(--Space-3, 12px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--Space-3, 12px);
+  align-self: stretch;
+  border-bottom: 1px solid var(--Neutral-color-Neutral-6, #dddde3);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.header-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.header-title {
+  color: var(--Tokens-Colors-text, #1c2024);
+  display: flex;
+  flex: auto;
+
+  /* Typography/5/Bold */
+  font-family: "SF Pro";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 28px; /* 140% */
+  letter-spacing: -0.08px;
+}
+
+.rating-chip {
+  display: flex;
+  padding: 2px var(--Space-2, 8px);
+  align-items: center;
+  gap: var(--Space-1, 4px);
+  border-radius: var(--Radius-4-max, 8px);
+  border: 1px solid var(--amber-10);
+  background: var(--amber-4);
 }
 </style>
