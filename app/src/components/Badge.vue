@@ -7,6 +7,7 @@
 </template>
 
 <script lang="ts">
+// TODO: Input prop of color and specify via CSS
 export default {
   props: {
     content: {

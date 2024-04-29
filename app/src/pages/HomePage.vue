@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import MenuItem from "../components/MenuItem.vue";
+import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import { MenuItemShared } from "../../../shared/types";
 
 const flavorProfiles = ref(["spicy", "sweet"]);
@@ -15,16 +16,13 @@ const menuItem = ref<MenuItemShared>({
   cocktailCategory: "cocktailCategory",
 });
 const restaurant = ref("La la Land");
+const options = ref(["Cocktails", "Non-alcoholic", "Beer", "Wine"]);
 </script>
 
 <template>
   <div>
     <h1>Clink!</h1>
-    <MenuItem
-      :flavor-profiles="flavorProfiles"
-      :item="menuItem"
-      :restaurant-name="restaurant"
-    ></MenuItem>
+    <FilterSortDrawer :options="options"></FilterSortDrawer>
   </div>
 </template>
 

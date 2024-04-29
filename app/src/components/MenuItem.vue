@@ -28,7 +28,7 @@ export default {
     },
   },
   data() {
-    return { isExpanded: false }
+    return { isExpanded: false };
   },
   components: { Badge },
 };
@@ -81,6 +81,7 @@ export default {
 
 .header-row {
   display: flex;
+  width: 100%;
   align-items: flex-start;
   gap: 16px;
 }
