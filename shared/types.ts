@@ -19,11 +19,14 @@ export type MenuShared = {
 }
 
 export type MenuItemWithRestaurantShared = {
-  menuItems: MenuItemShared[];
+  menuItems: MenuItemShared[]; // TODO: Remove from object
+  relevantMenuItems: MenuItemShared[];
+  otherItems: MenuItemShared[];
   restaurant: string;
   restaurantId: string;
 }
 
+// TODO: Separate menu items into RelevantItems and OtherItems
 export type RestuarantDetailsDto = MenuShared & {
   website: string;
   googleName: string;

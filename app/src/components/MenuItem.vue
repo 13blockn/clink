@@ -17,7 +17,7 @@ export default {
       required: false,
     },
     restaurantName: {
-      type: Object as () => string,
+      type: String,
       required: false,
     },
   },

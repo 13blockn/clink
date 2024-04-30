@@ -1,27 +1,32 @@
 <template>
   <div class="search-results">
     <h2>Search Results</h2>
-    <ul>
-      <li class="result-card" v-for="(hit, index) in hits" :key="hit.place_id">
-        <MenuItem :item="hit" :restaurant-name="hit.name"></MenuItem>
-        <button @click="viewRestaurant(index)">View Restaurant</button>
-      </li>
-    </ul>
+    <div
+      class="result-card"
+      v-for="(menuItem, index) in menus"
+      :key="menuItem.restaurantId"
+    >
+      <MenuItem
+        :item="menuItem.relevantMenuItems[0]"
+        :restaurant-name="menuItem.restaurant"
+      ></MenuItem>
+      <button @click="viewRestaurant(index)">View Restaurant</button>
+    </div>
   </div>
 </template>
 
 <script lang="ts">
+import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import MenuItem from "./MenuItem.vue";
 
-// TODO: Hits should be augmented with DB data
 export default {
   props: {
     hits: {
       type: Array as () => google.maps.places.PlaceResult[],
       required: true,
     },
-    menuIds: {
-      type: Array as () => String[],
+    menus: {
+      type: Array as () => MenuItemWithRestaurantShared[],
       required: true,
     },
   },
@@ -29,7 +34,7 @@ export default {
     viewRestaurant(index: number) {
       this.$router.push({
         name: "RestaurantView",
-        params: { id: this.menuIds[index] },
+        params: { id: this.menus[index].restaurantId },
       });
     },
   },
@@ -45,7 +50,6 @@ export default {
   gap: 8px;
   align-self: stretch;
 }
-
 .result-card {
   margin-bottom: 10px;
 }

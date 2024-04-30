@@ -31,11 +31,17 @@ export class MenuService {
         menuItems: menu.menu_items.filter((menuItem) =>
           menuItem.liquor.includes(liquor),
         ),
+        relevantMenuItems: menu.menu_items.filter((menuItem) =>
+          menuItem.liquor.includes(liquor),
+        ),
+        otherItems: menu.menu_items.filter(
+          (menuItem) => !menuItem.liquor.includes(liquor),
+        ),
         restaurant: menu.name,
         restaurantId: menu._id,
       }))
       .filter((menu: MenuItemWithRestaurantShared) => {
-        return menu.menuItems.length > 0;
+        return menu.relevantMenuItems.length > 0;
       });
 
     return results;
@@ -81,6 +87,8 @@ export class MenuService {
       if (filteredMenuItems.length > 0) {
         results.push({
           menuItems: filteredMenuItems,
+          relevantMenuItems: filteredMenuItems,
+          otherItems: [], // TODO track non filtered items
           restaurant: menu.name,
           restaurantId: menu._id,
         });

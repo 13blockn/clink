@@ -9,8 +9,8 @@ class RestaurantMapService {
     private readonly loader: any,
     private readonly map: Ref<google.maps.Map | null>,
     private readonly restaurantMenu: Ref<any[]>,
-    private readonly searchResults: Ref<google.maps.places.PlaceResult[]>,
-    private readonly searchResultMenuIds: Ref<string[]>,
+    private readonly searchResults: Ref<google.maps.places.PlaceResult[]>, // This might not be necessary any more. Just depends on if place ID is really needed.
+    private readonly searchResultMenus: Ref<MenuItemWithRestaurantShared[]>,
     private readonly selectedMenuItem: Ref<MenuItemWithRestaurantShared | null>,
   ) {
     this.markers = [];
@@ -136,7 +136,7 @@ class RestaurantMapService {
             if (status === google.maps.places.PlacesServiceStatus.OK) {
               const place = results[0];
               this.searchResults.value.push(results[0]);
-              this.searchResultMenuIds.value.push(menuItem.restaurantId);
+              this.searchResultMenus.value.push(menuItem);
 
               const marker = new AdvancedMarkerElement({
                 position: place.geometry.location,
@@ -207,7 +207,7 @@ class RestaurantMapService {
             if (status === google.maps.places.PlacesServiceStatus.OK) {
               const place = results[0];
               this.searchResults.value.push(results[0]);
-              this.searchResultMenuIds.value.push(menuItem.restaurantId);
+              this.searchResultMenus.value.push(menuItem);
 
               const marker = new AdvancedMarkerElement({
                 position: place.geometry.location,
@@ -240,7 +240,7 @@ class RestaurantMapService {
 
   private clearSearchResults() {
     this.searchResults.value = [];
-    this.searchResultMenuIds.value = [];
+    this.searchResultMenus.value = [];
   }
 }
 

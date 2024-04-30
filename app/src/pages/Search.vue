@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
-import axios from "axios";
 import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import SearchResults from "../components/SearchResults.vue";
@@ -15,7 +14,7 @@ const queryDrink = ref("");
 const queryCocktail = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
-const searchResultMenuIds = ref<String[]>([]);
+const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -28,7 +27,7 @@ const restaurantMapService = new RestaurantMapService(
   map,
   restaurant_menu,
   searchResults,
-  searchResultMenuIds,
+  searchResultMenus,
   selectedMenuItem,
 );
 
@@ -44,8 +43,6 @@ onMounted(async () => {
       zoomControl: false,
     };
 
-    // TODO: The second import load causes an unecessary load
-    // "Google Maps already loaded outside @googlemaps/js-api-loader.This may result in undesirable behavior as options and script parameters may not match.""
     const { Map } = (await loader.importLibrary(
       "maps",
     )) as google.maps.MapsLibrary;
@@ -108,9 +105,9 @@ const doNothing = () => {
       @close="selectedMenuItem = null"
     />
     <SearchResults
-      v-if="searchResults.length > 0 && searchResultMenuIds.length > 0"
+      v-if="searchResults.length > 0 && searchResultMenus.length > 0"
       :hits="searchResults"
-      :menu-ids="searchResultMenuIds"
+      :menus="searchResultMenus"
     />
   </div>
 </template>
