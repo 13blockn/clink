@@ -2,8 +2,7 @@
   <div>
     <router-view></router-view>
     <NavigationMenu></NavigationMenu>
-    <!-- Settings icon -->
-    <div class="settings-icon" @click="toggleDevMenu">
+    <!-- <div class="settings-icon" @click="toggleDevMenu">
       <label>
         <CheckboxRoot v-model:checked="showDevMenu" class="CheckboxRoot">
           <CheckboxIndicator class="CheckboxIndicator">
@@ -13,7 +12,6 @@
         <span class="Label"> View dev settings </span>
       </label>
     </div>
-    <!-- Dev menu -->
     <div v-if="showDevMenu" class="dev-menu">
       <CheckboxRoot v-model:checked="llmEnabed" @click="setLlm">
         <CheckboxIndicator class="CheckboxIndicator">
@@ -21,7 +19,7 @@
         </CheckboxIndicator>
         Enable LLM
       </CheckboxRoot>
-    </div>
+    </div> -->
   </div>
 </template>
 

@@ -148,7 +148,7 @@ const doNothing = () => {
 .map-container {
   position: relative; /* Ensure relative positioning for absolutely positioned children */
   width: 100%;
-  height: 600px; /* Set the fixed height of the map container */
+  height: 520px; /* Set the fixed height of the map container */
   border-bottom: 1px solid var(--Neutral-color-Neutral-8, #b9bbc6);
 }
 

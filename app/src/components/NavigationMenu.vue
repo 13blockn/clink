@@ -15,29 +15,42 @@ export default {
 
 <style scoped>
 .navbar {
-  position: fixed; /* Position the navbar */
-  bottom: 0; /* Align it to the bottom of the screen */
-  left: 0; /* Align it to the left edge of the screen */
-  width: 100%; /* Make it take up the entire width of the screen */
-  background-color: #333;
+  display: flex;
+  height: var(--Space-9, 64px);
+  align-items: flex-start;
+  flex-shrink: 0;
+  align-self: stretch;
+
+  border-top: 1px solid var(--Neutral-color-Neutral-4, #ebebef);
+  background: rgba(255, 255, 255, 0);
 }
 
 .nav-list {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
   display: flex;
-  justify-content: space-around; /* Distribute the items evenly along the navbar */
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  padding-inline-start: 0px;
 }
 
 .nav-list li {
-  display: inline-block;
+  display: flex;
+  padding: 0px var(--Space-4, 16px);
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
 }
 
 .nav-list li a {
-  color: white;
-  text-decoration: none;
-  font-size: 24px;
+  color: var(--Neutral-color-Neutral-12, #1c2024);
+
+  /* Typography/3/Medium */
+  font-family: "SF Pro";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 510;
+  line-height: 24px; /* 150% */
 }
 
 .nav-list li a:hover {
