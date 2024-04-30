@@ -3,16 +3,17 @@
     <h2>Search Results</h2>
     <ul>
       <li class="result-card" v-for="(hit, index) in hits" :key="hit.place_id">
-        <div class="name">{{ hit.name }}</div>
-        <div>{{ hit.formatted_address }}</div>
+        <MenuItem :item="hit" :restaurant-name="hit.name"></MenuItem>
         <button @click="viewRestaurant(index)">View Restaurant</button>
-        <!-- You can display other details as needed -->
       </li>
     </ul>
   </div>
 </template>
 
 <script lang="ts">
+import MenuItem from "./MenuItem.vue";
+
+// TODO: Hits should be augmented with DB data
 export default {
   props: {
     hits: {
@@ -32,15 +33,17 @@ export default {
       });
     },
   },
+  components: { MenuItem },
 };
 </script>
 
 <style scoped>
 .search-results {
-  bottom: 0;
-  background-color: #fff; /* Optional: Set background color */
-  padding: 20px; /* Optional: Add padding for spacing */
-  box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.1); /* Optional: Add box shadow for visual effect */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
 }
 
 .result-card {

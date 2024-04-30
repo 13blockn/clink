@@ -3,18 +3,20 @@
     <h1>{{ restaurant.googleName }}</h1>
     <p>Address: {{ restaurant.address }}</p>
     <a :href="restaurant.website" target="_blank">Website</a>
-    <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
-      <h2>{{ menuItem.name }}</h2>
-      <p>{{ menuItem.description }}</p>
-      <p>Cost: ${{ menuItem.cost }}</p>
+    <div class="items">
+      <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
+        <MenuItem :item="menuItem"></MenuItem>
+      </div>
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import axios from "axios";
 import { RestuarantDetailsDto } from "../../../shared/types";
 import { RouteLocationNormalizedLoaded, useRoute } from "vue-router";
+import MenuItem from "../components/MenuItem.vue";
 
 const restaurant = ref<RestuarantDetailsDto | null>(null);
 
@@ -34,3 +36,11 @@ const fetchRestaurantDetails = async () => {
 
 onMounted(fetchRestaurantDetails);
 </script>
+
+<style>
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+</style>
