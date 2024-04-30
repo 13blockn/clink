@@ -7,6 +7,7 @@ import {
   MenuItemWithRestaurantShared,
   MenuShared,
 } from '../../../shared/types';
+import { levenshteinDistance } from './levenshtein';
 
 @Injectable()
 export class MenuService {
@@ -61,17 +62,22 @@ export class MenuService {
     for (const menu of response) {
       const filteredMenuItems = menu.menu_items.filter(
         (menuItem: MenuItemShared) => {
-          const similarity = this.calculateSimilarity(
+          const categorySimilarity = this.calculateSimilarity(
             menuItem['cocktail-category'],
             query,
           );
-          // Customize the similarity threshold as needed
-          const similarityThreshold = 0.8;
-          return similarity >= similarityThreshold;
+
+          const nameSimilarity = this.calculateSimilarity(menuItem.name, query);
+
+          const similarityThreshold = 0.7;
+          const nameSimilarityThreshold = 0.5;
+          return (
+            categorySimilarity >= similarityThreshold ||
+            nameSimilarity >= nameSimilarityThreshold
+          );
         },
       );
 
-      // Add menu items with matching cocktailCategory to results
       if (filteredMenuItems.length > 0) {
         results.push({
           menuItems: filteredMenuItems,
@@ -91,10 +97,10 @@ export class MenuService {
     const str1Upper = str1.toUpperCase();
     const str2Upper = str2.toUpperCase();
     // Find some utility that would use Levenshtein distance?
-    const commonChars = new Set(
-      [...str1Upper].filter((char) => str2Upper.includes(char)),
-    );
-    return commonChars.size / Math.max(str1Upper.length, str2Upper.length);
+
+    const distance = levenshteinDistance(str1Upper, str2Upper);
+    // Calculate similarity (1 - normalized distance)
+    return 1 - distance / Math.max(str1.length, str2.length);
   }
 
   async getRestaurant(id: string): Promise<MenuShared | null> {
