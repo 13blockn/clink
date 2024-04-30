@@ -126,7 +126,7 @@ export default {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  align-self: stretch;
+  /*align-self: stretch;*/
 
   overflow: hidden;
   color: var(--Tokens-Colors-text, #1c2024);
@@ -142,7 +142,7 @@ export default {
 .expanded-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  align-self: stretch;
+  /*align-self: stretch;*/
 
   color: var(--Tokens-Colors-text, #1c2024);
 

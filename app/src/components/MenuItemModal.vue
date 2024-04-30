@@ -12,8 +12,10 @@
         </div>
         <FullButton :onClick="viewRestaurant"></FullButton>
       </div>
-      <div v-for="item in menuItem.menuItems" :key="item._id">
-        <MenuItem :item="item"></MenuItem>
+      <div class="menu-items" >
+        <div v-for="item in menuItem.menuItems" :key="item._id">
+          <MenuItem :item="item"></MenuItem>
+      </div>
       </div>
     </div>
   </div>
@@ -69,6 +71,7 @@ export default {
   flex-direction: column;
   display: flex;
   align-items: flex-start;
+  padding: 12px;
 }
 
 .close-header {
@@ -131,5 +134,13 @@ export default {
   border-radius: var(--Radius-4-max, 8px);
   border: 1px solid var(--amber-10);
   background: var(--amber-4);
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
 }
 </style>
