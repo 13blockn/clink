@@ -38,6 +38,10 @@ onMounted(async () => {
       center: { lat: 41.92717361450195, lng: -87.6483383178711 },
       zoom: 14,
       mapId: "68a6932c070b07d5",
+      fullscreenControl: false,
+      mapTypeControl: false,
+      streetViewControl: false,
+      zoomControl: false,
     };
 
     // TODO: The second import load causes an unecessary load
