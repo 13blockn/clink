@@ -6,6 +6,7 @@ import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import SearchResults from "../components/SearchResults.vue";
 import RestaurantMapService from "../utils/search";
+import FullButton from "../components/FullButton.vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
@@ -63,11 +64,17 @@ const handleSearchDrinks = async () => {
 const handleSearchCocktails = async () => {
   await restaurantMapService.searchCocktails(queryCocktail);
 };
+
+const doNothing = () => {
+  console.log("Post new review clicked");
+};
 </script>
 
 <template>
   <div class="search-container">
-    <h1>Your Favorite Drink Awaits</h1>
+    <div class="map-container">
+      <div id="map"></div>
+    </div>
     <div class="search-restaurant">
       <input type="text" v-model="query" placeholder="Enter restaurant name" />
       <button @click="handleSearch">Search Restaurants</button>
@@ -78,20 +85,18 @@ const handleSearchCocktails = async () => {
         type="text"
         v-model="queryDrink"
         placeholder="Gin, Vodka, Beer, etc."
+        @keyup.enter="handleSearchDrinks"
       />
-      <button @click="handleSearchDrinks">Search By Drink</button>
     </div>
-    <div>
+    <div class="search-input-container">
       <input
         class="search-input"
         type="text"
         v-model="queryCocktail"
-        placeholder="Gin + Tonic, Manhattan, etc."
+        placeholder="Search Clink"
+        @keyup.enter="handleSearchCocktails"
       />
-      <button @click="handleSearchCocktails">Search By Cocktail</button>
-    </div>
-    <div class="map-container">
-      <div id="map"></div>
+      <FullButton :onClick="doNothing" label="Post New Review"></FullButton>
     </div>
     <menu-item-modal
       v-if="selectedMenuItem"
@@ -108,8 +113,10 @@ const handleSearchCocktails = async () => {
 
 <style scoped>
 .search-container {
-  width: 100%;
-  padding: 20px; /* Add padding for spacing */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 393px;
 }
 
 .search-restaurant {
@@ -117,15 +124,32 @@ const handleSearchCocktails = async () => {
   height: 0px;
 }
 
+.search-input-container {
+  display: flex;
+  padding: var(--Space-5, 24px) var(--Space-4, 16px);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--Space-4, 16px);
+  align-self: stretch;
+}
 .search-input {
-  width: 200px;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--Space-2, 8px);
+  align-self: stretch;
+}
+
+.search-liquor-input {
+  visibility: hidden;
+  height: 0px;
 }
 
 .map-container {
   position: relative; /* Ensure relative positioning for absolutely positioned children */
   width: 100%;
-  height: 400px; /* Set the fixed height of the map container */
+  height: 600px; /* Set the fixed height of the map container */
+  border-bottom: 1px solid var(--Neutral-color-Neutral-8, #b9bbc6);
 }
 
 #map {

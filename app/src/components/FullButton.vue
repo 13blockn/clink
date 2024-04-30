@@ -5,12 +5,16 @@ export default {
       type: Function,
       required: true,
     },
+    label: {
+      type: String,
+      required: true,
+    },
   },
 };
 </script>
 
 <template>
-  <button class="button" @click="onClick()">View Restaurant</button>
+  <button class="button" @click="onClick()">{{ label }}</button>
 </template>
 
 <style>
@@ -25,5 +29,6 @@ export default {
 
   border-radius: var(--Radius-4-max, 8px);
   background: var(--Accent-color-Accent-9, #46a758);
+  color: white;
 }
 </style>

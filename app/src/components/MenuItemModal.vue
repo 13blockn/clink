@@ -10,12 +10,15 @@
           <div class="header-title">{{ menuItem.restaurant }}</div>
           <div class="rating-chip">3.8</div>
         </div>
-        <FullButton :onClick="viewRestaurant"></FullButton>
+        <FullButton
+          :onClick="viewRestaurant"
+          label="View Restaurant"
+        ></FullButton>
       </div>
-      <div class="menu-items" >
+      <div class="menu-items">
         <div v-for="item in menuItem.menuItems" :key="item._id">
           <MenuItem :item="item"></MenuItem>
-      </div>
+        </div>
       </div>
     </div>
   </div>
