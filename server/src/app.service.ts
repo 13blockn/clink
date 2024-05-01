@@ -9,6 +9,7 @@ import OpenAI from 'openai';
 import { LiquorType } from './types/liquors';
 import { Client, PlaceInputType } from '@googlemaps/google-maps-services-js';
 import googleAxiosInstance from './gateways/google.maps.gateway';
+import { determineQueryContext } from './decision.engine';
 
 @Injectable()
 export class AppService {
@@ -50,7 +51,16 @@ export class AppService {
   async getRestaurantsByCocktail(
     query: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
-    return await this.menuService.getCocktailsTextSearch(query);
+    const queryContext = determineQueryContext(query);
+
+    if (queryContext.isCocktail) {
+      return await this.menuService.getCocktailsTextSearch(query);
+    } else if (queryContext.isLiquorType) {
+      return await this.getRestaurantsByQuery(query);
+    } else {
+      throw new Error('Have not implemented response to return single menus');
+      //return await this.getMenusByName(query);
+    }
   }
 
   async getRestaurantDetails(id: string): Promise<RestuarantDetailsDto> {
