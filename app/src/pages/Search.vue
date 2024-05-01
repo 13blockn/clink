@@ -12,7 +12,6 @@ const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
 const query = ref("");
 const queryDrink = ref("");
-const queryCocktail = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
@@ -64,7 +63,6 @@ const handleSearchDrinks = async () => {
 };
 
 const handleSearchCocktails = async (query: string) => {
-  console.log(`Search.vue ${query}`);
   await restaurantMapService.searchCocktails(query);
 };
 
@@ -93,7 +91,6 @@ const doNothing = () => {
     </div>
     <div class="search-input-container">
       <TextField
-        :query="queryCocktail"
         :handleSearch="handleSearchCocktails"
         placeholder="Search Clink"
       ></TextField>

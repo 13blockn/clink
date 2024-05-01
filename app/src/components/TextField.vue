@@ -2,11 +2,12 @@
 import { MagnifyingGlassIcon, Cross1Icon } from "@radix-icons/vue";
 
 export default {
+  data() {
+    return {
+      inputText: "",
+    };
+  },
   props: {
-    query: {
-      type: String,
-      required: true,
-    },
     handleSearch: {
       type: Function,
       required: true,
@@ -17,15 +18,12 @@ export default {
     },
   },
   methods: {
-    async handleSearchBinding(value: string) {
-      console.log(`Handle search binding input: ${JSON.stringify(value)}`);
-      await this.handleSearch(value);
+    async handleSearchBinding() {
+      console.log(this.inputText);
+      await this.handleSearch(this.inputText);
     },
-    clearQuery() {
-      console.log("erase query input");
-    },
-    updateQuery(value: string) {
-      this.$emit("queryCocktail", value);
+    clearInputText() {
+      this.inputText = "";
     },
   },
   components: {
@@ -41,11 +39,11 @@ export default {
     <input
       class="search-input"
       type="text"
-      :value="query"
+      v-model="inputText"
       :placeholder="placeholder"
-      @keyup.enter="handleSearchBinding($event.target.value)"
+      @keyup.enter="handleSearchBinding"
     />
-    <Cross1Icon v-if="query" @click="clearQuery" />
+    <Cross1Icon v-if="inputText" @click="clearInputText" />
   </div>
 </template>
 
