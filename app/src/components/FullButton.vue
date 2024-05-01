@@ -9,12 +9,19 @@ export default {
       type: String,
       required: true,
     },
+    icon: {
+      type: Object,
+      required: false,
+    },
   },
 };
 </script>
 
 <template>
-  <button class="button" @click="onClick()">{{ label }}</button>
+  <button class="button" @click="onClick()">
+    <span v-if="icon"><component class="icon" :is="icon" /></span>
+    {{ label }}
+  </button>
 </template>
 
 <style>
@@ -30,5 +37,10 @@ export default {
   border-radius: var(--Radius-4-max, 8px);
   background: var(--Accent-color-Accent-9, #46a758);
   color: white;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
 }
 </style>

@@ -7,6 +7,7 @@ import SearchResults from "../components/SearchResults.vue";
 import RestaurantMapService from "../utils/search";
 import FullButton from "../components/FullButton.vue";
 import TextField from "../components/TextField.vue";
+import { DropdownMenuIcon } from "@radix-icons/vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
@@ -15,6 +16,7 @@ const queryDrink = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
+const mapHeight = ref("520px");
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -64,6 +66,7 @@ const handleSearchDrinks = async () => {
 
 const handleSearchCocktails = async (query: string) => {
   await restaurantMapService.searchCocktails(query);
+  mapHeight.value = "319px";
 };
 
 const doNothing = () => {
@@ -73,7 +76,7 @@ const doNothing = () => {
 
 <template>
   <div class="search-container">
-    <div class="map-container">
+    <div class="map-container" :style="{ height: mapHeight }">
       <div id="map"></div>
     </div>
     <div class="search-restaurant">
@@ -94,7 +97,17 @@ const doNothing = () => {
         :handleSearch="handleSearchCocktails"
         placeholder="Search Clink"
       ></TextField>
-      <FullButton :onClick="doNothing" label="Post New Review"></FullButton>
+      <FullButton
+        v-if="searchResults.length === 0"
+        :onClick="doNothing"
+        label="Post New Review"
+      ></FullButton>
+      <FullButton
+        v-else
+        :onClick="doNothing"
+        :icon="DropdownMenuIcon"
+        label="Filter & Sort"
+      ></FullButton>
     </div>
     <menu-item-modal
       v-if="selectedMenuItem"
@@ -146,7 +159,6 @@ const doNothing = () => {
 .map-container {
   position: relative; /* Ensure relative positioning for absolutely positioned children */
   width: 100%;
-  height: 520px; /* Set the fixed height of the map container */
   border-bottom: 1px solid var(--Neutral-color-Neutral-8, #b9bbc6);
 }
 
