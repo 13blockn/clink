@@ -54,7 +54,7 @@ export class AppController {
   async getMenuItemsByCocktail(
     @Query('input') query: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
-    console.log('GetMenuItemsByCocktail');
+    console.log(`GetMenuItemsByCocktail ${query}`);
     return await this.appService.getRestaurantsByCocktail(query);
   }
 

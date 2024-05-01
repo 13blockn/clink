@@ -159,8 +159,8 @@ class RestaurantMapService {
     }
   }
 
-  async searchCocktails(queryCocktail: Ref<string>) {
-    if (!queryCocktail.value) {
+  async searchCocktails(queryCocktail: string) {
+    if (!queryCocktail) {
       console.error("Please enter a restaurant name");
       return;
     }
@@ -182,7 +182,7 @@ class RestaurantMapService {
       )) as google.maps.PlacesLibrary;
 
       const response = await axios.get(
-        `${import.meta.env.VITE_SERVICE_URL}/menus/cocktail?input=${queryCocktail.value}`,
+        `${import.meta.env.VITE_SERVICE_URL}/menus/cocktail?input=${queryCocktail}`,
       );
 
       let count = 0;

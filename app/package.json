@@ -12,6 +12,7 @@
   "dependencies": {
     "@googlemaps/js-api-loader": "^1.16.6",
     "@iconify/vue": "^4.1.2",
+    "@radix-icons/vue": "^1.0.0",
     "@radix-ui/themes": "^3.0.2",
     "axios": "^1.6.8",
     "radix-vue": "^1.7.1",

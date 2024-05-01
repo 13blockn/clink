@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { onMounted, ref, shallowRef } from "vue";
+import { Ref, onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import SearchResults from "../components/SearchResults.vue";
 import RestaurantMapService from "../utils/search";
 import FullButton from "../components/FullButton.vue";
+import TextField from "../components/TextField.vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null);
@@ -62,8 +63,9 @@ const handleSearchDrinks = async () => {
   await restaurantMapService.searchDrinks(queryDrink);
 };
 
-const handleSearchCocktails = async () => {
-  await restaurantMapService.searchCocktails(queryCocktail);
+const handleSearchCocktails = async (query: string) => {
+  console.log(`Search.vue ${query}`);
+  await restaurantMapService.searchCocktails(query);
 };
 
 const doNothing = () => {
@@ -90,13 +92,11 @@ const doNothing = () => {
       />
     </div>
     <div class="search-input-container">
-      <input
-        class="search-input"
-        type="text"
-        v-model="queryCocktail"
+      <TextField
+        :query="queryCocktail"
+        :handleSearch="handleSearchCocktails"
         placeholder="Search Clink"
-        @keyup.enter="handleSearchCocktails"
-      />
+      ></TextField>
       <FullButton :onClick="doNothing" label="Post New Review"></FullButton>
     </div>
     <menu-item-modal
