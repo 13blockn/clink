@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ref, onMounted, ref, shallowRef } from "vue";
+import { onMounted, ref, shallowRef } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
