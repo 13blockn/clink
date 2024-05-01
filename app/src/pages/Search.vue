@@ -8,15 +8,17 @@ import RestaurantMapService from "../utils/search";
 import FullButton from "../components/FullButton.vue";
 import TextField from "../components/TextField.vue";
 import { DropdownMenuIcon } from "@radix-icons/vue";
+import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 
 const restaurant_menu = ref([]);
-const map = shallowRef<google.maps.Map | null>(null);
+const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
 const query = ref("");
 const queryDrink = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
 const mapHeight = ref("520px");
+const showSortView = ref(false);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -72,10 +74,15 @@ const handleSearchCocktails = async (query: string) => {
 const doNothing = () => {
   console.log("Post new review clicked");
 };
+
+const setSortView = (isEnabled: boolean) => {
+  showSortView.value = isEnabled;
+};
 </script>
 
 <template>
-  <div class="search-container">
+  <FilterSortDrawer :onExit="setSortView" v-if="showSortView" />
+  <div v-else class="search-container">
     <div class="map-container" :style="{ height: mapHeight }">
       <div id="map"></div>
     </div>
@@ -104,7 +111,7 @@ const doNothing = () => {
       ></FullButton>
       <FullButton
         v-else
-        :onClick="doNothing"
+        :onClick="() => setSortView(true)"
         :icon="DropdownMenuIcon"
         label="Filter & Sort"
       ></FullButton>

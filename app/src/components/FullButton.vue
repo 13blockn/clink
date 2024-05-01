@@ -10,7 +10,7 @@ export default {
       required: true,
     },
     icon: {
-      type: Object,
+      type: Function, // This probably shouldn't be a function, but the icon is FunctionComponent type
       required: false,
     },
   },

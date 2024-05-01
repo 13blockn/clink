@@ -19,9 +19,15 @@ export default {
       ],
     };
   },
+  props: {
+    onExit: {
+      type: Function,
+      required: true,
+    },
+  },
   methods: {
     loadMore(filter: any) {
-      filter.showMoreOptions = !filter.showMoreOptions; // Toggle the flag
+      filter.showMoreOptions = !filter.showMoreOptions;
     },
   },
   components: { SelectIcon },
@@ -31,7 +37,7 @@ export default {
 <template>
   <div class="container">
     <div class="header">
-      <div class="header-text">Filters & Sort</div>
+      <div class="header-text" @click="onExit(false)">Filters & Sort</div>
       <SelectIcon></SelectIcon>
     </div>
     <div class="content">
