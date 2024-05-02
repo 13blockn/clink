@@ -1,6 +1,7 @@
 <script lang="ts">
 import { SelectIcon } from "radix-vue";
-import { cocktailOptions } from "../../../shared/cocktails"
+import { cocktailOptions } from "../../../shared/cocktails";
+import Checkbox from "./shadcn-vue/Checkbox.vue";
 export default {
   // For now, hard code the data. Eventually use props to pass in filter options
   data() {
@@ -33,7 +34,7 @@ export default {
       filter.showMoreOptions = !filter.showMoreOptions;
     },
   },
-  components: { SelectIcon },
+  components: { SelectIcon, Checkbox },
 };
 </script>
 
@@ -57,7 +58,13 @@ export default {
           :key="index"
           class="filter-category-options"
         >
-          {{ option }}
+          <Checkbox id="foo" />
+          <label
+            for="terms"
+            class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          >
+            {{ option }}
+          </label>
         </div>
         <div v-if="filter.additionalOptions">
           <div
