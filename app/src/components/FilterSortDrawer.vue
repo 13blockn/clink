@@ -1,8 +1,11 @@
 <script lang="ts">
 import { SelectIcon } from "radix-vue";
+import { cocktailOptions } from "../../../shared/cocktails"
 export default {
   // For now, hard code the data. Eventually use props to pass in filter options
   data() {
+    const mainCocktailOptions = cocktailOptions.slice(0, 5);
+    const additionalCocktailOptions = cocktailOptions.slice(5);
     return {
       filterOptions: [
         {
@@ -12,8 +15,8 @@ export default {
         },
         {
           filterCategory: "Drinks",
-          options: ["A", "B", "C", "D"],
-          additionalOptions: ["E", "F"],
+          options: mainCocktailOptions,
+          additionalOptions: additionalCocktailOptions,
           showMoreOptions: false,
         },
       ],
