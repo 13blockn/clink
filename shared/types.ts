@@ -36,3 +36,20 @@ export type RestuarantDetailsDto = MenuShared & {
   googleRating: any;
   googlePhotos: any;
 }
+
+export enum LiquorType {
+  Vodka = 'vodka',
+  Tequila = 'tequila',
+  Rum = 'rum',
+  Gin = 'gin',
+  Whiskey = 'whiskey',
+  Sake = 'sake',
+  Wine = 'wine',
+  Beer = 'beer',
+  Cognac = 'cognac',
+  Cider = 'cider',
+  Prosecco = 'prosecco',
+  Liqueur = 'liqueur',
+  Champagne = 'champagne',
+  SparklingWine = 'sparkling wine',
+}

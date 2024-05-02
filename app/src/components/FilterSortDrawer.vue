@@ -2,11 +2,15 @@
 import { SelectIcon } from "radix-vue";
 import { cocktailOptions } from "../../../shared/cocktails";
 import Checkbox from "./shadcn-vue/Checkbox.vue";
+import { LiquorType } from "../../../shared/types"
 export default {
   // For now, hard code the data. Eventually use props to pass in filter options
   data() {
     const mainCocktailOptions = cocktailOptions.slice(0, 5);
     const additionalCocktailOptions = cocktailOptions.slice(5);
+
+    const mainLiquorOptions = Object.values(LiquorType).slice(0,5);
+    const additionalLiquorOptions = Object.values(LiquorType).slice(5);
     return {
       filterOptions: [
         {
@@ -20,6 +24,12 @@ export default {
           additionalOptions: additionalCocktailOptions,
           showMoreOptions: false,
         },
+        {
+          filterCategory: "Spirit Base",
+          options: mainLiquorOptions,
+          additionalOptions: additionalLiquorOptions,
+          showMoreOptions: false,
+        }
       ],
     };
   },
@@ -39,7 +49,7 @@ export default {
 </script>
 
 <template>
-  <div class="container">
+  <div class="drawer-container">
     <div class="header">
       <div class="header-text" @click="onExit(false)">Filters & Sort</div>
       <SelectIcon></SelectIcon>
@@ -58,7 +68,7 @@ export default {
           :key="index"
           class="filter-category-options"
         >
-          <Checkbox id="foo" />
+          <Checkbox id="terms" />
           <label
             for="terms"
             class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
@@ -84,7 +94,7 @@ export default {
 </template>
 
 <style>
-.container {
+.drawer-container {
   display: flex;
   width: 393px;
   flex-direction: column;
@@ -152,9 +162,14 @@ export default {
 
 .filter-category-options {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  height: 24px;
+  padding: 0px 12px;
+  align-items: center;
+  gap: 8px;
   align-self: stretch;
+
+  border-radius: 4px;
+  background: var(--Panel-solid, #FFF);
 }
 
 .load-more {
