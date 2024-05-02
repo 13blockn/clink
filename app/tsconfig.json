@@ -20,7 +20,11 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
 
-    "types": ["googlemaps"]
+    "types": ["googlemaps"],
+    "paths": {
+      "@/components/*": ["./@/components/*"],
+      "@/lib/*": ["./@/lib/*"],
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],
   "references": [{ "path": "./tsconfig.node.json" }]
