@@ -1,6 +1,7 @@
 <script lang="ts">
 import { SelectIcon } from "radix-vue";
 import { cocktailOptions } from "../../../shared/cocktails"
+import { Checkbox } from "/Users/drblock/development/clink/app/@/components/ui/checkbox/"
 export default {
   // For now, hard code the data. Eventually use props to pass in filter options
   data() {
@@ -33,7 +34,7 @@ export default {
       filter.showMoreOptions = !filter.showMoreOptions;
     },
   },
-  components: { SelectIcon },
+  components: { SelectIcon, Checkbox },
 };
 </script>
 
@@ -57,7 +58,7 @@ export default {
           :key="index"
           class="filter-category-options"
         >
-          {{ option }}
+          <Checkbox id="option"/>
         </div>
         <div v-if="filter.additionalOptions">
           <div
