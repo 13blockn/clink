@@ -42,6 +42,7 @@
           :title="post.item.name"
           :content="post.review"
           :description="post.restaurant"
+          :rating="post.rating"
         ></Card>
       </div>
     </div>

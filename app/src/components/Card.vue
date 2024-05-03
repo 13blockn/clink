@@ -20,6 +20,10 @@ export default {
       type: String,
       required: false,
     },
+    rating: {
+      type: Number,
+      required: false,
+    },
     content: {
       type: String,
       required: true,
@@ -52,7 +56,14 @@ export default {
 <template>
   <Card class="item-container">
     <CardHeader class="header-row">
-      <CardTitle class="header-title">{{ title }}</CardTitle>
+      <CardTitle class="header-title">
+        {{ title }}
+        <div class="ratings-container">
+          <div v-for="index in rating" :key="index">
+            <img src="../assets/radix-icons/star.svg" />
+          </div>
+        </div>
+      </CardTitle>
       <CardDescription class="restaurant-name" v-if="description">{{
         description
       }}</CardDescription>
@@ -95,6 +106,8 @@ export default {
   color: var(--Tokens-Colors-text, #1c2024);
   display: flex;
   flex: auto;
+  justify-content: space-between;
+  align-self: stretch;
   /* Typography/4/Medium */
   font-family: "SF Pro";
   font-size: 18px;
@@ -104,14 +117,8 @@ export default {
   letter-spacing: -0.04px;
 }
 
-.rating-chip {
+.ratings-container {
   display: flex;
-  padding: 2px var(--Space-2, 8px);
-  align-items: center;
-  gap: var(--Space-1, 4px);
-  border-radius: var(--Radius-4-max, 8px);
-  border: 1px solid var(--amber-10);
-  background: var(--amber-4);
 }
 
 .restaurant-name {
