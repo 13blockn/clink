@@ -2,6 +2,7 @@
 
 import { Injectable } from '@nestjs/common';
 import { Profile, Stats, Post } from '../../../shared/profile-types';
+import { MenuItemShared } from '../../../shared/types';
 
 @Injectable()
 export class UserService {
@@ -23,11 +24,17 @@ export class UserService {
     return [
       {
         id: 0,
-        content: 'My first post',
+        item: { name: 'French 75' } as any as MenuItemShared,
+        restaurant: 'Mon Ami Gabi',
+        review: 'Nice presentation, cheap champagne',
+        rating: 3,
       },
       {
-        id: 1,
-        content: 'My second post',
+        id: 0,
+        item: { name: 'Espresso Martini' } as any as MenuItemShared,
+        restaurant: "Dom's Kitchen and Market",
+        review: 'My favorite espresso martini',
+        rating: 5,
       },
     ];
   }

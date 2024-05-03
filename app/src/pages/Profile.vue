@@ -1,35 +1,48 @@
 <template>
   <div class="account-page">
-    <div class="profile-info">
+    <div class="header">
       <img
-        src="./profile_photo_sm.jpeg"
-        alt="Profile Photo"
-        class="profile-photo"
+        src="../assets/radix-icons/arrow-left.svg"
+        style="width: 32px; height: 32px"
       />
-      <h2>{{ username }}</h2>
-      <p>{{ fullName }}</p>
+      <!-- This should be an imported component-->
+      <span class="header-text"> Profile </span>
+      <img
+        src="../assets/radix-icons/gear.svg"
+        style="width: 32px; height: 32px"
+      />
     </div>
-    <div class="follower-following-posts">
-      <div class="widget">
-        <h3 class="profile-stats">Followers</h3>
-        <p>{{ followers }}</p>
+    <div class="profile-container">
+      <div class="user-info">
+        <img
+          src="./profile_photo_sm.jpeg"
+          alt="Profile Photo"
+          class="profile-photo"
+        />
+        <div class="profile-info">
+          <span class="display-name"> {{ fullName }}</span>
+          <div class="profile-data">
+            <span class="profile-text"> {{ posts }} Reviews</span>
+            <span class="divider"></span>
+            <span class="profile-text"> {{ followers }} Followers</span>
+            <span class="divider"></span>
+            <span class="profile-text"> {{ following }} Following</span>
+          </div>
+        </div>
       </div>
-      <div class="widget">
-        <h3 class="profile-stats">Following</h3>
-        <p>{{ following }}</p>
-      </div>
-      <div class="widget">
-        <h3 class="profile-stats">Posts</h3>
-        <p>{{ posts }}</p>
-      </div>
+      <FullButton :onClick="doNothing" label="Post New Review"></FullButton>
     </div>
-    <div class="previous-posts">
-      <h2>Previous Posts</h2>
-      <ul>
-        <li v-for="post in previousPosts" :key="post.id">
-          {{ post.content }}
-        </li>
-      </ul>
+    <div class="reviews-container">
+      <div class="tabs">
+        <div class="tab-content">My Reviews</div>
+        <div class="tab-content">Following</div>
+      </div>
+      <div class="reviews" v-for="post in previousPosts" :key="post.id">
+        <MenuItem
+          :item="post.item"
+          :restaurant-name="post.restaurant"
+        ></MenuItem>
+      </div>
     </div>
   </div>
 </template>
@@ -37,12 +50,9 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted } from "vue";
 import axios, { AxiosResponse } from "axios";
-import { Profile, Stats } from "../../../shared/profile-types";
-
-interface Post {
-  id: number;
-  content: string;
-}
+import { Profile, Stats, Post } from "../../../shared/profile-types";
+import FullButton from "../components/FullButton.vue";
+import MenuItem from "../components/MenuItem.vue";
 
 export default defineComponent({
   setup() {
@@ -63,7 +73,6 @@ export default defineComponent({
       username.value = response.data.username;
       fullName.value = response.data.fullName;
     };
-
     const fetchFollowerFollowingPosts = async () => {
       const response: AxiosResponse<Stats> =
         await axiosInstance.get("/user/stats");
@@ -71,19 +80,16 @@ export default defineComponent({
       following.value = response.data.following;
       posts.value = response.data.posts;
     };
-
     const fetchPreviousPosts = async () => {
       const response: AxiosResponse<Post[]> =
         await axiosInstance.get("/user/posts");
       previousPosts.value = response.data; // Set previous posts received from API
     };
-
     onMounted(async () => {
       await fetchProfileInfo();
       await fetchFollowerFollowingPosts();
       await fetchPreviousPosts();
     });
-
     return {
       profilePhoto,
       username,
@@ -94,34 +100,143 @@ export default defineComponent({
       previousPosts,
     };
   },
+  components: { FullButton, MenuItem },
+  methods: {
+    doNothing() {
+      console.log("post new review");
+    },
+  },
 });
 </script>
 
 <style scoped>
 .account-page {
-  /* Add styling for account page */
-}
-.profile-info {
-  /* Add styling for profile info section */
-}
-.profile-photo {
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-}
-.follower-following-posts {
   display: flex;
-  justify-content: space-between;
-}
-.widget {
-  display: flex;
+  width: 393px;
   flex-direction: column;
+  align-items: center;
 }
 
-.profile-stats {
-  margin: 0px;
+.header {
+  display: flex;
+  padding: 16px;
+  justify-content: space-between;
+  align-self: stretch;
+
+  border-bottom: 1px solid var(--Accent-color-Accent-11, #297c3b);
+  background: var(--Accent-color-Accent-9, #46a758);
 }
-.previous-posts {
-  /* Add styling for previous posts section */
+
+.header-text {
+  color: var(--Tokens-Colors-contrast-white, #fff);
+  font-family: Inter;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.profile-container {
+  display: flex;
+  padding: var(--Space-3, 12px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--Space-3, 12px);
+  align-self: stretch;
+
+  border-bottom: 1px solid var(--Neutral-color-Neutral-6, #dddde3);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--Space-3, 12px);
+  align-self: stretch;
+}
+.profile-photo {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  /* padding: 8px; */
+
+  border-radius: 8px;
+  /* background: url('./profile_photo_sm.jpeg') lightgray 0px 0px / 100% 147.486% no-repeat; */
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--Space-1, 4px);
+  flex: 1 0 0;
+}
+
+.display-name {
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  color: var(--Tokens-Colors-text, #1c2024);
+
+  /* Typography/5/Bold */
+  font-family: "SF Pro";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 28px; /* 140% */
+  letter-spacing: -0.08px;
+}
+
+.profile-data {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  gap: var(--Space-1, 4px) var(--Space-2, 8px);
+  align-self: stretch;
+  flex-wrap: wrap;
+}
+
+.profile-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+
+  overflow: hidden;
+  color: var(--Tokens-Colors-text, #1c2024);
+  text-overflow: ellipsis;
+  /* Typography/3/Light */
+  font-family: "SF Pro";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 274;
+  line-height: 24px; /* 150% */
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background: var(--Neutral-color-Neutral-Alpha-8, rgba(0, 8, 47, 0.28));
+}
+.reviews-container {
+  display: flex;
+  padding: var(--Space-3, 12px);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--Space-3, 12px);
+  flex: 1 0 0;
+  align-self: stretch;
+}
+.tabs {
+  display: flex;
+  height: var(--Space-7, 40px);
+  align-self: stretch;
+}
+
+.tab-content {
+  display: flex;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  justify-content: center;
 }
 </style>

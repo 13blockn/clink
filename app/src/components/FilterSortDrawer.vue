@@ -3,7 +3,7 @@ import { SelectIcon } from "radix-vue";
 import { cocktailOptions } from "../../../shared/cocktails";
 import Checkbox from "./shadcn-vue/Checkbox.vue";
 import { LiquorType } from "../../../shared/types";
-import CommandExample from "./CommandExample.vue";
+import ComboBox from "./ComboBox.vue";
 export default {
   // For now, hard code the data. Eventually use props to pass in filter options
   data() {
@@ -45,7 +45,7 @@ export default {
       filter.showMoreOptions = !filter.showMoreOptions;
     },
   },
-  components: { SelectIcon, Checkbox, CommandExample },
+  components: { SelectIcon, Checkbox, ComboBox },
 };
 </script>
 
@@ -53,13 +53,10 @@ export default {
   <div class="drawer-container">
     <div class="header">
       <div class="header-text" @click="onExit(false)">Filters & Sort</div>
-      <SelectIcon></SelectIcon>
-      <CommandExample />
     </div>
     <div class="content">
       <div class="dropdown">
-        <!-- Find dropdown component to use. Radix-vue is a mess-->
-        Sort By
+        <!-- <ComboBox></ComboBox> -->
       </div>
       <div v-for="filter in filterOptions" class="filter-category">
         <div class="filter-category-header">{{ filter.filterCategory }}</div>
