@@ -32,12 +32,13 @@
       </div>
       <FullButton :onClick="doNothing" label="Post New Review"></FullButton>
     </div>
-    <div class="reviews-container">
-      <div class="tabs">
-        <div class="tab-content">My Reviews</div>
-        <div class="tab-content">Following</div>
-      </div>
-      <div class="reviews" v-for="post in previousPosts" :key="post.id">
+    <Tabs class="reviews-container" default-value="reviews">
+      <TabsList class="tabs">
+        <TabsTrigger class="tab-trigger" value="reviews">My Reviews</TabsTrigger>
+        <TabsTrigger class="tab-trigger" value="following">Following</TabsTrigger>
+      </TabsList>
+      <TabsContent class="tab-content" value="reviews">
+        <div class="reviews" v-for="post in previousPosts" :key="post.id">
         <Card
           :title="post.item.name"
           :content="post.review"
@@ -45,7 +46,11 @@
           :rating="post.rating"
         ></Card>
       </div>
-    </div>
+      </TabsContent>
+      <TabsContent value="following">
+        You are following your heart
+      </TabsContent>
+    </Tabs>
   </div>
 </template>
 
@@ -56,6 +61,7 @@ import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import MenuItem from "../components/MenuItem.vue";
 import Card from "../components/Card.vue";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default defineComponent({
   setup() {
@@ -103,7 +109,7 @@ export default defineComponent({
       previousPosts,
     };
   },
-  components: { FullButton, MenuItem, Card },
+  components: { FullButton, MenuItem, Card, Tabs, TabsContent, TabsTrigger, TabsList },
   methods: {
     doNothing() {
       console.log("post new review");
@@ -221,13 +227,7 @@ export default defineComponent({
   background: var(--Neutral-color-Neutral-Alpha-8, rgba(0, 8, 47, 0.28));
 }
 .reviews-container {
-  display: flex;
-  padding: var(--Space-3, 12px);
-  flex-direction: column;
-  align-items: center;
-  gap: var(--Space-3, 12px);
-  flex: 1 0 0;
-  align-self: stretch;
+  padding: 12px;
 }
 .tabs {
   display: flex;
@@ -235,11 +235,21 @@ export default defineComponent({
   align-self: stretch;
 }
 
-.tab-content {
+.tab-trigger {
   display: flex;
   align-items: center;
   flex: 1 0 0;
   align-self: stretch;
   justify-content: center;
+}
+
+.tab-content {
+  display: flex;
+  padding: var(--Space-3, 12px);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--Space-3, 12px);
+  flex: 1 0 0;
+  align-self: stretch;
 }
 </style>
