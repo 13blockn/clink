@@ -26,7 +26,8 @@ export class UserService {
         id: 0,
         item: { name: 'French 75' } as any as MenuItemShared,
         restaurant: 'Mon Ami Gabi',
-        review: 'Nice presentation, cheap champagne',
+        review:
+          'Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. ',
         rating: 3,
       },
       {

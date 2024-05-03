@@ -38,10 +38,11 @@
         <div class="tab-content">Following</div>
       </div>
       <div class="reviews" v-for="post in previousPosts" :key="post.id">
-        <MenuItem
-          :item="post.item"
-          :restaurant-name="post.restaurant"
-        ></MenuItem>
+        <Card
+          :title="post.item.name"
+          :content="post.review"
+          :description="post.restaurant"
+        ></Card>
       </div>
     </div>
   </div>
@@ -53,6 +54,7 @@ import axios, { AxiosResponse } from "axios";
 import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import MenuItem from "../components/MenuItem.vue";
+import Card from "../components/Card.vue";
 
 export default defineComponent({
   setup() {
@@ -100,7 +102,7 @@ export default defineComponent({
       previousPosts,
     };
   },
-  components: { FullButton, MenuItem },
+  components: { FullButton, MenuItem, Card },
   methods: {
     doNothing() {
       console.log("post new review");

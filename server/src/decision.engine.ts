@@ -1,4 +1,4 @@
-import { cocktailKeywords } from "../../shared/cocktails";
+import { cocktailKeywords } from '../../shared/cocktails';
 
 export interface QueryContext {
   isRestaurant: boolean;
