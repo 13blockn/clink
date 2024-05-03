@@ -22,4 +22,9 @@ export class UserController {
   async getPreviousPosts(): Promise<Post[]> {
     return this.userService.getPreviousPosts();
   }
+
+  @Get('following')
+  async getFollowingList(): Promise<any[]> {
+    return this.userService.getFollowing();
+  }
 }

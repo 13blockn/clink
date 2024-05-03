@@ -34,21 +34,51 @@
     </div>
     <Tabs class="reviews-container" default-value="reviews">
       <TabsList class="tabs">
-        <TabsTrigger class="tab-trigger" value="reviews">My Reviews</TabsTrigger>
-        <TabsTrigger class="tab-trigger" value="following">Following</TabsTrigger>
+        <TabsTrigger class="tab-trigger" value="reviews"
+          >My Reviews</TabsTrigger
+        >
+        <TabsTrigger class="tab-trigger" value="following"
+          >Following</TabsTrigger
+        >
       </TabsList>
       <TabsContent class="tab-content" value="reviews">
         <div class="reviews" v-for="post in previousPosts" :key="post.id">
-        <Card
-          :title="post.item.name"
-          :content="post.review"
-          :description="post.restaurant"
-          :rating="post.rating"
-        ></Card>
-      </div>
+          <Card
+            :title="post.item.name"
+            :content="post.review"
+            :description="post.restaurant"
+            :rating="post.rating"
+          ></Card>
+        </div>
       </TabsContent>
       <TabsContent value="following">
-        You are following your heart
+        <div v-for="(follow, index) in followingList" :key="index">
+          <div class="user-info">
+            <img
+              src="./profile_photo_sm.jpeg"
+              alt="Profile Photo"
+              class="profile-photo"
+            />
+            <div class="profile-info">
+              <span class="display-name">
+                {{ follow.userProfile.fullName }}</span
+              >
+              <div class="profile-data">
+                <span class="profile-text">
+                  {{ follow.userStats.posts }} Reviews</span
+                >
+                <span class="divider"></span>
+                <span class="profile-text">
+                  {{ follow.userStats.followers }} Followers</span
+                >
+                <span class="divider"></span>
+                <span class="profile-text">
+                  {{ follow.userStats.following }} Following</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
       </TabsContent>
     </Tabs>
   </div>
@@ -61,7 +91,7 @@ import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import MenuItem from "../components/MenuItem.vue";
 import Card from "../components/Card.vue";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default defineComponent({
   setup() {
@@ -72,6 +102,7 @@ export default defineComponent({
     const following = ref(0);
     const posts = ref(0);
     const previousPosts = ref<Post[]>([]);
+    const followingList = ref<any[]>([]);
     const axiosInstance = axios.create({
       baseURL: import.meta.env.VITE_SERVICE_URL,
     });
@@ -92,12 +123,20 @@ export default defineComponent({
     const fetchPreviousPosts = async () => {
       const response: AxiosResponse<Post[]> =
         await axiosInstance.get("/user/posts");
-      previousPosts.value = response.data; // Set previous posts received from API
+      previousPosts.value = response.data;
+    };
+
+    // Fetch on tab click rather than mount
+    const fetchFollowingList = async () => {
+      const response: AxiosResponse<any[]> =
+        await axiosInstance.get("/user/following");
+      followingList.value = response.data;
     };
     onMounted(async () => {
       await fetchProfileInfo();
       await fetchFollowerFollowingPosts();
       await fetchPreviousPosts();
+      await fetchFollowingList();
     });
     return {
       profilePhoto,
@@ -107,9 +146,18 @@ export default defineComponent({
       following,
       posts,
       previousPosts,
+      followingList,
     };
   },
-  components: { FullButton, MenuItem, Card, Tabs, TabsContent, TabsTrigger, TabsList },
+  components: {
+    FullButton,
+    MenuItem,
+    Card,
+    Tabs,
+    TabsContent,
+    TabsTrigger,
+    TabsList,
+  },
   methods: {
     doNothing() {
       console.log("post new review");

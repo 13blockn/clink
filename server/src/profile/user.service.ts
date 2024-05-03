@@ -39,4 +39,16 @@ export class UserService {
       },
     ];
   }
+
+  async getFollowing(): Promise<any[]> {
+    const followingList = [];
+    for (let i = 0; i < 4; i++) {
+      followingList.push({
+        userProfile: await this.getUserProfile(),
+        userStats: await this.getUserStats(),
+      });
+    }
+
+    return followingList;
+  }
 }
