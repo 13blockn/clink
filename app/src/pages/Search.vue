@@ -12,8 +12,6 @@ import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
-const query = ref("");
-const queryDrink = ref("");
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
@@ -58,14 +56,6 @@ onMounted(async () => {
   }
 });
 
-const handleSearch = async () => {
-  await restaurantMapService.search(query);
-};
-
-const handleSearchDrinks = async () => {
-  await restaurantMapService.searchDrinks(queryDrink);
-};
-
 const handleSearchCocktails = async (query: string) => {
   await restaurantMapService.searchCocktails(query);
   mapHeight.value = "319px";
@@ -85,19 +75,6 @@ const setSortView = (isEnabled: boolean) => {
   <div v-else class="search-container">
     <div class="map-container" :style="{ height: mapHeight }">
       <div id="map"></div>
-    </div>
-    <div class="search-restaurant">
-      <input type="text" v-model="query" placeholder="Enter restaurant name" />
-      <button @click="handleSearch">Search Restaurants</button>
-    </div>
-    <div class="search-liquor-input">
-      <input
-        class="search-input"
-        type="text"
-        v-model="queryDrink"
-        placeholder="Gin, Vodka, Beer, etc."
-        @keyup.enter="handleSearchDrinks"
-      />
     </div>
     <div class="search-input-container">
       <TextField

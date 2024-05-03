@@ -98,13 +98,11 @@ export class MenuService {
     return results;
   }
 
-  // Function to calculate similarity between two strings
   calculateSimilarity(str1: string, str2: string): number {
     if (!str1 || !str2) return 0;
 
     const str1Upper = str1.toUpperCase();
     const str2Upper = str2.toUpperCase();
-    // Find some utility that would use Levenshtein distance?
 
     const distance = levenshteinDistance(str1Upper, str2Upper);
     // Calculate similarity (1 - normalized distance)
