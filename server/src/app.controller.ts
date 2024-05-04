@@ -12,6 +12,7 @@ import {
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
+  // NO LONGER USED
   @Get('/restaurants')
   @ApiOperation({
     summary: 'Return one restaurant from the list. Used for proof of concept',
@@ -22,14 +23,16 @@ export class AppController {
     return await this.appService.getMenu();
   }
 
+  // NO LONGER USED
   @Get('/menus')
   @ApiOperation({ summary: 'Get a single menu via restaurant name' })
   @ApiResponse({ status: 200, description: 'A single menu object' })
-  async getMenusByName(@Query('name') name: string): Promise<MenuShared[]> {
+  async getMenusByName(@Query('name') name: string): Promise<MenuItemWithRestaurantShared[]> {
     console.log('GetMenusByName');
     return await this.appService.getMenusByName(name);
   }
 
+  // NO LONGER USED
   @Get('/menus/drink')
   @ApiOperation({
     summary:

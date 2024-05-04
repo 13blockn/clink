@@ -17,10 +17,20 @@ export class MenuService {
     return this.menuModel.findOne().exec();
   }
 
-  async getMenusByName(name: string): Promise<MenuShared[]> {
-    return this.menuModel
+  async getMenusByName(name: string): Promise<MenuItemWithRestaurantShared[]> {
+    const menus = await this.menuModel
       .find({ name: { $regex: name, $options: 'i' } })
       .exec();
+
+      return menus.map((menu: MenuShared) => {
+        return {
+          menuItems: menu.menu_items,
+          relevantMenuItems: [],
+          otherItems: [], // TODO track non filtered items
+          restaurant: menu.name,
+          restaurantId: menu._id,
+        }
+      })
   }
 
   async getCocktails(liquor: string): Promise<MenuItemWithRestaurantShared[]> {

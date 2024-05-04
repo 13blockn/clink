@@ -19,7 +19,7 @@ export class AppService {
     return this.menuService.findOne();
   }
 
-  async getMenusByName(name: string): Promise<MenuShared[]> {
+  async getMenusByName(name: string): Promise<MenuItemWithRestaurantShared[]> {
     return await this.menuService.getMenusByName(name);
   }
 
@@ -58,8 +58,7 @@ export class AppService {
     } else if (queryContext.isLiquorType) {
       return await this.getRestaurantsByQuery(query);
     } else {
-      throw new Error('Have not implemented response to return single menus');
-      //return await this.getMenusByName(query);
+      return await this.getMenusByName(query);
     }
   }
 

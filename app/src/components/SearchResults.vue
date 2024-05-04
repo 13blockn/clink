@@ -7,9 +7,17 @@
       :key="menuItem.restaurantId"
     >
       <MenuItem
+        v-if="menuItem.relevantMenuItems.length > 0"
         :item="menuItem.relevantMenuItems[0]"
         :restaurant-name="menuItem.restaurant"
       ></MenuItem>
+      <MenuItem
+        v-else
+        :item="menuItem.menuItems[0]"
+        :restaurant-name="menuItem.restaurant"
+      >
+      </MenuItem>
+      <!-- Search result should probably be visually different when the search returns a restaurant-->
       <button @click="viewRestaurant(index)">View Restaurant</button>
     </div>
   </div>
