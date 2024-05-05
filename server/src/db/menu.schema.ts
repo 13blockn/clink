@@ -3,9 +3,62 @@ import { Document, Types } from 'mongoose';
 
 export type MenuDocument = Menu & Document;
 
+const beverageTypeValidator = {
+  validator: function (values: string[]) {
+    const beverageTypes = ['cocktail', 'beer', 'wine', 'non-alcoholic'];
+    return values.every((value) => {
+      const lowercaseValue = value.toLowerCase();
+      return beverageTypes.includes(lowercaseValue);
+    });
+  },
+  message: props => `${props.value} is not a valid beverage type.`,
+};
+
+const liquorValidator = {
+  
+  validator: function (values: string[]) {
+    const liquorTypes = [
+      'vodka',
+      'tequila',
+      'rum',
+      'gin',
+      'whiskey',
+      'whisky',
+      'sake',
+      'wine',
+      'beer',
+      'cognac',
+      'cider',
+      'prosecco',
+      'liqueur',
+      'champagne',
+      'sparkling wine',
+      'non-alcoholic',
+      'vermouth',
+      'mezcal',
+      'bourbon',
+      'brandy',
+      'scotch',
+      'rye',
+      'grappa',
+      'moonshine',
+      'aperol',
+      'campari',
+      'benedictine',
+      'aquavit',
+      'shochu',
+    ];
+
+    return values.every((value) => {
+      const lowercaseValue = value.toLowerCase();
+      return liquorTypes.includes(lowercaseValue);
+    })
+  },
+  message: props => `${props.value} is not a valid liquor type.`,
+};
 @Schema()
 export class MenuItem {
-  // This might be a little hacky, be wary to use ID much
+  // This id isn't actually present on the object, I should eventually refactor
   @Prop({ type: Types.ObjectId, required: true })
   _id: string;
 
@@ -20,28 +73,13 @@ export class MenuItem {
 
   @Prop({
     type: [String],
-    enum: [
-      'vodka',
-      'tequila',
-      'rum',
-      'gin',
-      'whiskey',
-      'sake',
-      'wine',
-      'beer',
-      'cognac',
-      'cider',
-      'prosecco',
-      'liqueur',
-      'champagne',
-      'sparkling wine',
-    ],
+    validate: liquorValidator,
   })
   liquor: string[];
 
   @Prop({
     type: [String],
-    enum: ['cocktail', 'beer', 'wine', 'non-alcoholic'],
+    validate: beverageTypeValidator,
     name: 'beverage-type',
   })
   beverageType: string[];
