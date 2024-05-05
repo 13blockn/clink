@@ -48,6 +48,9 @@ export class MenuItem {
 
   @Prop({ required: false, name: 'cocktail-category' })
   cocktailCategory: string;
+
+  @Prop({ required: false, name: 'review-id' })
+  reviewId: string;
 }
 
 @Schema({ collection: 'menus' })
