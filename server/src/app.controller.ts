@@ -27,7 +27,9 @@ export class AppController {
   @Get('/menus')
   @ApiOperation({ summary: 'Get a single menu via restaurant name' })
   @ApiResponse({ status: 200, description: 'A single menu object' })
-  async getMenusByName(@Query('name') name: string): Promise<MenuItemWithRestaurantShared[]> {
+  async getMenusByName(
+    @Query('name') name: string,
+  ): Promise<MenuItemWithRestaurantShared[]> {
     console.log('GetMenusByName');
     return await this.appService.getMenusByName(name);
   }

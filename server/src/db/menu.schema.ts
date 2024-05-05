@@ -11,11 +11,10 @@ const beverageTypeValidator = {
       return beverageTypes.includes(lowercaseValue);
     });
   },
-  message: props => `${props.value} is not a valid beverage type.`,
+  message: (props) => `${props.value} is not a valid beverage type.`,
 };
 
 const liquorValidator = {
-  
   validator: function (values: string[]) {
     const liquorTypes = [
       'vodka',
@@ -52,9 +51,9 @@ const liquorValidator = {
     return values.every((value) => {
       const lowercaseValue = value.toLowerCase();
       return liquorTypes.includes(lowercaseValue);
-    })
+    });
   },
-  message: props => `${props.value} is not a valid liquor type.`,
+  message: (props) => `${props.value} is not a valid liquor type.`,
 };
 @Schema()
 export class MenuItem {

@@ -22,15 +22,15 @@ export class MenuService {
       .find({ name: { $regex: name, $options: 'i' } })
       .exec();
 
-      return menus.map((menu: MenuShared) => {
-        return {
-          menuItems: menu.menu_items,
-          relevantMenuItems: [],
-          otherItems: [], // TODO track non filtered items
-          restaurant: menu.name,
-          restaurantId: menu._id,
-        }
-      })
+    return menus.map((menu: MenuShared) => {
+      return {
+        menuItems: menu.menu_items,
+        relevantMenuItems: [],
+        otherItems: [], // TODO track non filtered items
+        restaurant: menu.name,
+        restaurantId: menu._id,
+      };
+    });
   }
 
   async getCocktails(liquor: string): Promise<MenuItemWithRestaurantShared[]> {
