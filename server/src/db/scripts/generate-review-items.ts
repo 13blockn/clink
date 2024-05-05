@@ -4,9 +4,7 @@ import mongoose, { Model } from 'mongoose';
 
 // Probably need to add connection string
 async function convertMenusToMenuItemReviews() {
-  console.log("begin function");
-
-  mongoose.connect('CONNECTION_STRING', {
+  mongoose.connect('REDACTED', {
     dbName: 'clink',
   });
   console.log('Connected to DB');
@@ -15,17 +13,16 @@ async function convertMenusToMenuItemReviews() {
     mongoose.model<MenuItemReview>('MenuItemReview', MenuItemReviewSchema);
   console.log('created models');
   try {
-    const menus = await MenuModel.find().limit(1);
+    const menus = await MenuModel.find();
 
-    console.log('found menu');
-    let num = 0;
     for (const menu of menus) {
-      if (num > 1) {
-        break;
-      }
       //console.log(menu);
       // MenuItem does not actually contain _id
       for (const menuItem of menu.menu_items) {
+        if (menuItem.reviewId !== undefined) {
+          console.log(`item has been migrated, skip migration of menu ${menu.name}`);
+          break;
+        }
         const menuItemReview = {
           name: menuItem.name,
           restaurant: menu.name,
@@ -40,15 +37,11 @@ async function convertMenusToMenuItemReviews() {
         const reviewId = response._id;
 
         menuItem.reviewId = reviewId;
-
-        console.log(response);
-        break;
       }
 
-      console.log(menu.menu_items[0]);
+      //console.log(menu.menu_items[0]);
 
-      await menu.save(); // This fails because of lack of _id
-      num++;
+      await menu.save();
     }
 
     console.log('Conversion completed successfully.');
