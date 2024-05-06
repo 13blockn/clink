@@ -24,7 +24,10 @@ export class MenuService {
 
     return menus.map((menu: MenuShared) => {
       return {
-        menuItems: menu.menu_items,
+        menuItems: menu.menu_items.filter(
+          (menuItem) =>
+            menuItem.liquor[0] !== 'beer' && menuItem.liquor[0] !== 'wine',
+        ),
         relevantMenuItems: [],
         otherItems: [], // TODO track non filtered items
         restaurant: menu.name,

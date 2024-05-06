@@ -14,11 +14,12 @@ import FullButton from "./FullButton.vue";
 import TextField from "./TextField.vue";
 import axios from "axios";
 import { MenuItemShared } from "../../../shared/types";
+import { formatString } from "../../../shared/utils.ts";
 export default {
   data() {
     return {
       inputText: "",
-      menuItems: null as MenuItemShared[] | null // This seems jank af
+      menuItems: null as MenuItemShared[] | null, // This seems jank af
     };
   },
   props: {
@@ -56,6 +57,9 @@ export default {
       this.menuItems = response.data[0].menuItems;
       //return response.data[0].menu_items;
     },
+    updateString(input: string) {
+      return formatString(input);
+    },
   },
 };
 </script>
@@ -85,7 +89,7 @@ export default {
           <h2 class="text-lg font-semibold mb-2">Menu Items:</h2>
           <ul>
             <li v-for="item in menuItems" :key="item._id">
-              {{ item.name }}
+              {{ updateString(item.name) }}
             </li>
           </ul>
         </div>
