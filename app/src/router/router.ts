@@ -11,7 +11,7 @@ const routes: RouteRecordRaw[] = [
   { path: "/search", component: SearchPage },
   { path: "/browse", component: BrowsePage },
   { path: "/profile", component: Profile },
-  { path: "/review", component: Review },
+  { path: "/review/:id", component: Review, props: true },
   {
     path: "/restaurant/:id",
     component: RestaurantView,

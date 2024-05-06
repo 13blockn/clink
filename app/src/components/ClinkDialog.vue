@@ -60,6 +60,11 @@ export default {
     updateString(input: string) {
       return formatString(input);
     },
+    openReviewPage(menuId: string) {
+      this.$router.push({
+        path: `/review/${menuId}`,
+      });
+    },
   },
 };
 </script>
@@ -88,8 +93,12 @@ export default {
         <div v-if="menuItems" class="overflow-y-auto max-h-[20vh]">
           <h2 class="text-lg font-semibold mb-2">Menu Items:</h2>
           <ul>
-            <li v-for="item in menuItems" :key="item._id">
-              {{ updateString(item.name) }}
+            <li
+              v-for="item in menuItems"
+              :key="item._id"
+              @click="openReviewPage(item.reviewId!)"
+            >
+              {{ updateString(item.name) }} - {{ item["beverage-type"][0] }}
             </li>
           </ul>
         </div>

@@ -6,6 +6,7 @@ export type MenuItemShared = {
   liquor: string[];
   beverageType: string[];
   cocktailCategory?: string;
+  reviewId?: string; // Make required
 }
 
 export type MenuShared = {

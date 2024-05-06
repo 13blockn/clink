@@ -3,7 +3,7 @@
     <h1>Write a Review</h1>
     <form @submit.prevent="submitReview">
       <div class="form-group">
-        <label for="reviewText">Review:</label>
+        <label for="reviewText">Review: {{ id }}</label>
         <textarea
           id="reviewText"
           v-model="reviewText"
@@ -34,6 +34,9 @@ export default {
       reviewText: "",
       starRating: 0, // Initial star rating
     };
+  },
+  props: {
+    id: String,
   },
   methods: {
     submitReview() {

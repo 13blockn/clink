@@ -26,7 +26,7 @@ export class MenuService {
       return {
         menuItems: menu.menu_items.filter(
           (menuItem) =>
-            menuItem.liquor[0] !== 'beer' && menuItem.liquor[0] !== 'wine',
+            menuItem.beverageType[0] !== 'beer' && menuItem.beverageType[0] !== 'wine', // Will need to data clean for this method
         ),
         relevantMenuItems: [],
         otherItems: [], // TODO track non filtered items
