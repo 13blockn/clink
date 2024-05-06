@@ -86,7 +86,7 @@ export class MenuItem {
   @Prop({ required: false, name: 'cocktail-category' })
   cocktailCategory: string;
 
-  @Prop({ required: false, name: 'review-id' })
+  @Prop({ required: false, name: 'review-id' }) // This is actually reviewId in the DB, ope
   reviewId: string;
 }
 

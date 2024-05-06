@@ -1,0 +1,119 @@
+<script lang="ts">
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import FullButton from "./FullButton.vue";
+import TextField from "./TextField.vue";
+import axios from "axios";
+export default {
+  data() {
+    return {
+      inputText: "",
+    };
+  },
+  props: {
+    label: {
+      type: String,
+      required: true,
+    },
+    icon: {
+      type: Function, // This probably shouldn't be a function, but the icon is FunctionComponent type
+      required: false,
+    },
+  },
+  components: {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+    Label,
+    Input,
+    FullButton,
+    TextField,
+  },
+  methods: {
+    doNothing() {
+      console.log("button clicked");
+    },
+    async getRestaurant() {
+      const response = await axios.get(
+        `${import.meta.env.VITE_SERVICE_URL}/menus?name=${this.inputText}`,
+      );
+      console.log(response.data[0]);
+      //return response.data[0].menu_items;
+    },
+  },
+};
+</script>
+
+<template>
+  <div class="grid place-items-center">
+    <Dialog>
+      <DialogTrigger>
+        <FullButton :onClick="doNothing" :label="label"></FullButton>
+      </DialogTrigger>
+      <!-- There's some default styling which is forcing me to copy all of this in -->
+      <DialogContent
+        class="sm:max-w-[393px] top-[50%] left-[50%] p-6 -translate-x-[50%] -translate-y-[50%] border rounded"
+      >
+        <DialogHeader class="flex flex-col items-center">
+          <DialogTitle> {{ label }}</DialogTitle>
+          <DialogDescription> Search Restaurant </DialogDescription>
+        </DialogHeader>
+        <div class="grid gap-4 py-4">
+          <div class="grid grid-cols-4 items-center gap-4">
+            <Label for="restaurant" class="text-right"> Restaurant Name </Label>
+            <!-- <TextField :handle-search="getRestaurant" placeholder="Enter input"></TextField> -->
+            <Input id="restaurant" v-model="inputText" class="col-span-3" />
+          </div>
+        </div>
+        <DialogFooter>
+          <FullButton :onClick="getRestaurant" label="submit"></FullButton>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  </div>
+</template>
+
+<style>
+.dialog {
+  background-color: #46a758;
+}
+.trigger-container {
+  display: flex;
+  height: var(--Tokens-Space-button-height-4, 48px);
+  padding: 0px var(--Space-5, 24px);
+  justify-content: center;
+  align-items: center;
+  gap: var(--Space-3, 12px);
+  align-self: stretch;
+
+  border-radius: var(--Radius-4-max, 8px);
+  background: var(--Accent-color-Accent-9, #46a758);
+  color: white;
+}
+
+.dialog-content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 393px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+</style>

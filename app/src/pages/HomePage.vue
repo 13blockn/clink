@@ -3,6 +3,7 @@ import { ref } from "vue";
 import MenuItem from "../components/MenuItem.vue";
 import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import { MenuItemShared } from "../../../shared/types";
+import ClinkDialog from "../components/ClinkDialog.vue";
 
 const flavorProfiles = ref(["spicy", "sweet"]);
 const menuItem = ref<MenuItemShared>({
@@ -22,7 +23,7 @@ const options = ref(["Cocktails", "Non-alcoholic", "Beer", "Wine"]);
 <template>
   <div>
     <h1>Clink!</h1>
-    <FilterSortDrawer :options="options"></FilterSortDrawer>
+    <ClinkDialog label="testing"></ClinkDialog>
   </div>
 </template>
 

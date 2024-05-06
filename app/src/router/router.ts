@@ -4,12 +4,14 @@ import BrowsePage from "../pages/Browse.vue";
 import HomePage from "../pages/HomePage.vue";
 import RestaurantView from "../pages/RestaurantView.vue";
 import Profile from "../pages/Profile.vue";
+import Review from "../pages/Review.vue";
 
 const routes: RouteRecordRaw[] = [
   { path: "/", component: HomePage },
   { path: "/search", component: SearchPage },
   { path: "/browse", component: BrowsePage },
   { path: "/profile", component: Profile },
+  { path: "/review", component: Review },
   {
     path: "/restaurant/:id",
     component: RestaurantView,

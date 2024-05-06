@@ -2,7 +2,6 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
 import {
-  MenuShared,
   MenuItemWithRestaurantShared,
   RestuarantDetailsDto,
 } from '../../shared/types';
@@ -12,41 +11,14 @@ import {
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  // NO LONGER USED
-  @Get('/restaurants')
-  @ApiOperation({
-    summary: 'Return one restaurant from the list. Used for proof of concept',
-  })
-  @ApiResponse({ status: 200, description: 'A single menu object' })
-  async getRestaurants(): Promise<MenuShared> {
-    console.log('GetRestaurants');
-    return await this.appService.getMenu();
-  }
-
-  // NO LONGER USED
   @Get('/menus')
   @ApiOperation({ summary: 'Get a single menu via restaurant name' })
   @ApiResponse({ status: 200, description: 'A single menu object' })
   async getMenusByName(
     @Query('name') name: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
-    console.log('GetMenusByName');
+    console.log(`GetMenusByName ${name}`);
     return await this.appService.getMenusByName(name);
-  }
-
-  // NO LONGER USED
-  @Get('/menus/drink')
-  @ApiOperation({
-    summary:
-      'Get a list of menus from different restaurants that use the input liquor',
-  })
-  @ApiParam({ name: 'drink', description: 'Liquor name' })
-  @ApiResponse({ status: 200, description: 'A list of relevant menu subsets' })
-  async getMenuItemsBySpirit(
-    @Query('drink') query: string,
-  ): Promise<MenuItemWithRestaurantShared[]> {
-    console.log('GetMenuItemsBySpirit');
-    return await this.appService.getRestaurantsByQuery(query);
   }
 
   @Get('/menus/cocktail')

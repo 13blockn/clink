@@ -9,6 +9,8 @@ import FullButton from "../components/FullButton.vue";
 import TextField from "../components/TextField.vue";
 import { DropdownMenuIcon } from "@radix-icons/vue";
 import FilterSortDrawer from "../components/FilterSortDrawer.vue";
+import { useRouter } from "vue-router";
+import ClinkDialog from "../components/ClinkDialog.vue";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
@@ -17,6 +19,8 @@ const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
 const mapHeight = ref("520px");
 const showSortView = ref(false);
+const router = useRouter();
+const reviewModalOpen = ref(false);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -61,8 +65,12 @@ const handleSearchCocktails = async (query: string) => {
   mapHeight.value = "319px";
 };
 
-const doNothing = () => {
-  console.log("Post new review clicked");
+const openReviewPage = () => {
+  router.push("/review");
+};
+
+const setReviewModalOpen = (isEnabled: boolean) => {
+  reviewModalOpen.value = isEnabled;
 };
 
 const setSortView = (isEnabled: boolean) => {
@@ -81,11 +89,15 @@ const setSortView = (isEnabled: boolean) => {
         :handleSearch="handleSearchCocktails"
         placeholder="Search Clink"
       ></TextField>
-      <FullButton
+      <!-- <FullButton
         v-if="searchResults.length === 0"
-        :onClick="doNothing"
+        :onClick="openReviewPage"
         label="Post New Review"
-      ></FullButton>
+      ></FullButton> -->
+      <ClinkDialog
+        v-if="searchResults.length === 0"
+        label="Post New Review"
+      ></ClinkDialog>
       <FullButton
         v-else
         :onClick="() => setSortView(true)"
