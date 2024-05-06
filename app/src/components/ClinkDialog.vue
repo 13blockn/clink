@@ -13,10 +13,12 @@ import { Label } from "@/components/ui/label";
 import FullButton from "./FullButton.vue";
 import TextField from "./TextField.vue";
 import axios from "axios";
+import { MenuItemShared } from "../../../shared/types";
 export default {
   data() {
     return {
       inputText: "",
+      menuItems: null as MenuItemShared[] | null // This seems jank af
     };
   },
   props: {
@@ -51,6 +53,7 @@ export default {
         `${import.meta.env.VITE_SERVICE_URL}/menus?name=${this.inputText}`,
       );
       console.log(response.data[0]);
+      this.menuItems = response.data[0].menuItems;
       //return response.data[0].menu_items;
     },
   },
@@ -77,6 +80,14 @@ export default {
             <!-- <TextField :handle-search="getRestaurant" placeholder="Enter input"></TextField> -->
             <Input id="restaurant" v-model="inputText" class="col-span-3" />
           </div>
+        </div>
+        <div v-if="menuItems" class="overflow-y-auto max-h-[20vh]">
+          <h2 class="text-lg font-semibold mb-2">Menu Items:</h2>
+          <ul>
+            <li v-for="item in menuItems" :key="item._id">
+              {{ item.name }}
+            </li>
+          </ul>
         </div>
         <DialogFooter>
           <FullButton :onClick="getRestaurant" label="submit"></FullButton>
