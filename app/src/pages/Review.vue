@@ -17,8 +17,7 @@
       </div>
       <div class="form-group">
         <label for="starRating">Rating:</label>
-        <!-- <star-rating v-model="starRating" :star-size="30" :read-only="false"></star-rating> -->
-        {{ starRating }}
+        <star-rating v-model:rating="starRating" :star-size="24" :read-only="false" :show-rating="false"></star-rating>
       </div>
       <button type="submit">Submit Review</button>
     </form>
@@ -31,7 +30,7 @@ import { onMounted, ref } from "vue";
 import { MenuItemReviewShared } from "../../../shared/types";
 import MenuItem from "../components/MenuItem.vue";
 
-// import StarRating from 'vue-star-rating';
+import StarRating from 'vue-star-rating';
 
 export default {
   name: "ReviewPage",
@@ -46,8 +45,6 @@ export default {
           `${import.meta.env.VITE_SERVICE_URL}/review/${props.id}`,
         );
         itemData.value = response.data;
-        console.log(response);
-        console.log(`ref: ${itemData.value}`);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -82,7 +79,7 @@ export default {
       console.log(response);
     },
   },
-  components: { MenuItem },
+  components: { MenuItem, StarRating },
 };
 </script>
 
