@@ -17,7 +17,12 @@
       </div>
       <div class="form-group">
         <label for="starRating">Rating:</label>
-        <star-rating v-model:rating="starRating" :star-size="24" :read-only="false" :show-rating="false"></star-rating>
+        <star-rating
+          v-model:rating="starRating"
+          :star-size="24"
+          :read-only="false"
+          :show-rating="false"
+        ></star-rating>
       </div>
       <button type="submit">Submit Review</button>
     </form>
@@ -30,7 +35,7 @@ import { onMounted, ref } from "vue";
 import { MenuItemReviewShared } from "../../../shared/types";
 import MenuItem from "../components/MenuItem.vue";
 
-import StarRating from 'vue-star-rating';
+import StarRating from "vue-star-rating";
 
 export default {
   name: "ReviewPage",
@@ -64,10 +69,12 @@ export default {
     id: String,
   },
   methods: {
-    submitReview() {
-      // Send review data to server or perform other actions
-      console.log("Review Text:", this.reviewText);
-      console.log("Star Rating:", this.starRating);
+    async submitReview() {
+      await axios.post(`${import.meta.env.VITE_SERVICE_URL}/review/${this.id}`, {
+        reviewText: this.reviewText,
+        starRating: this.starRating
+      });
+
       // Reset form after submission if needed
       this.reviewText = "";
       this.starRating = 0;

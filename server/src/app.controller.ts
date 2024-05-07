@@ -1,8 +1,24 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
-import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  Body,
+  Controller,
+  Get,
+  InternalServerErrorException,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
+import {
+  ApiBody,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { AppService } from './app.service';
 import {
+  MenuItemReviewShared,
   MenuItemWithRestaurantShared,
+  PostReviewDto,
   RestuarantDetailsDto,
 } from '../../shared/types';
 
@@ -56,8 +72,33 @@ export class AppController {
     status: 200,
     description: 'Menu Item details. See MenuShared',
   })
-  async getItemDetails(@Param('id') itemId: string): Promise<any> {
+  async getItemDetails(
+    @Param('id') itemId: string,
+  ): Promise<MenuItemReviewShared> {
     console.log(`GetItemDetails ${itemId}`);
     return await this.appService.getItemDetails(itemId);
+  }
+
+  @Post('/review/:id')
+  @ApiParam({
+    name: 'id',
+    description: 'ID of the restaurant to review',
+    type: 'string',
+  })
+  @ApiBody({ description: 'Review data', type: PostReviewDto })
+  @ApiResponse({ status: 200, description: 'Review submitted successfully' })
+  @ApiResponse({ status: 400, description: 'Bad request, invalid input data' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
+  submitReview(@Param('id') id: string, @Body() reviewData: PostReviewDto) {
+    try {
+      console.log(`Post Review ${id}`, reviewData);
+      const { reviewText, starRating } = reviewData;
+
+      this.appService.postReview(id, reviewText, starRating);
+      return { message: 'Review submitted successfully' };
+    } catch (error) {
+      console.error('Error submitting review:', error);
+      throw new InternalServerErrorException('Internal server error');
+    }
   }
 }

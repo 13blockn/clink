@@ -8,7 +8,7 @@ import {
   MenuShared,
 } from '../../../shared/types';
 import { levenshteinDistance } from './levenshtein';
-import { MenuItemReview } from './review.schema';
+import { MenuItemReview, Review } from './review.schema';
 
 @Injectable()
 export class MenuService {
@@ -148,6 +148,41 @@ export class MenuService {
     } catch (error) {
       console.error('Error fetching menu item review details', error);
       return null;
+    }
+  }
+
+  async postReview(id: string, reviewText: string, starRating: number) {
+    try {
+      console.log('menuservice post review');
+      const menuItemReview = await this.reviewModel.findById(id);
+
+      console.log('MenuItemReview:', menuItemReview);
+      if (!menuItemReview) {
+        throw new Error('MenuItemReview not found');
+      }
+      console.log('Reviews:', menuItemReview.reviews);
+
+      // This creation does not work
+      const review: Review = {
+        reviewerUsername: 'frito',
+        dateReviewed: new Date(),
+        reviewText: reviewText,
+        starRating: starRating,
+      };
+
+      console.log('New review: ', review);
+
+      menuItemReview.reviews.push(review);
+      menuItemReview.numberOfReviews = menuItemReview.reviews.length;
+      menuItemReview.averageRating =
+        menuItemReview.reviews.reduce(
+          (total, review) => total + review.starRating,
+          0,
+        ) / menuItemReview.reviews.length;
+
+      await menuItemReview.save();
+    } catch (error) {
+      throw new Error(`Error posting review: ${error.message}`);
     }
   }
 }

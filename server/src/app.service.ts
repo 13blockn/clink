@@ -116,6 +116,10 @@ export class AppService {
     return await this.menuService.getMenuItem(id);
   }
 
+  async postReview(id: string, reviewText: string, starRating: number) {
+    return await this.menuService.postReview(id, reviewText, starRating);
+  }
+
   // Eventually use LLM to more flexibly process the input
   /*
   private async inerpretQuery(query: string): Promise<string[]> {

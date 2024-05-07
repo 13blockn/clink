@@ -73,3 +73,8 @@ export class ReviewShared {
   starRating: number;
   photoUrl?: string;
 }
+
+export class PostReviewDto {
+  reviewText: string;
+  starRating: number;
+}

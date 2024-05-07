@@ -2,7 +2,8 @@ import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
 @Schema()
-export class Review extends Document {
+// Not extending document since it isn't its own document
+export class Review {
   @Prop({ required: true })
   reviewerUsername: string;
 
@@ -15,8 +16,8 @@ export class Review extends Document {
   @Prop({ required: true })
   starRating: number;
 
-  @Prop()
-  photoUrl: string;
+  @Prop({ required: false })
+  photoUrl?: string;
 }
 
 @Schema({ collection: 'reviews' })
@@ -43,6 +44,6 @@ export class MenuItemReview extends Document {
   reviews: Review[];
 }
 
-export const ReviewSchema = SchemaFactory.createForClass(Review);
+//export const ReviewSchema = SchemaFactory.createForClass(Review);
 export const MenuItemReviewSchema =
   SchemaFactory.createForClass(MenuItemReview);
