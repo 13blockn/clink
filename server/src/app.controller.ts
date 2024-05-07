@@ -48,4 +48,16 @@ export class AppController {
     console.log('GetRestaurantDetails');
     return await this.appService.getRestaurantDetails(menuId);
   }
+
+  @Get('/review/:id')
+  @ApiOperation({ summary: 'Get menu item details by ID' })
+  @ApiParam({ name: 'itemId', description: 'Review ID' })
+  @ApiResponse({
+    status: 200,
+    description: 'Menu Item details. See MenuShared',
+  })
+  async getItemDetails(@Param('id') itemId: string): Promise<any> {
+    console.log(`GetItemDetails ${itemId}`);
+    return await this.appService.getItemDetails(itemId);
+  }
 }

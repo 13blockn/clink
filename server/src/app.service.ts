@@ -112,6 +112,10 @@ export class AppService {
     }
   }
 
+  async getItemDetails(id: string): Promise<any> {
+    return await this.menuService.getMenuItem(id);
+  }
+
   // Eventually use LLM to more flexibly process the input
   /*
   private async inerpretQuery(query: string): Promise<string[]> {

@@ -1,6 +1,7 @@
 <template>
   <div class="review-page">
     <h1>Write a Review</h1>
+    <p>{{ itemData?.name }} - {{ itemData?.description }}</p>
     <form @submit.prevent="submitReview">
       <div class="form-group">
         <label for="reviewText">Review: {{ id }}</label>
@@ -22,6 +23,10 @@
 </template>
 
 <script lang="ts">
+import axios from "axios";
+import { onMounted, ref } from "vue";
+import { MenuItemReviewShared } from "../../../shared/types";
+
 // import StarRating from 'vue-star-rating';
 
 export default {
@@ -29,6 +34,28 @@ export default {
   // components: {
   //   StarRating
   // },
+  setup(props) {
+    const itemData = ref<MenuItemReviewShared | null>(null); // Assuming menuData is an object
+
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${import.meta.env.VITE_SERVICE_URL}/review/${props.id}`,
+        );
+        itemData.value = response.data;
+        console.log(response);
+        console.log(`ref: ${itemData.value}`);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    onMounted(() => {
+      fetchData();
+    });
+
+    return { itemData };
+  },
   data() {
     return {
       reviewText: "",
@@ -46,6 +73,12 @@ export default {
       // Reset form after submission if needed
       this.reviewText = "";
       this.starRating = 0;
+    },
+    async getReview() {
+      const response = await axios.get(
+        `${import.meta.env.VITE_SERVICE_URL}/menus?name=${this.id}`,
+      );
+      console.log(response);
     },
   },
 };

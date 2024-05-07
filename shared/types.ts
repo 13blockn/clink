@@ -54,3 +54,22 @@ export enum LiquorType {
   Champagne = 'champagne',
   SparklingWine = 'sparkling wine',
 }
+
+export class MenuItemReviewShared {
+  _id: string;
+
+  name: string;
+  restaurant: string;
+  description: string;
+  numberOfReviews: number;
+  averageRating: number;
+  reviews: ReviewShared[];
+}
+
+export class ReviewShared {
+  reviewerUsername: string;
+  dateReviewed: Date;
+  reviewText: string;
+  starRating: number;
+  photoUrl?: string;
+}

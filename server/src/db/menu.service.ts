@@ -8,10 +8,15 @@ import {
   MenuShared,
 } from '../../../shared/types';
 import { levenshteinDistance } from './levenshtein';
+import { MenuItemReview } from './review.schema';
 
 @Injectable()
 export class MenuService {
-  constructor(@InjectModel(Menu.name) private menuModel: Model<MenuDocument>) {}
+  constructor(
+    @InjectModel(Menu.name) private menuModel: Model<MenuDocument>,
+    @InjectModel(MenuItemReview.name)
+    private reviewModel: Model<MenuItemReview>,
+  ) {}
 
   async findOne(): Promise<MenuShared> {
     return this.menuModel.findOne().exec();
@@ -26,7 +31,8 @@ export class MenuService {
       return {
         menuItems: menu.menu_items.filter(
           (menuItem) =>
-            menuItem.beverageType[0] !== 'beer' && menuItem.beverageType[0] !== 'wine', // Will need to data clean for this method
+            menuItem.beverageType[0] !== 'beer' &&
+            menuItem.beverageType[0] !== 'wine', // Will need to data clean for this method
         ),
         relevantMenuItems: [],
         otherItems: [], // TODO track non filtered items
@@ -124,11 +130,23 @@ export class MenuService {
 
   async getRestaurant(id: string): Promise<MenuShared | null> {
     try {
+      // TODO: Make menu extend document and then I won't have to do this weird object_Id creation
       const object_id = Types.ObjectId.createFromHexString(id);
       const menu = await this.menuModel.findById(object_id).exec();
       return menu.toObject();
     } catch (error) {
       console.error('Error fetching restaurant details:', error);
+      return null;
+    }
+  }
+
+  async getMenuItem(id: string): Promise<MenuItemReview> {
+    try {
+      const reviewItem = await this.reviewModel.findById(id).exec();
+      console.log(reviewItem);
+      return reviewItem.toObject();
+    } catch (error) {
+      console.error('Error fetching menu item review details', error);
       return null;
     }
   }
