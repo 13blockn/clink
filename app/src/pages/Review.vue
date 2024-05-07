@@ -1,10 +1,13 @@
 <template>
   <div class="review-page">
     <h1>Write a Review</h1>
-    <p>{{ itemData?.name }} - {{ itemData?.description }}</p>
+    <MenuItem
+      :name="itemData?.name"
+      :description="itemData?.description"
+    ></MenuItem>
     <form @submit.prevent="submitReview">
       <div class="form-group">
-        <label for="reviewText">Review: {{ id }}</label>
+        <label for="reviewText">Review</label>
         <textarea
           id="reviewText"
           v-model="reviewText"
@@ -26,6 +29,7 @@
 import axios from "axios";
 import { onMounted, ref } from "vue";
 import { MenuItemReviewShared } from "../../../shared/types";
+import MenuItem from "../components/MenuItem.vue";
 
 // import StarRating from 'vue-star-rating';
 
@@ -35,8 +39,7 @@ export default {
   //   StarRating
   // },
   setup(props) {
-    const itemData = ref<MenuItemReviewShared | null>(null); // Assuming menuData is an object
-
+    const itemData = ref<MenuItemReviewShared | null>(null);
     const fetchData = async () => {
       try {
         const response = await axios.get(
@@ -49,17 +52,15 @@ export default {
         console.error("Error fetching data:", error);
       }
     };
-
     onMounted(() => {
       fetchData();
     });
-
     return { itemData };
   },
   data() {
     return {
       reviewText: "",
-      starRating: 0, // Initial star rating
+      starRating: 0,
     };
   },
   props: {
@@ -81,6 +82,7 @@ export default {
       console.log(response);
     },
   },
+  components: { MenuItem },
 };
 </script>
 

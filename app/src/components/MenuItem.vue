@@ -1,17 +1,15 @@
 <script lang="ts">
 import { MenuItemShared } from "../../../shared/types";
 import Badge from "./Badge.vue";
-import { ref } from "vue";
-
-// TODO: Make as data rather than ref once on WiFi
-const isExpanded = ref(false);
 
 export default {
   props: {
     item: {
       type: Object as () => MenuItemShared,
-      required: true,
+      required: false,
     },
+    name: String,
+    description: String,
     flavorProfiles: {
       type: Object as () => string[],
       required: false,
@@ -38,17 +36,17 @@ export default {
   <div class="item-container" @click="expandDescription">
     <div class="content">
       <div class="header-row">
-        <div class="header-title">{{ item.name }}</div>
+        <div class="header-title">{{ name }}</div>
         <div class="rating-chip">3.8</div>
       </div>
       <div class="restaurant-name">
         {{ restaurantName }}
       </div>
       <div v-if="isExpanded" class="expanded-description">
-        {{ item.description }}
+        {{ description }}
       </div>
       <div v-else class="description">
-        {{ item.description }}
+        {{ description }}
       </div>
       <div class="flavor-profile-row">
         <Badge

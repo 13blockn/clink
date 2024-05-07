@@ -10,7 +10,11 @@
         v-if="menuItem.relevantMenuItems.length > 0"
         :item="menuItem.relevantMenuItems[0]"
         :restaurant-name="menuItem.restaurant"
-      ></MenuItem>
+        :name="menuItem.relevantMenuItems[0].name"
+        :description="menuItem.relevantMenuItems[0].description"
+      >
+        ></MenuItem
+      >
       <MenuItem
         v-else
         :item="menuItem.menuItems[0]"

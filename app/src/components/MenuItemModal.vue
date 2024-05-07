@@ -17,7 +17,11 @@
       </div>
       <div class="menu-items">
         <div v-for="item in menuItem.menuItems" :key="item._id">
-          <MenuItem :item="item"></MenuItem>
+          <MenuItem
+            :item="item"
+            :name="item.name"
+            :description="item.description"
+          ></MenuItem>
         </div>
       </div>
     </div>

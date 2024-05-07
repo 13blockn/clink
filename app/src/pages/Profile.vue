@@ -89,7 +89,6 @@ import { defineComponent, ref, onMounted } from "vue";
 import axios, { AxiosResponse } from "axios";
 import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
-import MenuItem from "../components/MenuItem.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -151,7 +150,6 @@ export default defineComponent({
   },
   components: {
     FullButton,
-    MenuItem,
     Card,
     Tabs,
     TabsContent,

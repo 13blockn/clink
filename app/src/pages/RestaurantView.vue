@@ -5,7 +5,11 @@
     <a :href="restaurant.website" target="_blank">Website</a>
     <div class="items">
       <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
-        <MenuItem :item="menuItem"></MenuItem>
+        <MenuItem
+          :item="MenuItem"
+          :name="menuItem.name"
+          :description="menuItem.description"
+        ></MenuItem>
       </div>
     </div>
   </div>
