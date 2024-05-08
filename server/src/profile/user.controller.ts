@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Req } from '@nestjs/common';
+import { Controller, Get, Param, Post, Req } from '@nestjs/common';
 import { UserService } from './user.service';
 import {
   Post as UserPost,
@@ -12,10 +12,10 @@ import { ApiBearerAuth } from '@nestjs/swagger';
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Get('profile')
-  async getUserProfile(): Promise<Profile> {
+  @Get('profile/:id')
+  async getUserProfile(@Param('id') userId: string): Promise<Profile> {
     console.log('getUserProfile');
-    return await this.userService.getUserProfile();
+    return await this.userService.getUserProfile(userId);
   }
 
   @Get('stats')

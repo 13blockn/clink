@@ -12,11 +12,24 @@ import axios from 'axios';
 @Injectable()
 export class UserService {
   constructor(@InjectModel(User.name) private userModel: Model<User>) {}
-  async getUserProfile(): Promise<Profile> {
+  async getUserProfile(userId: string): Promise<Profile> {
     const profilePhoto = './profile_photo_sm.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
-    const username = 'Frito';
-    const fullName = 'Nate Block';
-    return { profilePhoto, username, fullName };
+
+    try {
+      const user: User = await this.userModel.findOne({
+        user_id: userId,
+      });
+
+      if (!user) {
+        throw new Error('No user found');
+      }
+      return { profilePhoto, username: user.username, fullName: user.fullName };
+    } catch {
+      console.error('Unable to find profile, returning default');
+      const username = 'Frito';
+      const fullName = 'Nate Block';
+      return { profilePhoto, username, fullName };
+    }
   }
 
   async getUserStats(): Promise<Stats> {
@@ -50,7 +63,9 @@ export class UserService {
     const followingList = [];
     for (let i = 0; i < 4; i++) {
       followingList.push({
-        userProfile: await this.getUserProfile(),
+        userProfile: await this.getUserProfile(
+          'auth0|662871bd6a9333f6c9086fd0',
+        ), // Only friend is myself :)
         userStats: await this.getUserStats(),
       });
     }

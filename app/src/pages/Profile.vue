@@ -113,7 +113,7 @@ export default defineComponent({
       const token = await getAccessTokenSilently();
       console.log(token);
       const response: AxiosResponse<Profile> = await axiosInstance.get(
-        "/user/profile",
+        "/user/profile/auth0|662871bd6a9333f6c9086fd0", //TODO: This should be sourced from login
         {
           headers: {
             Authorization: "Bearer " + token,
