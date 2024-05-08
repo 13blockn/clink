@@ -4,8 +4,7 @@ import App from "./App.vue";
 import router from "./router/router";
 import "@radix-ui/themes/styles.css";
 import "./tailwind.css";
-import { createAuth0 } from '@auth0/auth0-vue';
-
+import { createAuth0 } from "@auth0/auth0-vue";
 
 const app = createApp(App).use(router);
 app.use(
@@ -15,7 +14,7 @@ app.use(
     authorizationParams: {
       redirect_uri: window.location.origin,
       audience: "http://localhost:3000",
-    }
-  })
+    },
+  }),
 );
 app.mount("#app");

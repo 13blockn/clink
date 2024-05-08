@@ -5,12 +5,14 @@ import {
   Profile,
   Stats,
 } from '../../../shared/profile-types';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Get('profile')
+  @ApiBearerAuth()
   async getUserProfile(): Promise<Profile> {
     console.log('getUserProfile');
     return await this.userService.getUserProfile();
@@ -33,6 +35,7 @@ export class UserController {
   }
 
   @Post('register')
+  @ApiBearerAuth()
   async register(token: string): Promise<any> {
     await this.userService.register(token);
   }

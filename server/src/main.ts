@@ -9,8 +9,16 @@ async function bootstrap() {
     .setTitle('Clink Swagger')
     .setDescription('Call Service APIs')
     .setVersion('1.0')
+    .addBearerAuth({
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+    })
     .build();
   const document = SwaggerModule.createDocument(app, config);
+
+  document.security = [{ bearerAuth: [] }];
+
   SwaggerModule.setup('api', app, document);
 
   await app.listen(3000);

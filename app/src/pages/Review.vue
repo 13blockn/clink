@@ -70,10 +70,13 @@ export default {
   },
   methods: {
     async submitReview() {
-      await axios.post(`${import.meta.env.VITE_SERVICE_URL}/review/${this.id}`, {
-        reviewText: this.reviewText,
-        starRating: this.starRating
-      });
+      await axios.post(
+        `${import.meta.env.VITE_SERVICE_URL}/review/${this.id}`,
+        {
+          reviewText: this.reviewText,
+          starRating: this.starRating,
+        },
+      );
 
       // Reset form after submission if needed
       this.reviewText = "";
