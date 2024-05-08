@@ -61,7 +61,7 @@ export class UserService {
     token: string,
   ): { user_id: string; username: string; fullName: string } | null => {
     try {
-      const decodedToken = jwt.verify(token, 'your-auth0-secret-key-here') as {
+      const decodedToken = jwt.verify(token, process.env.AUTH0_SECRET_KEY) as {
         sub: string;
         username: string;
         name: string;

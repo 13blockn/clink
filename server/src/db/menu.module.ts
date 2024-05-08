@@ -7,6 +7,7 @@ import { User, UserSchema } from './user.schema';
 
 @Module({
   imports: [
+    // I should be able to put this as export as well in order to InjectModel in other repos.
     MongooseModule.forFeature([
       { name: Menu.name, schema: MenuSchema },
       { name: MenuItemReview.name, schema: MenuItemReviewSchema },

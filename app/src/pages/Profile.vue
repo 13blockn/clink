@@ -91,6 +91,7 @@ import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuth0 } from '@auth0/auth0-vue';
 
 export default defineComponent({
   setup() {
@@ -105,9 +106,17 @@ export default defineComponent({
     const axiosInstance = axios.create({
       baseURL: import.meta.env.VITE_SERVICE_URL,
     });
+    const { getAccessTokenSilently } = useAuth0();
+
     const fetchProfileInfo = async () => {
+      const token = await getAccessTokenSilently();
+      console.log(token);
       const response: AxiosResponse<Profile> =
-        await axiosInstance.get("/user/profile");
+        await axiosInstance.get("/user/profile", {
+          headers: {
+              Authorization: 'Bearer ' + token
+            },
+        });
       profilePhoto.value = response.data.profilePhoto;
       username.value = response.data.username;
       fullName.value = response.data.fullName;
