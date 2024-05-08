@@ -8,11 +8,11 @@ import {
 import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('user')
+@ApiBearerAuth()
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Get('profile')
-  @ApiBearerAuth()
   async getUserProfile(): Promise<Profile> {
     console.log('getUserProfile');
     return await this.userService.getUserProfile();

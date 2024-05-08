@@ -5,18 +5,25 @@ import HomePage from "../pages/HomePage.vue";
 import RestaurantView from "../pages/RestaurantView.vue";
 import Profile from "../pages/Profile.vue";
 import Review from "../pages/Review.vue";
+import { authGuard } from "@auth0/auth0-vue";
 
 const routes: RouteRecordRaw[] = [
   { path: "/", component: HomePage },
-  { path: "/search", component: SearchPage },
-  { path: "/browse", component: BrowsePage },
-  { path: "/profile", component: Profile },
-  { path: "/review/:id", component: Review, props: true },
+  { path: "/search", component: SearchPage, beforeEnter: authGuard },
+  { path: "/browse", component: BrowsePage, beforeEnter: authGuard },
+  { path: "/profile", component: Profile, beforeEnter: authGuard },
+  {
+    path: "/review/:id",
+    component: Review,
+    props: true,
+    beforeEnter: authGuard,
+  },
   {
     path: "/restaurant/:id",
     component: RestaurantView,
     name: "RestaurantView",
     props: true,
+    beforeEnter: authGuard,
   },
 ];
 

@@ -1,10 +1,11 @@
 import { Body, Controller, Get, Patch } from '@nestjs/common';
 import { DevService } from './dev.service';
 import { SetLlmDto } from './models';
-import { ApiBody, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 
 @ApiTags('dev')
 @Controller('/dev')
+@ApiBearerAuth() // TODO: Create admin role for these endpoints
 export class DevController {
   constructor(private readonly devService: DevService) {}
 

@@ -2,9 +2,10 @@
   <div>
     <h2>User Profile</h2>
     <button @click="login">Log in</button>
+    <button @click="logout">Log out</button>
     <pre v-if="isAuthenticated">
         <code>{{ user }}</code>
-      </pre>
+    </pre>
   </div>
 </template>
 
@@ -13,11 +14,14 @@ import { useAuth0 } from "@auth0/auth0-vue";
 
 export default {
   setup() {
-    const { loginWithRedirect, user, isAuthenticated } = useAuth0();
+    const { loginWithRedirect, logout, user, isAuthenticated } = useAuth0();
 
     return {
       login: () => {
         loginWithRedirect();
+      },
+      logout: () => {
+        logout();
       },
       user,
       isAuthenticated,
