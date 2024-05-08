@@ -1,6 +1,10 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post } from '@nestjs/common';
 import { UserService } from './user.service';
-import { Post, Profile, Stats } from '../../../shared/profile-types';
+import {
+  Post as UserPost,
+  Profile,
+  Stats,
+} from '../../../shared/profile-types';
 
 @Controller('user')
 export class UserController {
@@ -19,12 +23,17 @@ export class UserController {
   }
 
   @Get('posts')
-  async getPreviousPosts(): Promise<Post[]> {
+  async getPreviousPosts(): Promise<UserPost[]> {
     return this.userService.getPreviousPosts();
   }
 
   @Get('following')
   async getFollowingList(): Promise<any[]> {
     return this.userService.getFollowing();
+  }
+
+  @Post('register')
+  async register(token: string): Promise<any> {
+    await this.userService.register(token);
   }
 }

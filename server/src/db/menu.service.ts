@@ -153,24 +153,18 @@ export class MenuService {
 
   async postReview(id: string, reviewText: string, starRating: number) {
     try {
-      console.log('menuservice post review');
       const menuItemReview = await this.reviewModel.findById(id);
 
-      console.log('MenuItemReview:', menuItemReview);
       if (!menuItemReview) {
         throw new Error('MenuItemReview not found');
       }
-      console.log('Reviews:', menuItemReview.reviews);
 
-      // This creation does not work
       const review: Review = {
         reviewerUsername: 'frito',
         dateReviewed: new Date(),
         reviewText: reviewText,
         starRating: starRating,
       };
-
-      console.log('New review: ', review);
 
       menuItemReview.reviews.push(review);
       menuItemReview.numberOfReviews = menuItemReview.reviews.length;
@@ -181,6 +175,7 @@ export class MenuService {
         ) / menuItemReview.reviews.length;
 
       await menuItemReview.save();
+      // After saving item, need to update user.schema. At least with review ID, maybe more
     } catch (error) {
       throw new Error(`Error posting review: ${error.message}`);
     }
