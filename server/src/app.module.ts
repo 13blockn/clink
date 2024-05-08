@@ -31,7 +31,7 @@ import { AuthModule } from './auth/auth.module';
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(AuthMiddleware).forRoutes('user/profile'); // Apply middleware to specific route
+    consumer.apply(AuthMiddleware).forRoutes('*');
   }
   // This was some older auth solution, I don't think it's relevant now that I'm doing frontend auth
   // configure(consumer: MiddlewareConsumer) {

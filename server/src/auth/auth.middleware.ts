@@ -1,6 +1,7 @@
 import { NestMiddleware } from '@nestjs/common';
 import { expressjwt } from 'express-jwt';
 import { expressJwtSecret, GetVerificationKey } from 'jwks-rsa';
+import * as jwt from 'jsonwebtoken';
 
 export class AuthMiddleware implements NestMiddleware {
   use(req, res, next) {
@@ -22,6 +23,14 @@ export class AuthMiddleware implements NestMiddleware {
         return res.status(status).send({
           message,
         });
+      }
+
+      // Decode the JWT token and extract user ID
+      const token = req.headers.authorization?.split(' ')[1];
+      if (token) {
+        const decodedToken = jwt.decode(token) as { sub: string };
+        req.user = { userId: decodedToken.sub };
+        //req.headers[USER_ID_HEADER_NAME] = decodedToken.sub;
       }
       next();
     });

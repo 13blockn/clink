@@ -109,6 +109,7 @@ export default defineComponent({
     const { getAccessTokenSilently } = useAuth0();
 
     const fetchProfileInfo = async () => {
+      // TODO: Create shared axiosInstance so token is always applied
       const token = await getAccessTokenSilently();
       console.log(token);
       const response: AxiosResponse<Profile> = await axiosInstance.get(

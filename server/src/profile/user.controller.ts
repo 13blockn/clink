@@ -1,4 +1,4 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Controller, Get, Post, Req } from '@nestjs/common';
 import { UserService } from './user.service';
 import {
   Post as UserPost,
@@ -35,8 +35,10 @@ export class UserController {
   }
 
   @Post('register')
-  @ApiBearerAuth()
-  async register(token: string): Promise<any> {
-    await this.userService.register(token);
+  async register(@Req() req: any): Promise<any> {
+    const userId = req.user.userId; // Access user ID from the request object
+    console.log(`register: ${userId}`);
+    const authToken = req.headers['authorization'].split(' ')[1];
+    await this.userService.register(authToken);
   }
 }

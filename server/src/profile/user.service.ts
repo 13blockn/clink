@@ -7,6 +7,7 @@ import jwt from 'jsonwebtoken';
 import { User, UserSchema } from 'src/db/user.schema';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
+import axios from 'axios';
 
 @Injectable()
 export class UserService {
@@ -57,28 +58,17 @@ export class UserService {
     return followingList;
   }
 
-  decodeAuthToken = (
-    token: string,
-  ): { user_id: string; username: string; fullName: string } | null => {
-    try {
-      const decodedToken = jwt.verify(token, process.env.AUTH0_SECRET_KEY) as {
-        sub: string;
-        username: string;
-        name: string;
-      };
-      return {
-        user_id: decodedToken.sub,
-        username: decodedToken.username,
-        fullName: decodedToken.name,
-      };
-    } catch (error) {
-      console.error('Error decoding token:', error);
-      return null;
-    }
-  };
-
   async register(token: string) {
-    const userData = this.decodeAuthToken(token);
+    const response = await axios.get(
+      `https://${process.env.AUTH0_DOMAIN}/userinfo`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+    const userData = response.data;
+    console.log(response.data);
     if (!userData) {
       console.error('Invalid token');
       return;
@@ -86,18 +76,23 @@ export class UserService {
 
     try {
       const existingUser = await this.userModel.findOne({
-        user_id: userData.user_id,
+        user_id: userData.sub,
       });
 
       if (existingUser) {
         // Update user if exists
-        existingUser.username = userData.username;
-        existingUser.fullName = userData.fullName;
-        await existingUser.save();
+        existingUser.username = userData.nickname;
+        existingUser.fullName = userData.name;
+        //await existingUser.save();
         console.log('User updated:', existingUser);
       } else {
         // Create new user if doesn't exist
-        const newUser = new User(userData);
+        // Actual values are pretty meh from token. Need a better solution for registering that's not direct API
+        const newUser: User = new this.userModel({
+          user_id: userData.sub,
+          username: userData.nickname,
+          fullName: userData.name,
+        });
         await newUser.save();
         console.log('New user created:', newUser);
       }
