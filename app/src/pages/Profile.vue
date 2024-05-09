@@ -103,10 +103,10 @@ export default defineComponent({
     const posts = ref(0);
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
-    const $axios = useAxios();
+    const client = useAxios();
 
     const fetchProfileInfo = async () => {
-      const response: AxiosResponse<Profile> = await $axios.get(
+      const response: AxiosResponse<Profile> = await client.get(
         "/user/profile/auth0|662871bd6a9333f6c9086fd0", //TODO: This should be sourced from login
       );
       profilePhoto.value = response.data.profilePhoto;
@@ -114,20 +114,20 @@ export default defineComponent({
       fullName.value = response.data.fullName;
     };
     const fetchFollowerFollowingPosts = async () => {
-      const response: AxiosResponse<Stats> = await $axios.get("/user/stats");
+      const response: AxiosResponse<Stats> = await client.get("/user/stats");
       followers.value = response.data.followers;
       following.value = response.data.following;
       posts.value = response.data.posts;
     };
     const fetchPreviousPosts = async () => {
-      const response: AxiosResponse<Post[]> = await $axios.get("/user/posts");
+      const response: AxiosResponse<Post[]> = await client.get("/user/posts");
       previousPosts.value = response.data;
     };
 
     // Fetch on tab click rather than mount
     const fetchFollowingList = async () => {
       const response: AxiosResponse<any[]> =
-        await $axios.get("/user/following");
+        await client.get("/user/following");
       followingList.value = response.data;
     };
     onMounted(async () => {

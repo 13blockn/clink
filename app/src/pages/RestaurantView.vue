@@ -17,21 +17,20 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import axios from "axios";
 import { RestuarantDetailsDto } from "../../../shared/types";
 import { RouteLocationNormalizedLoaded, useRoute } from "vue-router";
 import MenuItem from "../components/MenuItem.vue";
+import { useAxios } from "../axiosPlugin";
 
 const restaurant = ref<RestuarantDetailsDto | null>(null);
+const client = useAxios();
 
 const fetchRestaurantDetails = async () => {
   const route: RouteLocationNormalizedLoaded = useRoute();
   const id = route.params.id;
 
   try {
-    const response = await axios.get(
-      `${import.meta.env.VITE_SERVICE_URL}/restaurant/${id}`,
-    );
+    const response = await client.get(`/restaurant/${id}`);
     restaurant.value = response.data;
   } catch (error) {
     console.error("Error fetching restaurant details:", error);

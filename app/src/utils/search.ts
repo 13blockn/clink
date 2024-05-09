@@ -1,6 +1,6 @@
 import { Ref } from "vue";
-import axios from "axios";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import { useAxios } from "../axiosPlugin";
 
 class RestaurantMapService {
   private markers: any[];
@@ -18,6 +18,7 @@ class RestaurantMapService {
 
   // Need to properly handle special characters like &
   async searchCocktails(queryCocktail: string) {
+    const client = useAxios();
     if (!queryCocktail) {
       console.error("Please enter a restaurant name");
       return;
@@ -39,8 +40,8 @@ class RestaurantMapService {
         "places",
       )) as google.maps.PlacesLibrary;
 
-      const response = await axios.get(
-        `${import.meta.env.VITE_SERVICE_URL}/menus/cocktail?input=${queryCocktail}`,
+      const response = await client.get(
+        `/menus/cocktail?input=${queryCocktail}`,
       );
 
       let count = 0;

@@ -24,14 +24,16 @@
 </template>
 
 <script setup lang="ts">
-import axios from "axios";
 import { ref } from "vue";
 import NavigationMenu from "./components/NavigationMenu.vue";
 import { CheckboxIndicator, CheckboxRoot } from "radix-vue";
 import { Icon } from "@iconify/vue";
+import { useAxios } from "./axiosPlugin";
 
 const showDevMenu = ref(false);
 const llmEnabed = ref(false);
+
+const client = useAxios();
 
 const toggleDevMenu = () => {
   showDevMenu.value = !showDevMenu.value;
@@ -39,7 +41,7 @@ const toggleDevMenu = () => {
 
 const setLlm = async () => {
   llmEnabed.value = !llmEnabed.value;
-  await axios.patch(`${import.meta.env.VITE_SERVICE_URL}/dev/setLlm`, {
+  await client.patch(`/dev/setLlm`, {
     isEnabled: llmEnabed.value,
   });
 };

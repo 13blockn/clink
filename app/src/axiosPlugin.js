@@ -7,6 +7,5 @@ export default {
 };
 
 export const useAxios = () => {
-  console.log(clinkAxiosInstance);
   return clinkAxiosInstance;
 };

@@ -9,5 +9,5 @@ import { auth0 } from "./auth0Plugin";
 
 const app = createApp(App).use(router);
 app.use(auth0);
-app.use(axiosPlugin);
+app.use(axiosPlugin); // I'm not properly utilizing $axios in my vue components so this is roughly a no-op
 app.mount("#app");

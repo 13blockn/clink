@@ -9,7 +9,6 @@ import FullButton from "../components/FullButton.vue";
 import TextField from "../components/TextField.vue";
 import { DropdownMenuIcon } from "@radix-icons/vue";
 import FilterSortDrawer from "../components/FilterSortDrawer.vue";
-import { useRouter } from "vue-router";
 import ClinkDialog from "../components/ClinkDialog.vue";
 
 const restaurant_menu = ref([]);
@@ -19,8 +18,6 @@ const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
 const mapHeight = ref("520px");
 const showSortView = ref(false);
-const router = useRouter();
-const reviewModalOpen = ref(false);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -63,14 +60,6 @@ onMounted(async () => {
 const handleSearchCocktails = async (query: string) => {
   await restaurantMapService.searchCocktails(query);
   mapHeight.value = "319px";
-};
-
-const openReviewPage = () => {
-  router.push("/review");
-};
-
-const setReviewModalOpen = (isEnabled: boolean) => {
-  reviewModalOpen.value = isEnabled;
 };
 
 const setSortView = (isEnabled: boolean) => {

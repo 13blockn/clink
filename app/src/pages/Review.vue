@@ -30,10 +30,10 @@
 </template>
 
 <script lang="ts">
-import axios from "axios";
 import { onMounted, ref } from "vue";
 import { MenuItemReviewShared } from "../../../shared/types";
 import MenuItem from "../components/MenuItem.vue";
+import { useAxios } from "../axiosPlugin";
 
 import StarRating from "vue-star-rating";
 
@@ -44,11 +44,10 @@ export default {
   // },
   setup(props) {
     const itemData = ref<MenuItemReviewShared | null>(null);
+    const client = useAxios();
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          `${import.meta.env.VITE_SERVICE_URL}/review/${props.id}`,
-        );
+        const response = await client.get(`/review/${props.id}`);
         itemData.value = response.data;
       } catch (error) {
         console.error("Error fetching data:", error);
