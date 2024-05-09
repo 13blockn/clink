@@ -38,6 +38,7 @@ export type RestuarantDetailsDto = MenuShared & {
   googlePhotos: any;
 }
 
+// This list is a subset of what is stored in the backend
 export enum LiquorType {
   Vodka = 'vodka',
   Tequila = 'tequila',

@@ -53,6 +53,7 @@ export class AppService {
   ): Promise<MenuItemWithRestaurantShared[]> {
     const queryContext = determineQueryContext(query);
 
+    // We probably want to be a bit smarter with query context in the case where two options meet the threshold.
     if (queryContext.isCocktail) {
       return await this.menuService.getCocktailsTextSearch(query);
     } else if (queryContext.isLiquorType) {

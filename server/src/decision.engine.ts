@@ -1,5 +1,6 @@
 import { cocktailKeywords } from '../../shared/cocktails';
 import { levenshteinDistance } from './db/levenshtein';
+import { LiquorType } from './types/liquors';
 
 export interface QueryContext {
   isRestaurant: boolean;
@@ -9,22 +10,6 @@ export interface QueryContext {
 
 export function determineQueryContext(inputText: string): QueryContext {
   const restaurantKeywords = ['restaurant', 'menu', 'place', 'bar']; // This list is kind of pointless
-  const liquorTypeKeywords = [
-    'vodka',
-    'tequila',
-    'rum',
-    'gin',
-    'whiskey',
-    'sake',
-    'wine',
-    'beer',
-    'cognac',
-    'cider',
-    'prosecco',
-    'liqueur',
-    'champagne',
-    'sparkling',
-  ];
 
   // Tokenize input text
   const tokens = inputText.toLowerCase().split(/\s+/);
@@ -47,12 +32,12 @@ export function determineQueryContext(inputText: string): QueryContext {
   );
   const liquorTypeSimilarity = calculateTokenSimilarity(
     tokens,
-    liquorTypeKeywords,
+    Object.values(LiquorType),
     inputText,
   );
 
   context.isRestaurant = restaurantSimilarity > 0.8;
-  context.isCocktail = cocktailSimilarity >= 0.5;
+  context.isCocktail = cocktailSimilarity >= 0.6;
   context.isLiquorType = liquorTypeSimilarity > 0.8;
 
   return context;
@@ -94,6 +79,7 @@ function calculateSimilarity(str1: string, str2: string): number {
   return 1 - distance / Math.max(str1.length, str2.length);
 }
 
+// Currently unused
 export function generateQuery(inputText: string): any {
   const context = determineQueryContext(inputText);
 
