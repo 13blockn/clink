@@ -86,12 +86,11 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted } from "vue";
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useAuth0 } from "@auth0/auth0-vue";
 import { useAxios } from "../axiosPlugin";
 
 export default defineComponent({

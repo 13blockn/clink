@@ -1,16 +1,14 @@
 import axios from "axios";
+import { auth0 } from "../auth0Plugin";
 
 const clinkAxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_SERVICE_URL,
 });
 
 clinkAxiosInstance.interceptors.request.use(async (config) => {
-  // const { getAccessTokenSilently } = useAuth0();
-  // const token = await getAccessTokenSilently();
+  const token = await auth0.getAccessTokenSilently();
 
-  // console.log(`Token from default instance ${token}`);
-
-  // config.headers['Authorization'] = `Bearer ${token}`;
+  config.headers["Authorization"] = `Bearer ${token}`;
   return config;
 });
 
