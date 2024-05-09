@@ -92,6 +92,7 @@ import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth0 } from "@auth0/auth0-vue";
+import { useAxios } from "../axiosPlugin";
 
 export default defineComponent({
   setup() {
@@ -103,44 +104,31 @@ export default defineComponent({
     const posts = ref(0);
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
-    const axiosInstance = axios.create({
-      baseURL: import.meta.env.VITE_SERVICE_URL,
-    });
-    const { getAccessTokenSilently } = useAuth0();
+    const $axios = useAxios();
 
     const fetchProfileInfo = async () => {
-      // TODO: Create shared axiosInstance so token is always applied
-      const token = await getAccessTokenSilently();
-      console.log(token);
-      const response: AxiosResponse<Profile> = await axiosInstance.get(
+      const response: AxiosResponse<Profile> = await $axios.get(
         "/user/profile/auth0|662871bd6a9333f6c9086fd0", //TODO: This should be sourced from login
-        {
-          headers: {
-            Authorization: "Bearer " + token,
-          },
-        },
       );
       profilePhoto.value = response.data.profilePhoto;
       username.value = response.data.username;
       fullName.value = response.data.fullName;
     };
     const fetchFollowerFollowingPosts = async () => {
-      const response: AxiosResponse<Stats> =
-        await axiosInstance.get("/user/stats");
+      const response: AxiosResponse<Stats> = await $axios.get("/user/stats");
       followers.value = response.data.followers;
       following.value = response.data.following;
       posts.value = response.data.posts;
     };
     const fetchPreviousPosts = async () => {
-      const response: AxiosResponse<Post[]> =
-        await axiosInstance.get("/user/posts");
+      const response: AxiosResponse<Post[]> = await $axios.get("/user/posts");
       previousPosts.value = response.data;
     };
 
     // Fetch on tab click rather than mount
     const fetchFollowingList = async () => {
       const response: AxiosResponse<any[]> =
-        await axiosInstance.get("/user/following");
+        await $axios.get("/user/following");
       followingList.value = response.data;
     };
     onMounted(async () => {
