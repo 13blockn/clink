@@ -1,5 +1,6 @@
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
+import { formatString } from '../../../shared/utils';
 
 export type MenuDocument = Menu & Document;
 
@@ -11,7 +12,7 @@ const beverageTypeValidator = {
       return beverageTypes.includes(lowercaseValue);
     });
   },
-  message: (props) => `${props.value} is not a valid beverage type.`,
+  message: (props: { value: any; }) => `${props.value} is not a valid beverage type.`,
 };
 
 const liquorValidator = {
@@ -53,7 +54,7 @@ const liquorValidator = {
       return liquorTypes.includes(lowercaseValue);
     });
   },
-  message: (props) => `${props.value} is not a valid liquor type.`,
+  message: (props: { value: any; }) => `${props.value} is not a valid liquor type.`,
 };
 @Schema()
 export class MenuItem {

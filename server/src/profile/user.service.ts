@@ -13,7 +13,7 @@ import axios from 'axios';
 export class UserService {
   constructor(@InjectModel(User.name) private userModel: Model<User>) {}
   async getUserProfile(userId: string): Promise<Profile> {
-    const profilePhoto = './profile_photo_sm.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
+    const profilePhoto = 'src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
 
     try {
       const user: User = await this.userModel.findOne({

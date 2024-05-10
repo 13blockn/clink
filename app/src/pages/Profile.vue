@@ -15,7 +15,7 @@
     <div class="profile-container">
       <div class="user-info">
         <img
-          src="./profile_photo_sm.jpeg"
+          :src="profilePhoto"
           alt="Profile Photo"
           class="profile-photo"
         />
