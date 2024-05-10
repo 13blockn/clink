@@ -34,6 +34,7 @@ export default {
       type: Function, // This probably shouldn't be a function, but the icon is FunctionComponent type
       required: false,
     },
+    profileId: String, // This can be null
   },
   components: {
     Dialog,
@@ -60,7 +61,7 @@ export default {
     },
     openReviewPage(menuId: string) {
       this.$router.push({
-        path: `/review/${menuId}`,
+        path: `/profile/${this.profileId}/review/${menuId}`,
       });
     },
   },

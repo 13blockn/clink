@@ -27,7 +27,7 @@
           </div>
         </div>
       </div>
-      <ClinkDialog label="Post New Review"></ClinkDialog>
+      <ClinkDialog label="Post New Review" :profileId="id"></ClinkDialog>
     </div>
     <Tabs class="reviews-container" default-value="reviews">
       <TabsList class="tabs">
@@ -92,10 +92,9 @@ import { useToast } from "@/components/ui/toast/use-toast";
 import ClinkDialog from "../components/ClinkDialog.vue";
 
 import { useAxios } from "../axiosPlugin";
-import { useRoute } from "vue-router";
 
 export default defineComponent({
-  setup() {
+  setup(props) {
     const profilePhoto = ref("");
     const username = ref("");
     const fullName = ref("");
@@ -106,7 +105,6 @@ export default defineComponent({
     const followingList = ref<any[]>([]);
     const client = useAxios();
     const { toast } = useToast();
-    const route = useRoute();
 
     const fetchProfileInfo = async (id: string) => {
       const response: AxiosResponse<Profile> = await client.get(
@@ -117,25 +115,31 @@ export default defineComponent({
       fullName.value = response.data.fullName;
     };
     const fetchFollowerFollowingPosts = async (id: string) => {
-      const response: AxiosResponse<Stats> = await client.get(`/user/stats/${id}`);
+      const response: AxiosResponse<Stats> = await client.get(
+        `/user/stats/${id}`,
+      );
       followers.value = response.data.followers;
       following.value = response.data.following;
       posts.value = response.data.posts;
     };
     const fetchPreviousPosts = async (id: string) => {
-      const response: AxiosResponse<Post[]> = await client.get(`/user/posts/${id}`);
+      const response: AxiosResponse<Post[]> = await client.get(
+        `/user/posts/${id}`,
+      );
       previousPosts.value = response.data;
     };
 
     // Fetch on tab click rather than mount
     const fetchFollowingList = async (id: string) => {
-      const response: AxiosResponse<any[]> =
-        await client.get(`/user/following/${id}`);
+      const response: AxiosResponse<any[]> = await client.get(
+        `/user/following/${id}`,
+      );
       followingList.value = response.data;
     };
     onMounted(async () => {
-      const id = route.params.id as string;
-      //profileId.value = Array.isArray(id) ? id[0] : id;
+      //const id = route.params.id as string;
+      // Can I enforce ID is always passed in?
+      const id = props.id!;
       await fetchProfileInfo(id);
       await fetchFollowerFollowingPosts(id);
       await fetchPreviousPosts(id);
@@ -152,6 +156,9 @@ export default defineComponent({
       followingList,
       toast,
     };
+  },
+  props: {
+    id: String,
   },
   components: {
     FullButton,

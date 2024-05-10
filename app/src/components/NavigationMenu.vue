@@ -8,9 +8,13 @@ const props = defineProps<{
 <template>
   <nav class="navbar">
     <ul class="nav-list">
-      <li><router-link to="/search">Search</router-link></li>
+      <li>
+        <router-link :to="`/search/${$props.profileId}`">Search</router-link>
+      </li>
       <li><router-link to="/browse">Browse</router-link></li>
-      <li><router-link :to="`/profile/${props.profileId}`">Profile</router-link></li>
+      <li>
+        <router-link :to="`/profile/${props.profileId}`">Profile</router-link>
+      </li>
     </ul>
   </nav>
 </template>

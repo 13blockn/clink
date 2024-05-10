@@ -160,7 +160,7 @@ export class MenuService {
       }
 
       const review: Review = {
-        reviewerUsername: 'frito',
+        reviewerUsername: 'frito', // Make this profileId
         dateReviewed: new Date(),
         reviewText: reviewText,
         starRating: starRating,

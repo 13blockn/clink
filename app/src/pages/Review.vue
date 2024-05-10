@@ -68,10 +68,12 @@ export default {
   },
   props: {
     id: String,
+    profileId: String,
   },
   methods: {
     async submitReview() {
       await this.client.post(`/review/${this.id}`, {
+        profileId: this.profileId,
         reviewText: this.reviewText,
         starRating: this.starRating,
       });

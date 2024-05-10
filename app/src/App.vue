@@ -17,11 +17,14 @@ const client = useAxios();
 
 onMounted(async () => {
   try {
+    // Not all pages need to be authed, will have to rethink this
     const response = await client.get("/user/info");
-    console.log(response);
     profileId.value = response.data ?? null;
-    console.log(profileId.value);
-  } catch (error) {
+  } catch (error: any) {
+    if (error.status === "401") {
+      // Potentially handle unauthed users
+      profileId.value = null;
+    }
     console.error("Error fetching profile ID:", error);
   }
 });

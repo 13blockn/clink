@@ -34,6 +34,10 @@ const restaurantMapService = new RestaurantMapService(
   selectedMenuItem,
 );
 
+defineProps({
+  id: String,
+});
+
 onMounted(async () => {
   try {
     const mapOptions = {
@@ -86,6 +90,7 @@ const setSortView = (isEnabled: boolean) => {
       <ClinkDialog
         v-if="searchResults.length === 0"
         label="Post New Review"
+        :profileId="id"
       ></ClinkDialog>
       <FullButton
         v-else

@@ -9,11 +9,16 @@ import { authGuard } from "@auth0/auth0-vue";
 
 const routes: RouteRecordRaw[] = [
   { path: "/", component: HomePage },
-  { path: "/search", component: SearchPage, beforeEnter: authGuard },
+  { path: "/search/:id?", props: true, component: SearchPage },
   { path: "/browse", component: BrowsePage, beforeEnter: authGuard },
-  { path: "/profile/:id", component: Profile, beforeEnter: authGuard },
   {
-    path: "/review/:id",
+    path: "/profile/:id",
+    props: true,
+    component: Profile,
+    beforeEnter: authGuard,
+  },
+  {
+    path: "/profile/:profileId/review/:id",
     component: Review,
     props: true,
     beforeEnter: authGuard,
@@ -23,7 +28,6 @@ const routes: RouteRecordRaw[] = [
     component: RestaurantView,
     name: "RestaurantView",
     props: true,
-    beforeEnter: authGuard,
   },
 ];
 
