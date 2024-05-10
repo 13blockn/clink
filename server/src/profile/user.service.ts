@@ -12,33 +12,54 @@ import axios from 'axios';
 @Injectable()
 export class UserService {
   constructor(@InjectModel(User.name) private userModel: Model<User>) {}
+
+  private async getUser(profileId: string) {
+    const user: User = await this.userModel.findOne({
+      profileId,
+    });
+
+    if (!user) {
+      throw new Error('No user found');
+    }
+
+    return user;
+  }
   async getUserProfile(profileId: string): Promise<Profile> {
     const profilePhoto = 'src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
 
     try {
-      const user: User = await this.userModel.findOne({
-        profileId,
-      });
-
-      if (!user) {
-        throw new Error('No user found');
-      }
-      return { profilePhoto, username: user.username, fullName: user.fullName };
+      const user: User = await this.getUser(profileId);
+      return {
+        profilePhoto,
+        username: user.username,
+        fullName: user.fullName,
+        displayName: user.displayName,
+      };
     } catch {
       console.error('Unable to find profile, returning default');
       const username = 'Frito';
       const fullName = 'Nate Block';
-      return { profilePhoto, username, fullName };
+      const displayName = 'Pepe Frito';
+      return { profilePhoto, username, fullName, displayName };
     }
   }
 
   async getUserStats(profileId: string): Promise<Stats> {
-    const followers = 10;
-    const following = 24;
-    const posts = 95;
-    return { followers, following, posts };
+    try {
+      const user: User = await this.getUser(profileId);
+
+      return {
+        followers: user.followers.length,
+        following: user.following.length,
+        posts: user.reviewIds.length,
+      };
+    } catch (error) {
+      console.error(`Unable to retrieve user stats ${profileId}`, error);
+      throw error;
+    }
   }
 
+  // TODO: Retrieve reviews from menu service
   async getPreviousPosts(profileId: string): Promise<Post[]> {
     return [
       {

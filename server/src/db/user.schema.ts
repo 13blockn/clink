@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 @Schema({ collection: 'users' })
 export class User extends Document {
-  @Prop({ required: true, default: () => uuidv4() }) // Default value is a generated UUID
+  @Prop({ required: true, default: () => uuidv4() })
   profileId: string;
 
   @Prop({ required: true })
@@ -16,10 +16,20 @@ export class User extends Document {
   @Prop({ required: false })
   fullName: string;
 
-  // @Prop()
-  // reviewIds: string[];
+  @Prop({ required: false })
+  avatar: string;
 
-  // Friends list?
+  @Prop({ required: false })
+  displayName: string;
+
+  @Prop()
+  reviewIds: string[];
+
+  @Prop()
+  followers: string[];
+
+  @Prop()
+  following: string[];
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
