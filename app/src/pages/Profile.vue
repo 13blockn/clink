@@ -92,6 +92,7 @@ import { useToast } from "@/components/ui/toast/use-toast";
 import ClinkDialog from "../components/ClinkDialog.vue";
 
 import { useAxios } from "../axiosPlugin";
+import { useRoute } from "vue-router";
 
 export default defineComponent({
   setup() {
@@ -105,37 +106,40 @@ export default defineComponent({
     const followingList = ref<any[]>([]);
     const client = useAxios();
     const { toast } = useToast();
+    const route = useRoute();
 
-    const fetchProfileInfo = async () => {
+    const fetchProfileInfo = async (id: string) => {
       const response: AxiosResponse<Profile> = await client.get(
-        "/user/profile/auth0|662871bd6a9333f6c9086fd0", //TODO: This should be sourced from login
+        `/user/profile/${id}`,
       );
       profilePhoto.value = response.data.profilePhoto;
       username.value = response.data.username;
       fullName.value = response.data.fullName;
     };
-    const fetchFollowerFollowingPosts = async () => {
-      const response: AxiosResponse<Stats> = await client.get("/user/stats");
+    const fetchFollowerFollowingPosts = async (id: string) => {
+      const response: AxiosResponse<Stats> = await client.get(`/user/stats/${id}`);
       followers.value = response.data.followers;
       following.value = response.data.following;
       posts.value = response.data.posts;
     };
-    const fetchPreviousPosts = async () => {
-      const response: AxiosResponse<Post[]> = await client.get("/user/posts");
+    const fetchPreviousPosts = async (id: string) => {
+      const response: AxiosResponse<Post[]> = await client.get(`/user/posts/${id}`);
       previousPosts.value = response.data;
     };
 
     // Fetch on tab click rather than mount
-    const fetchFollowingList = async () => {
+    const fetchFollowingList = async (id: string) => {
       const response: AxiosResponse<any[]> =
-        await client.get("/user/following");
+        await client.get(`/user/following/${id}`);
       followingList.value = response.data;
     };
     onMounted(async () => {
-      await fetchProfileInfo();
-      await fetchFollowerFollowingPosts();
-      await fetchPreviousPosts();
-      await fetchFollowingList();
+      const id = route.params.id as string;
+      //profileId.value = Array.isArray(id) ? id[0] : id;
+      await fetchProfileInfo(id);
+      await fetchFollowerFollowingPosts(id);
+      await fetchPreviousPosts(id);
+      await fetchFollowingList(id);
     });
     return {
       profilePhoto,

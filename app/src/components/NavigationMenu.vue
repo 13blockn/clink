@@ -1,14 +1,16 @@
-<script lang="ts">
-export default {
-  name: "NavigationMenu",
-};
+<script setup lang="ts">
+import { defineProps } from "vue";
+
+const props = defineProps<{
+  profileId: string | null;
+}>();
 </script>
 <template>
   <nav class="navbar">
     <ul class="nav-list">
       <li><router-link to="/search">Search</router-link></li>
       <li><router-link to="/browse">Browse</router-link></li>
-      <li><router-link to="/profile">Profile</router-link></li>
+      <li><router-link :to="`/profile/${props.profileId}`">Profile</router-link></li>
     </ul>
   </nav>
 </template>

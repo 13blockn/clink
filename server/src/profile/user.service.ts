@@ -12,12 +12,12 @@ import axios from 'axios';
 @Injectable()
 export class UserService {
   constructor(@InjectModel(User.name) private userModel: Model<User>) {}
-  async getUserProfile(userId: string): Promise<Profile> {
+  async getUserProfile(profileId: string): Promise<Profile> {
     const profilePhoto = 'src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
 
     try {
       const user: User = await this.userModel.findOne({
-        user_id: userId,
+        profileId,
       });
 
       if (!user) {
@@ -32,14 +32,14 @@ export class UserService {
     }
   }
 
-  async getUserStats(): Promise<Stats> {
+  async getUserStats(profileId: string): Promise<Stats> {
     const followers = 10;
     const following = 24;
     const posts = 95;
     return { followers, following, posts };
   }
 
-  async getPreviousPosts(): Promise<Post[]> {
+  async getPreviousPosts(profileId: string): Promise<Post[]> {
     return [
       {
         id: 0,
@@ -59,14 +59,12 @@ export class UserService {
     ];
   }
 
-  async getFollowing(): Promise<any[]> {
+  async getFollowing(profileId: string): Promise<any[]> {
     const followingList = [];
     for (let i = 0; i < 4; i++) {
       followingList.push({
-        userProfile: await this.getUserProfile(
-          'auth0|662871bd6a9333f6c9086fd0',
-        ), // Only friend is myself :)
-        userStats: await this.getUserStats(),
+        userProfile: await this.getUserProfile(profileId),
+        userStats: await this.getUserStats(profileId),
       });
     }
 
@@ -91,14 +89,14 @@ export class UserService {
 
     try {
       const existingUser = await this.userModel.findOne({
-        user_id: userData.sub,
+        auth0_user_id: userData.sub,
       });
 
       if (existingUser) {
         // Update user if exists
         existingUser.username = userData.nickname;
         existingUser.fullName = userData.name;
-        //await existingUser.save();
+        await existingUser.save();
         console.log('User updated:', existingUser);
       } else {
         // Create new user if doesn't exist
@@ -113,6 +111,20 @@ export class UserService {
       }
     } catch (error) {
       console.error('Error creating or updating user:', error);
+    }
+  }
+
+  // Long term, this probably wants to be returned as part of the login API.
+  // Not fully sure how that would work when Auth0 login actually happens on frontend.
+  async getUserId(userId: string): Promise<string> {
+    try {
+      const existingUser: User = await this.userModel.findOne({
+        auth0_user_id: userId,
+      });
+      return existingUser.profileId;
+    } catch (error) {
+      console.error(`Unable to find clink user ${userId}`, error);
+      throw error;
     }
   }
 }

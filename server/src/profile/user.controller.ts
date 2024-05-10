@@ -18,27 +18,32 @@ export class UserController {
     return await this.userService.getUserProfile(userId);
   }
 
-  @Get('stats')
-  async getUserStats(): Promise<Stats> {
+  @Get('stats/:id')
+  async getUserStats(@Param('id') userId: string): Promise<Stats> {
     console.log('getStats');
-    return this.userService.getUserStats();
+    return this.userService.getUserStats(userId);
   }
 
-  @Get('posts')
-  async getPreviousPosts(): Promise<UserPost[]> {
-    return this.userService.getPreviousPosts();
+  @Get('posts/:id')
+  async getPreviousPosts(@Param('id') userId: string): Promise<UserPost[]> {
+    return this.userService.getPreviousPosts(userId);
   }
 
-  @Get('following')
-  async getFollowingList(): Promise<any[]> {
-    return this.userService.getFollowing();
+  @Get('following/:id')
+  async getFollowingList(@Param('id') userId: string): Promise<any[]> {
+    return this.userService.getFollowing(userId);
   }
 
   @Post('register')
   async register(@Req() req: any): Promise<any> {
-    const userId = req.user.userId; // Access user ID from the request object
-    console.log(`register: ${userId}`);
+    const userId = req.user.userId; // Access user ID from the request object, not really using this
     const authToken = req.headers['authorization'].split(' ')[1];
     await this.userService.register(authToken);
+  }
+
+  @Get('/info')
+  async getUserId(@Req() req: any): Promise<string> {
+    const userId = req.user.userId;
+    return await this.userService.getUserId(userId);
   }
 }

@@ -11,7 +11,7 @@ const routes: RouteRecordRaw[] = [
   { path: "/", component: HomePage },
   { path: "/search", component: SearchPage, beforeEnter: authGuard },
   { path: "/browse", component: BrowsePage, beforeEnter: authGuard },
-  { path: "/profile", component: Profile, beforeEnter: authGuard },
+  { path: "/profile/:id", component: Profile, beforeEnter: authGuard },
   {
     path: "/review/:id",
     component: Review,

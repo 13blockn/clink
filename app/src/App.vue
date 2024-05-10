@@ -2,51 +2,29 @@
   <div>
     <Toaster />
     <router-view></router-view>
-    <NavigationMenu></NavigationMenu>
-    <!-- <div class="settings-icon" @click="toggleDevMenu">
-      <label>
-        <CheckboxRoot v-model:checked="showDevMenu" class="CheckboxRoot">
-          <CheckboxIndicator class="CheckboxIndicator">
-            <Icon icon="radix-icons:check" />
-          </CheckboxIndicator>
-        </CheckboxRoot>
-        <span class="Label"> View dev settings </span>
-      </label>
-    </div>
-    <div v-if="showDevMenu" class="dev-menu">
-      <CheckboxRoot v-model:checked="llmEnabed" @click="setLlm">
-        <CheckboxIndicator class="CheckboxIndicator">
-          <Icon icon="radix-icons:check" />
-        </CheckboxIndicator>
-        Enable LLM
-      </CheckboxRoot>
-    </div> -->
+    <NavigationMenu :profileId="profileId"></NavigationMenu>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import NavigationMenu from "./components/NavigationMenu.vue";
-import { CheckboxIndicator, CheckboxRoot } from "radix-vue";
-import { Icon } from "@iconify/vue";
 import { useAxios } from "./axiosPlugin";
 import { Toaster } from "@/components/ui/toast";
 
-const showDevMenu = ref(false);
-const llmEnabed = ref(false);
-
+const profileId = ref<string | null>(null);
 const client = useAxios();
 
-const toggleDevMenu = () => {
-  showDevMenu.value = !showDevMenu.value;
-};
-
-const setLlm = async () => {
-  llmEnabed.value = !llmEnabed.value;
-  await client.patch(`/dev/setLlm`, {
-    isEnabled: llmEnabed.value,
-  });
-};
+onMounted(async () => {
+  try {
+    const response = await client.get("/user/info");
+    console.log(response);
+    profileId.value = response.data ?? null;
+    console.log(profileId.value);
+  } catch (error) {
+    console.error("Error fetching profile ID:", error);
+  }
+});
 </script>
 
 <style scoped>
