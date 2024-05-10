@@ -10,15 +10,12 @@
       <img
         src="../assets/radix-icons/gear.svg"
         style="width: 32px; height: 32px"
+        @click="displayMessage"
       />
     </div>
     <div class="profile-container">
       <div class="user-info">
-        <img
-          :src="profilePhoto"
-          alt="Profile Photo"
-          class="profile-photo"
-        />
+        <img :src="profilePhoto" alt="Profile Photo" class="profile-photo" />
         <div class="profile-info">
           <span class="display-name"> {{ fullName }}</span>
           <div class="profile-data">
@@ -91,6 +88,8 @@ import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/components/ui/toast/use-toast";
+
 import { useAxios } from "../axiosPlugin";
 
 export default defineComponent({
@@ -104,6 +103,7 @@ export default defineComponent({
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
     const client = useAxios();
+    const { toast } = useToast();
 
     const fetchProfileInfo = async () => {
       const response: AxiosResponse<Profile> = await client.get(
@@ -145,6 +145,7 @@ export default defineComponent({
       posts,
       previousPosts,
       followingList,
+      toast,
     };
   },
   components: {
@@ -157,7 +158,16 @@ export default defineComponent({
   },
   methods: {
     doNothing() {
-      console.log("post new review");
+      console.log("post new review please");
+      this.toast({
+        title: "Posting reviews not implemented!",
+      });
+    },
+    displayMessage() {
+      console.log("settings clicked");
+      this.toast({
+        title: "Sorry, you can't adjust your settings just yet",
+      });
     },
   },
 });

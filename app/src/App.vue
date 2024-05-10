@@ -1,5 +1,6 @@
 <template>
   <div>
+    <Toaster />
     <router-view></router-view>
     <NavigationMenu></NavigationMenu>
     <!-- <div class="settings-icon" @click="toggleDevMenu">
@@ -29,6 +30,7 @@ import NavigationMenu from "./components/NavigationMenu.vue";
 import { CheckboxIndicator, CheckboxRoot } from "radix-vue";
 import { Icon } from "@iconify/vue";
 import { useAxios } from "./axiosPlugin";
+import { Toaster } from "@/components/ui/toast";
 
 const showDevMenu = ref(false);
 const llmEnabed = ref(false);
