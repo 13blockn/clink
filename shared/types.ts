@@ -76,6 +76,7 @@ export class ReviewShared {
 }
 
 export class PostReviewDto {
+  profileId: string;
   reviewText: string;
   starRating: number;
 }

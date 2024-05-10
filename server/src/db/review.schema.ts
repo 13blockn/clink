@@ -1,9 +1,14 @@
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
+import { v4 as uuidv4 } from 'uuid';
 
 @Schema()
 // Not extending document since it isn't its own document
 export class Review {
+  @Prop({ required: true, default: () => uuidv4() })
+  id: string;
+
+  // Currently profileId, rather than username or the like
   @Prop({ required: true })
   reviewerUsername: string;
 

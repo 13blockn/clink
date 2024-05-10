@@ -94,9 +94,9 @@ export class AppController {
   submitReview(@Param('id') id: string, @Body() reviewData: PostReviewDto) {
     try {
       console.log(`Post Review ${id}`, reviewData);
-      const { reviewText, starRating } = reviewData;
+      const { profileId, reviewText, starRating } = reviewData;
 
-      this.appService.postReview(id, reviewText, starRating);
+      this.appService.postReview(id, profileId, reviewText, starRating);
       return { message: 'Review submitted successfully' };
     } catch (error) {
       console.error('Error submitting review:', error);

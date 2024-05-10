@@ -9,6 +9,8 @@ import {
 } from '../../../shared/types';
 import { levenshteinDistance } from './levenshtein';
 import { MenuItemReview, Review } from './review.schema';
+import { User } from './user.schema';
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class MenuService {
@@ -16,6 +18,7 @@ export class MenuService {
     @InjectModel(Menu.name) private menuModel: Model<MenuDocument>,
     @InjectModel(MenuItemReview.name)
     private reviewModel: Model<MenuItemReview>,
+    @InjectModel(User.name) private userModel: Model<User>,
   ) {}
 
   async findOne(): Promise<MenuShared> {
@@ -151,7 +154,12 @@ export class MenuService {
     }
   }
 
-  async postReview(id: string, reviewText: string, starRating: number) {
+  async postReview(
+    id: string,
+    profileId: string,
+    reviewText: string,
+    starRating: number,
+  ) {
     try {
       const menuItemReview = await this.reviewModel.findById(id);
 
@@ -159,8 +167,11 @@ export class MenuService {
         throw new Error('MenuItemReview not found');
       }
 
+      const uuid = uuidv4();
+
       const review: Review = {
-        reviewerUsername: 'frito', // Make this profileId
+        id: uuid,
+        reviewerUsername: profileId,
         dateReviewed: new Date(),
         reviewText: reviewText,
         starRating: starRating,
@@ -176,6 +187,13 @@ export class MenuService {
 
       await menuItemReview.save();
       // After saving item, need to update user.schema. At least with review ID, maybe more
+      const user: User = await this.userModel.findOne({
+        profileId,
+      });
+
+      user.reviewIds.push(review.id);
+
+      await user.save();
     } catch (error) {
       throw new Error(`Error posting review: ${error.message}`);
     }
