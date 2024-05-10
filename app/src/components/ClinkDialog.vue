@@ -10,16 +10,18 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import FullButton from "./FullButton.vue";
 import TextField from "./TextField.vue";
-import axios from "axios";
+
 import { MenuItemShared } from "../../../shared/types";
 import { formatString } from "../../../shared/utils.ts";
+import { useAxios } from "../axiosPlugin";
+
 export default {
   data() {
     return {
       inputText: "",
       menuItems: null as MenuItemShared[] | null, // This seems jank af
+      client: useAxios(),
     };
   },
   props: {
@@ -46,13 +48,8 @@ export default {
     TextField,
   },
   methods: {
-    doNothing() {
-      console.log("button clicked");
-    },
     async getRestaurant() {
-      const response = await axios.get(
-        `${import.meta.env.VITE_SERVICE_URL}/menus?name=${this.inputText}`,
-      );
+      const response = await this.client.get(`/menus?name=${this.inputText}`);
       console.log(response.data[0]);
       this.menuItems = response.data[0].menuItems;
       //return response.data[0].menu_items;
@@ -70,10 +67,10 @@ export default {
 </script>
 
 <template>
-  <div class="grid place-items-center">
+  <div class="grid place-items-center self-stretch">
     <Dialog>
-      <DialogTrigger>
-        <FullButton :onClick="doNothing" :label="label"></FullButton>
+      <DialogTrigger class="dialog-trigger">
+        {{ label }}
       </DialogTrigger>
       <!-- There's some default styling which is forcing me to copy all of this in -->
       <DialogContent
@@ -114,14 +111,15 @@ export default {
 .dialog {
   background-color: #46a758;
 }
-.trigger-container {
+
+.dialog-trigger {
   display: flex;
   height: var(--Tokens-Space-button-height-4, 48px);
-  padding: 0px var(--Space-5, 24px);
+  padding: 0px 116px;
   justify-content: center;
   align-items: center;
   gap: var(--Space-3, 12px);
-  align-self: stretch;
+  align-self: stretch; /* This doesn't work */
 
   border-radius: var(--Radius-4-max, 8px);
   background: var(--Accent-color-Accent-9, #46a758);

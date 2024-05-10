@@ -27,7 +27,7 @@
           </div>
         </div>
       </div>
-      <FullButton :onClick="doNothing" label="Post New Review"></FullButton>
+      <ClinkDialog label="Post New Review"></ClinkDialog>
     </div>
     <Tabs class="reviews-container" default-value="reviews">
       <TabsList class="tabs">
@@ -89,6 +89,7 @@ import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/toast/use-toast";
+import ClinkDialog from "../components/ClinkDialog.vue";
 
 import { useAxios } from "../axiosPlugin";
 
@@ -155,6 +156,7 @@ export default defineComponent({
     TabsContent,
     TabsTrigger,
     TabsList,
+    ClinkDialog,
   },
   methods: {
     doNothing() {
@@ -300,6 +302,7 @@ export default defineComponent({
 
 .tab-content {
   display: flex;
+  flex-direction: column;
   padding: var(--Space-3, 12px);
   flex-direction: column;
   align-items: center;

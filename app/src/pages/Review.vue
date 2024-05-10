@@ -1,10 +1,12 @@
 <template>
   <div class="review-page">
-    <h1>Write a Review</h1>
-    <MenuItem
-      :name="itemData?.name"
-      :description="itemData?.description"
-    ></MenuItem>
+    <div class="review-item-container">
+      <span class="review-title">Write a Review</span>
+      <MenuItem
+        :name="itemData?.name"
+        :description="itemData?.description"
+      ></MenuItem>
+    </div>
     <form @submit.prevent="submitReview">
       <div class="form-group">
         <label for="reviewText">Review</label>
@@ -56,7 +58,7 @@ export default {
     onMounted(() => {
       fetchData();
     });
-    return { itemData };
+    return { itemData, client };
   },
   data() {
     return {
@@ -69,22 +71,17 @@ export default {
   },
   methods: {
     async submitReview() {
-      await axios.post(
-        `${import.meta.env.VITE_SERVICE_URL}/review/${this.id}`,
-        {
-          reviewText: this.reviewText,
-          starRating: this.starRating,
-        },
-      );
+      await this.client.post(`/review/${this.id}`, {
+        reviewText: this.reviewText,
+        starRating: this.starRating,
+      });
 
       // Reset form after submission if needed
       this.reviewText = "";
       this.starRating = 0;
     },
     async getReview() {
-      const response = await axios.get(
-        `${import.meta.env.VITE_SERVICE_URL}/menus?name=${this.id}`,
-      );
+      const response = await this.client.get(`/menus?name=${this.id}`);
       console.log(response);
     },
   },
@@ -94,10 +91,28 @@ export default {
 
 <style scoped>
 .review-page {
-  max-width: 600px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-width: 393px;
+  gap: 16px;
 }
 
+.review-title {
+  color: var(--Tokens-Colors-text, #1c2024);
+
+  /* Typography/3/Bold */
+  font-family: "SF Pro";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px; /* 150% */
+}
+
+.review-item-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .form-group {
   margin-bottom: 20px;
 }
