@@ -18,6 +18,7 @@ const searchResults = ref<google.maps.places.PlaceResult[]>([]);
 const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
 const mapHeight = ref("520px");
 const showSortView = ref(false);
+const userLocation = ref<GeolocationCoordinates | null>(null);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -58,6 +59,19 @@ onMounted(async () => {
 
     // Once both libraries are loaded, create the map
     map.value = new Map(document.getElementById("map"), mapOptions);
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        userLocation.value = position.coords;
+        const gCoords = new google.maps.LatLng(
+          userLocation.value.latitude,
+          userLocation.value.longitude,
+        );
+        map.value?.setCenter(gCoords);
+      });
+    } else {
+      alert("Geolocation is not supported by this browser.");
+    }
   } catch (error) {
     console.error("Error:", error);
   }
@@ -72,6 +86,7 @@ const setSortView = (isEnabled: boolean) => {
   toast({ title: "Filtering is not implemented yet, sorry!" });
   // showSortView.value = isEnabled;
 };
+
 </script>
 
 <template>
