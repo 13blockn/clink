@@ -14,6 +14,7 @@
         :name="menuItem.relevantMenuItems[0].name"
         :description="menuItem.relevantMenuItems[0].description"
         style="cursor: pointer"
+        @mouseover="updateMarker(index)"
       >
         ></MenuItem
       >
@@ -50,6 +51,10 @@ export default {
         name: "RestaurantView",
         params: { id: this.menus[index].restaurantId },
       });
+    },
+    updateMarker(index: number) {
+      // This is brittle, can't show more than one drink per restaurant in order to ensure index is correct
+      this.$emit("ItemHighlighted", this.hits[index]);
     },
   },
   components: { MenuItem },

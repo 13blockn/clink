@@ -8,7 +8,6 @@ class RestaurantMapService {
   constructor(
     private readonly loader: any,
     private readonly map: Ref<google.maps.Map | null>,
-    private readonly restaurantMenu: Ref<any[]>,
     private readonly searchResults: Ref<google.maps.places.PlaceResult[]>, // This might not be necessary any more. Just depends on if place ID is really needed.
     private readonly searchResultMenus: Ref<MenuItemWithRestaurantShared[]>,
     private readonly selectedMenuItem: Ref<MenuItemWithRestaurantShared | null>,

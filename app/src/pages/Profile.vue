@@ -61,7 +61,7 @@
             />
             <div class="profile-info">
               <span class="display-name">
-                {{ follow.userProfile.fullName }}</span
+                {{ follow.userProfile.displayName }}</span
               >
               <div class="profile-data">
                 <span class="profile-text">

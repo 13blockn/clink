@@ -10,7 +10,6 @@ import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import ClinkDialog from "../components/ClinkDialog.vue";
 import { useToast } from "@/components/ui/toast";
 
-const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
 const searchResults = ref<google.maps.places.PlaceResult[]>([]);
@@ -28,7 +27,6 @@ const loader = new Loader({
 const restaurantMapService = new RestaurantMapService(
   loader,
   map,
-  restaurant_menu,
   searchResults,
   searchResultMenus,
   selectedMenuItem,
@@ -102,6 +100,12 @@ const setSortView = (isEnabled: boolean) => {
   toast({ title: "Filtering is not implemented yet, sorry!" });
   // showSortView.value = isEnabled;
 };
+
+const updateMarker = (placeResult: google.maps.places.PlaceResult) => {
+  if (placeResult.geometry?.location) {
+    map.value?.setCenter(placeResult.geometry?.location);
+  }
+};
 </script>
 
 <template>
@@ -132,6 +136,7 @@ const setSortView = (isEnabled: boolean) => {
       v-if="searchResults.length > 0 && searchResultMenus.length > 0"
       :hits="searchResults"
       :menus="searchResultMenus"
+      @ItemHighlighted="updateMarker($event)"
     />
   </div>
 </template>
