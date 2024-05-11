@@ -8,7 +8,7 @@
       />
       <!-- This should be an imported component-->
       <span class="header-text"> Profile </span>
-      <ProfileSettings :id="id">
+      <ProfileSettings :id="id" @displayNameUpdated="updateDisplayName($event)">
         <template #button>
           <img
             src="../assets/radix-icons/gear.svg"
@@ -141,6 +141,10 @@ export default defineComponent({
       );
       followingList.value = response.data;
     };
+
+    const updateDisplayName = (updateDisplayName: string) => {
+      displayName.value = updateDisplayName;
+    }
     onMounted(async () => {
       const id = props.id!;
       await fetchProfileInfo(id);
@@ -158,6 +162,7 @@ export default defineComponent({
       posts,
       previousPosts,
       followingList,
+      updateDisplayName,
     };
   },
   props: {

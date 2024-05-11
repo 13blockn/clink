@@ -18,11 +18,14 @@ const props = defineProps({
   id: String,
 });
 
+const emits = defineEmits(['displayNameUpdated']);
+
 const updateDisplayName = async () => {
   if (displayName) {
     await client.patch(`/user/profile/${props.id}`, {
       displayName: displayName,
     });
+    emits('displayNameUpdated', displayName);
   }
 };
 // defineProps({
