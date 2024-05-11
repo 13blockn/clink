@@ -74,6 +74,8 @@ class RestaurantMapService {
                 title: place.name!,
               });
 
+              this.map.value?.setCenter(marker.position);
+
               marker.addListener("click", () => {
                 this.selectedMenuItem.value = menuItem;
               });
