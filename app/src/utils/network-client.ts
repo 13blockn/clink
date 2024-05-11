@@ -6,11 +6,16 @@ const clinkAxiosInstance = axios.create({
 });
 
 clinkAxiosInstance.interceptors.request.use(async (config) => {
-  const token = await auth0.getAccessTokenSilently();
-  // Uncomment to easily get auth token
-  //console.log(token);
+  try {
+    const token = await auth0.getAccessTokenSilently();
+    // Uncomment to easily get auth token
+    //console.log(token);
 
-  config.headers["Authorization"] = `Bearer ${token}`;
+    config.headers["Authorization"] = `Bearer ${token}`;
+  } catch (error) {
+    console.log(error);
+    // Do not throw error if not logged in, just make un-authed requests
+  }
   return config;
 });
 

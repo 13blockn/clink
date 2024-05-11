@@ -24,7 +24,6 @@ import {
 } from '../../shared/types';
 
 @ApiTags('app')
-@ApiBearerAuth()
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
@@ -74,6 +73,7 @@ export class AppController {
     status: 200,
     description: 'Menu Item details. See MenuShared',
   })
+  @ApiBearerAuth()
   async getItemDetails(
     @Param('id') itemId: string,
   ): Promise<MenuItemReviewShared> {
@@ -91,6 +91,7 @@ export class AppController {
   @ApiResponse({ status: 200, description: 'Review submitted successfully' })
   @ApiResponse({ status: 400, description: 'Bad request, invalid input data' })
   @ApiResponse({ status: 500, description: 'Internal server error' })
+  @ApiBearerAuth()
   submitReview(@Param('id') id: string, @Body() reviewData: PostReviewDto) {
     try {
       console.log(`Post Review ${id}`, reviewData);
