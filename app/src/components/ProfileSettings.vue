@@ -18,7 +18,7 @@ const props = defineProps({
   id: String,
 });
 
-const emits = defineEmits(['displayNameUpdated']);
+const emits = defineEmits(["displayNameUpdated"]);
 
 const updateDisplayName = async () => {
   if (displayName) {
@@ -26,10 +26,19 @@ const updateDisplayName = async () => {
       displayName: displayName,
     });
     console.log(response.data);
-    emits('displayNameUpdated', response.data.displayName);
+    emits("displayNameUpdated", response.data.displayName);
   }
 };
 
+const updateAvatar = async (avatarUri: string) => {
+  const response = await client.patch(`/user/profile/${props.id}`, {
+    avatar: avatarUri,
+  });
+  console.log(response.data);
+  // Still need to emite response
+};
+
+const avatarList = ["cat", "dog", "turtle"];
 </script>
 
 <template>
@@ -37,8 +46,8 @@ const updateDisplayName = async () => {
     <PopoverTrigger as-child>
       <slot name="button"> Fallback </slot>
     </PopoverTrigger>
-    <PopoverContent class="w-80">
-      <div class="grid gap-4 bg-white">
+    <PopoverContent class="w-80 p-4 bg-white">
+      <div class="grid gap-4">
         <div class="space-y-2">
           <h4 class="font-medium leading-none">User settings</h4>
           <p class="text-sm text-muted-foreground">
@@ -58,7 +67,30 @@ const updateDisplayName = async () => {
             />
           </div>
         </div>
+        <div class="grid gap-2">
+          <div class="grid grid-cols-3 items-center gap-4">
+            <Label for="displayName">Avatars</Label>
+            <div v-for="name in avatarList" :key="name">
+              <img
+                :src="`/src/assets/avatars/${name}.jpeg`"
+                alt="Avatar"
+                class="avatar"
+                @click="updateAvatar(`/src/assets/avatars/${name}.jpeg`)"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </PopoverContent>
   </Popover>
 </template>
+
+<style>
+.avatar {
+  display: flex;
+  width: 64px;
+  height: 64px;
+
+  border-radius: 8px;
+}
+</style>

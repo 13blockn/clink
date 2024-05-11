@@ -59,6 +59,11 @@ export class UserService {
         user.displayName = profileData.displayName;
       }
 
+      if (profileData.avatar) {
+        console.log('updating avatar');
+        user.avatar = profileData.avatar;
+      }
+
       console.log(user);
       const updatedUser = await user.save();
 

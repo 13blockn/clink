@@ -1,5 +1,5 @@
 export class UpdateProfileDto {
-  profilePhoto?: string;
+  avatar?: string;
   username?: string;
   fullName?: string;
   displayName?: string;

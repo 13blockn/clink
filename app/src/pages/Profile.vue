@@ -144,7 +144,7 @@ export default defineComponent({
 
     const updateDisplayName = (updateDisplayName: string) => {
       displayName.value = updateDisplayName;
-    }
+    };
     onMounted(async () => {
       const id = props.id!;
       await fetchProfileInfo(id);
