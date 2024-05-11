@@ -33,7 +33,7 @@ class RestaurantMapService {
     this.clearSearchResults();
 
     try {
-      const { AdvancedMarkerElement } = (await this.loader.importLibrary(
+      const { AdvancedMarkerElement, PinElement } = (await this.loader.importLibrary(
         "marker",
       )) as google.maps.MarkerLibrary;
       const { PlacesService } = (await this.loader.importLibrary(
@@ -68,10 +68,17 @@ class RestaurantMapService {
               this.searchResults.value.push(results[0]);
               this.searchResultMenus.value.push(menuItem);
 
+              const pinElement = new PinElement({
+                background: "#34A853",
+                glyphColor: "#006400",
+                borderColor: "#006400",
+              });
+
               const marker = new AdvancedMarkerElement({
                 position: place.geometry.location,
                 map: this.map.value,
                 title: place.name!,
+                content: pinElement.element,
               });
 
               this.map.value?.setCenter(marker.position);

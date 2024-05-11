@@ -56,6 +56,7 @@ onMounted(async () => {
     const { Map } = (await loader.importLibrary(
       "maps",
     )) as google.maps.MapsLibrary;
+    // This is loaded twice now which isn't recommended. Other usage in search.ts
     const { AdvancedMarkerElement, PinElement } = (await loader.importLibrary(
       "marker",
     )) as google.maps.MarkerLibrary;
