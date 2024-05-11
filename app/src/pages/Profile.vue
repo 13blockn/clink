@@ -41,7 +41,7 @@
       <TabsContent class="tab-content" value="reviews">
         <div class="reviews" v-for="post in previousPosts" :key="post.id">
           <Card
-            :title="post.item.name"
+            :title="post.item"
             :content="post.review"
             :description="post.restaurant"
             :rating="post.rating"

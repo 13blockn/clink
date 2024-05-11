@@ -49,6 +49,11 @@ export class MenuItemReview extends Document {
   reviews: Review[];
 }
 
+export type ReviewMenuItemAssociation = {
+  reviewId: string;
+  menuItemReviewId: string;
+};
+
 //export const ReviewSchema = SchemaFactory.createForClass(Review);
 export const MenuItemReviewSchema =
   SchemaFactory.createForClass(MenuItemReview);

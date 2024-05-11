@@ -8,6 +8,7 @@ import { User, UserSchema } from 'src/db/user.schema';
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
+    MenuModule,
   ],
   controllers: [UserController],
   providers: [UserService],

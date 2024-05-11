@@ -8,10 +8,19 @@ import { User, UserSchema } from 'src/db/user.schema';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import axios from 'axios';
+import { MenuService } from 'src/db/menu.service';
+import {
+  MenuItemReview,
+  Review,
+  ReviewMenuItemAssociation,
+} from 'src/db/review.schema';
 
 @Injectable()
 export class UserService {
-  constructor(@InjectModel(User.name) private userModel: Model<User>) {}
+  constructor(
+    @InjectModel(User.name) private userModel: Model<User>,
+    private readonly menuService: MenuService,
+  ) {}
 
   private async getUser(profileId: string) {
     const user: User = await this.userModel.findOne({
@@ -61,23 +70,31 @@ export class UserService {
 
   // TODO: Retrieve reviews from menu service
   async getPreviousPosts(profileId: string): Promise<Post[]> {
-    return [
-      {
-        id: 0,
-        item: { name: 'French 75' } as any as MenuItemShared,
-        restaurant: 'Mon Ami Gabi',
-        review:
-          'Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. Very long description. ',
-        rating: 3,
-      },
-      {
-        id: 0,
-        item: { name: 'Espresso Martini' } as any as MenuItemShared,
-        restaurant: "Dom's Kitchen and Market",
-        review: 'My favorite espresso martini',
-        rating: 5,
-      },
-    ];
+    try {
+      const user: User = await this.getUser(profileId);
+
+      const reviews: Post[] = [];
+      for (const association of user.reviewIds) {
+        const menuItemReview: MenuItemReview = await this.menuService.getReview(
+          association.menuItemReviewId,
+        );
+        const review = menuItemReview.reviews.find(
+          (review) => review.id === association.reviewId,
+        );
+
+        reviews.push({
+          id: review.id,
+          item: menuItemReview.name,
+          restaurant: menuItemReview.restaurant,
+          review: review.reviewText,
+          rating: review.starRating,
+        });
+      }
+      return reviews;
+    } catch (err) {
+      console.error(`Failed to get previous posts`, err);
+      throw err;
+    }
   }
 
   async getFollowing(profileId: string): Promise<any[]> {

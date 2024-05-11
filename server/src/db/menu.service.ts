@@ -1,14 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Menu, MenuDocument } from './menu.schema';
+import { Menu, MenuDocument, MenuItem } from './menu.schema';
 import {
   MenuItemShared,
   MenuItemWithRestaurantShared,
   MenuShared,
 } from '../../../shared/types';
 import { levenshteinDistance } from './levenshtein';
-import { MenuItemReview, Review } from './review.schema';
+import {
+  MenuItemReview,
+  Review,
+  ReviewMenuItemAssociation,
+} from './review.schema';
 import { User } from './user.schema';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -191,11 +195,32 @@ export class MenuService {
         profileId,
       });
 
-      user.reviewIds.push(review.id);
+      user.reviewIds.push({
+        reviewId: review.id,
+        menuItemReviewId: menuItemReview.id,
+      });
 
       await user.save();
     } catch (error) {
       throw new Error(`Error posting review: ${error.message}`);
+    }
+  }
+
+  async getReview(reviewId: string): Promise<MenuItemReview> {
+    try {
+      const menuItemReview = await this.reviewModel.findById(reviewId);
+
+      if (!menuItemReview) {
+        throw new Error('MenuItemReview not found');
+      }
+
+      return menuItemReview;
+    } catch (err) {
+      console.log(
+        `Unable to find review for menuItemReviewId: ${reviewId}`,
+        err,
+      );
+      throw err;
     }
   }
 }
