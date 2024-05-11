@@ -7,22 +7,24 @@
       :key="menuItem.restaurantId"
     >
       <MenuItem
+        @click="viewRestaurant(index)"
         v-if="menuItem.relevantMenuItems.length > 0"
         :item="menuItem.relevantMenuItems[0]"
         :restaurant-name="menuItem.restaurant"
         :name="menuItem.relevantMenuItems[0].name"
         :description="menuItem.relevantMenuItems[0].description"
+        style="cursor: pointer"
       >
         ></MenuItem
       >
       <MenuItem
+        @click="viewRestaurant(index)"
         v-else
         :item="menuItem.menuItems[0]"
-        :restaurant-name="menuItem.restaurant"
+        :name="menuItem.restaurant"
+        style="cursor: pointer"
       >
       </MenuItem>
-      <!-- Search result should probably be visually different when the search returns a restaurant-->
-      <button @click="viewRestaurant(index)">View Restaurant</button>
     </div>
   </div>
 </template>
@@ -70,6 +72,4 @@ export default {
 .name {
   font-size: large;
 }
-
-/* Add your other styles here */
 </style>

@@ -73,6 +73,10 @@ export default {
   background: var(--Panel-default, #ffffffcc);
 }
 
+.item-container:hover {
+  background-color: var(--gray-a2);
+}
+
 .content {
   gap: 8px;
 }
