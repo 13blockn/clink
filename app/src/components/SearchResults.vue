@@ -61,6 +61,8 @@ export default {
   align-items: flex-start;
   gap: 8px;
   align-self: stretch;
+  max-height: 300px; /* I'm not sure how to prevent this from taking the full screen height and hiding the map so I force it to be small */
+  overflow-y: auto;
 }
 .result-card {
   margin-bottom: 10px;

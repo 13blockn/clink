@@ -7,9 +7,9 @@ import SearchResults from "../components/SearchResults.vue";
 import RestaurantMapService from "../utils/search";
 import FullButton from "../components/FullButton.vue";
 import TextField from "../components/TextField.vue";
-import { DropdownMenuIcon } from "@radix-icons/vue";
 import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import ClinkDialog from "../components/ClinkDialog.vue";
+import { useToast } from "@/components/ui/toast";
 
 const restaurant_menu = ref([]);
 const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
@@ -33,6 +33,8 @@ const restaurantMapService = new RestaurantMapService(
   searchResultMenus,
   selectedMenuItem,
 );
+
+const { toast } = useToast();
 
 defineProps({
   id: String,
@@ -67,7 +69,8 @@ const handleSearchCocktails = async (query: string) => {
 };
 
 const setSortView = (isEnabled: boolean) => {
-  showSortView.value = isEnabled;
+  toast({ title: "Filtering is not implemented yet, sorry!" });
+  // showSortView.value = isEnabled;
 };
 </script>
 
@@ -82,22 +85,13 @@ const setSortView = (isEnabled: boolean) => {
         :handleSearch="handleSearchCocktails"
         placeholder="Search Clink"
       ></TextField>
+      <ClinkDialog label="Post New Review" :profileId="id"></ClinkDialog>
       <!-- <FullButton
-        v-if="searchResults.length === 0"
-        :onClick="openReviewPage"
-        label="Post New Review"
-      ></FullButton> -->
-      <ClinkDialog
-        v-if="searchResults.length === 0"
-        label="Post New Review"
-        :profileId="id"
-      ></ClinkDialog>
-      <FullButton
         v-else
         :onClick="() => setSortView(true)"
         :icon="DropdownMenuIcon"
         label="Filter & Sort"
-      ></FullButton>
+      ></FullButton> -->
     </div>
     <menu-item-modal
       v-if="selectedMenuItem"
@@ -119,7 +113,6 @@ const setSortView = (isEnabled: boolean) => {
   align-items: center;
   width: 393px;
 }
-
 
 .search-input-container {
   display: flex;

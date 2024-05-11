@@ -97,7 +97,7 @@ export default {
               :key="item._id"
               @click="openReviewPage(item.reviewId!)"
             >
-              {{ updateString(item.name) }} - {{ item["beverage-type"][0] }}
+              {{ updateString(item.name) }}
             </li>
           </ul>
         </div>

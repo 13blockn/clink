@@ -170,12 +170,6 @@ export default defineComponent({
     ClinkDialog,
   },
   methods: {
-    doNothing() {
-      console.log("post new review please");
-      this.toast({
-        title: "Posting reviews not implemented!",
-      });
-    },
     displayMessage() {
       console.log("settings clicked");
       this.toast({
