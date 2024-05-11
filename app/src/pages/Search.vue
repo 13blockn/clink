@@ -56,6 +56,9 @@ onMounted(async () => {
     const { Map } = (await loader.importLibrary(
       "maps",
     )) as google.maps.MapsLibrary;
+    const { AdvancedMarkerElement, PinElement } = (await loader.importLibrary(
+      "marker",
+    )) as google.maps.MarkerLibrary;
 
     // Once both libraries are loaded, create the map
     map.value = new Map(document.getElementById("map"), mapOptions);
@@ -67,7 +70,20 @@ onMounted(async () => {
           userLocation.value.latitude,
           userLocation.value.longitude,
         );
+
+        const pinElement = new PinElement({
+          background: "green",
+          glyph: "",
+          borderColor: "green",
+        });
+
         map.value?.setCenter(gCoords);
+        new AdvancedMarkerElement({
+          position: gCoords,
+          map: map.value,
+          title: "My Location",
+          content: pinElement.element,
+        });
       });
     } else {
       alert("Geolocation is not supported by this browser.");
@@ -86,7 +102,6 @@ const setSortView = (isEnabled: boolean) => {
   toast({ title: "Filtering is not implemented yet, sorry!" });
   // showSortView.value = isEnabled;
 };
-
 </script>
 
 <template>
