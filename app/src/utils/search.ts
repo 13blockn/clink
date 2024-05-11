@@ -33,9 +33,10 @@ class RestaurantMapService {
     this.clearSearchResults();
 
     try {
-      const { AdvancedMarkerElement, PinElement } = (await this.loader.importLibrary(
-        "marker",
-      )) as google.maps.MarkerLibrary;
+      const { AdvancedMarkerElement, PinElement } =
+        (await this.loader.importLibrary(
+          "marker",
+        )) as google.maps.MarkerLibrary;
       const { PlacesService } = (await this.loader.importLibrary(
         "places",
       )) as google.maps.PlacesLibrary;

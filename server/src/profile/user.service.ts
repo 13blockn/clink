@@ -2,18 +2,12 @@
 
 import { Injectable } from '@nestjs/common';
 import { Profile, Stats, Post } from '../../../shared/profile-types';
-import { MenuItemShared } from '../../../shared/types';
-import jwt from 'jsonwebtoken';
-import { User, UserSchema } from 'src/db/user.schema';
+import { User } from 'src/db/user.schema';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model } from 'mongoose';
 import axios from 'axios';
 import { MenuService } from 'src/db/menu.service';
-import {
-  MenuItemReview,
-  Review,
-  ReviewMenuItemAssociation,
-} from 'src/db/review.schema';
+import { MenuItemReview } from 'src/db/review.schema';
 
 @Injectable()
 export class UserService {
@@ -34,12 +28,10 @@ export class UserService {
     return user;
   }
   async getUserProfile(profileId: string): Promise<Profile> {
-    const profilePhoto = 'src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
-
     try {
       const user: User = await this.getUser(profileId);
       return {
-        profilePhoto,
+        profilePhoto: user.avatar,
         username: user.username,
         fullName: user.fullName,
         displayName: user.displayName,
@@ -49,6 +41,7 @@ export class UserService {
       const username = 'Frito';
       const fullName = 'Nate Block';
       const displayName = 'Pepe Frito';
+      const profilePhoto = '/src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
       return { profilePhoto, username, fullName, displayName };
     }
   }

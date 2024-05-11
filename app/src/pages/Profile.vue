@@ -3,13 +3,15 @@
     <div class="header">
       <img
         src="../assets/radix-icons/arrow-left.svg"
-        style="width: 32px; height: 32px"
+        style="width: 32px; height: 32px; cursor: pointer"
+        @click="returnToSearch"
       />
       <!-- This should be an imported component-->
       <span class="header-text"> Profile </span>
+      <ProfileSettings> </ProfileSettings>
       <img
         src="../assets/radix-icons/gear.svg"
-        style="width: 32px; height: 32px"
+        style="width: 32px; height: 32px; cursor: pointer"
         @click="displayMessage"
       />
     </div>
@@ -92,6 +94,8 @@ import { useToast } from "@/components/ui/toast/use-toast";
 import ClinkDialog from "../components/ClinkDialog.vue";
 
 import { useAxios } from "../axiosPlugin";
+import ProfileSettings from "../components/ProfileSettings.vue";
+import FullButton from "../components/FullButton.vue";
 
 export default defineComponent({
   setup(props) {
@@ -168,12 +172,19 @@ export default defineComponent({
     TabsTrigger,
     TabsList,
     ClinkDialog,
+    ProfileSettings,
   },
   methods: {
     displayMessage() {
       console.log("settings clicked");
       this.toast({
         title: "Sorry, you can't adjust your settings just yet",
+      });
+    },
+    returnToSearch() {
+      console.log("back icon clicked");
+      this.$router.push({
+        path: `/search/${this.id}`,
       });
     },
   },

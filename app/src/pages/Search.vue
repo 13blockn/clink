@@ -74,8 +74,8 @@ onMounted(async () => {
 
         const pinElement = new PinElement({
           background: "green",
-          glyph: "",
-          borderColor: "green",
+          glyphColor: "white",
+          borderColor: "#006400", // Dark green
         });
 
         map.value?.setCenter(gCoords);
