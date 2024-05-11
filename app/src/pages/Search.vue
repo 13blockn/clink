@@ -120,10 +120,6 @@ const setSortView = (isEnabled: boolean) => {
   width: 393px;
 }
 
-.search-restaurant {
-  visibility: hidden;
-  height: 0px;
-}
 
 .search-input-container {
   display: flex;
@@ -139,11 +135,6 @@ const setSortView = (isEnabled: boolean) => {
   align-items: flex-start;
   gap: var(--Space-2, 8px);
   align-self: stretch;
-}
-
-.search-liquor-input {
-  visibility: hidden;
-  height: 0px;
 }
 
 .map-container {

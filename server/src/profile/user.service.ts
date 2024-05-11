@@ -68,7 +68,6 @@ export class UserService {
     }
   }
 
-  // TODO: Retrieve reviews from menu service
   async getPreviousPosts(profileId: string): Promise<Post[]> {
     try {
       const user: User = await this.getUser(profileId);

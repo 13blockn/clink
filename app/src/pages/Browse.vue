@@ -2,8 +2,8 @@
 
 <template>
   <div>
-    <h1>This is the Browse Page</h1>
-    <p>Welcome to the Browse page!</p>
+    <h1>Nothing to see here</h1>
+    <p>I'm sorry for your loss</p>
   </div>
 </template>
 

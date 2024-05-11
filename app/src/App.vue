@@ -1,7 +1,7 @@
 <template>
   <div>
     <Toaster />
-    <router-view></router-view>
+    <router-view class="router-container"></router-view>
     <NavigationMenu :profileId="profileId"></NavigationMenu>
   </div>
 </template>
@@ -31,6 +31,11 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.router-container {
+  max-width: 393px;
+  max-height: 750px;
+  overflow-y: auto;
+}
 .settings-icon {
   position: fixed;
   top: 20px;
