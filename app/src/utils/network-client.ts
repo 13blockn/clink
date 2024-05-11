@@ -8,7 +8,7 @@ const clinkAxiosInstance = axios.create({
 clinkAxiosInstance.interceptors.request.use(async (config) => {
   const token = await auth0.getAccessTokenSilently();
   // Uncomment to easily get auth token
-  // console.log(token);
+  //console.log(token);
 
   config.headers["Authorization"] = `Bearer ${token}`;
   return config;

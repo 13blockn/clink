@@ -1,11 +1,12 @@
-import { Controller, Get, Param, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import { UserService } from './user.service';
 import {
   Post as UserPost,
   Profile,
   Stats,
 } from '../../../shared/profile-types';
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiParam } from '@nestjs/swagger';
+import { UpdateProfileDto } from './types';
 
 @Controller('user')
 @ApiBearerAuth()
@@ -16,6 +17,20 @@ export class UserController {
   async getUserProfile(@Param('id') userId: string): Promise<Profile> {
     console.log('getUserProfile');
     return await this.userService.getUserProfile(userId);
+  }
+
+  @Patch('profile/:id')
+  @ApiParam({
+    name: 'id',
+    description: 'profile ID',
+    type: 'string',
+  })
+  @ApiBody({ description: 'Profile Data', type: UpdateProfileDto })
+  async updateProfile(
+    @Param('id') userId: string,
+    @Body() profileData: UpdateProfileDto,
+  ): Promise<void> {
+    await this.userService.updateProfile(userId, profileData);
   }
 
   @Get('stats/:id')

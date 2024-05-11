@@ -8,6 +8,7 @@ import { Model } from 'mongoose';
 import axios from 'axios';
 import { MenuService } from 'src/db/menu.service';
 import { MenuItemReview } from 'src/db/review.schema';
+import { UpdateProfileDto } from './types';
 
 @Injectable()
 export class UserService {
@@ -43,6 +44,23 @@ export class UserService {
       const displayName = 'Pepe Frito';
       const profilePhoto = '/src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
       return { profilePhoto, username, fullName, displayName };
+    }
+  }
+
+  async updateProfile(profileId: string, profileData: UpdateProfileDto) {
+    try {
+      const user: User = await this.getUser(profileId);
+
+      if (profileData.displayName) {
+        console.log('updating display name');
+        user.displayName = profileData.displayName;
+      }
+
+      console.log(user);
+      await user.save();
+    } catch (error) {
+      console.error('Failed to update profile');
+      throw error;
     }
   }
 

@@ -8,7 +8,7 @@
       />
       <!-- This should be an imported component-->
       <span class="header-text"> Profile </span>
-      <ProfileSettings>
+      <ProfileSettings :id="id">
         <template #button>
           <img
             src="../assets/radix-icons/gear.svg"
@@ -21,7 +21,7 @@
       <div class="user-info">
         <img :src="profilePhoto" alt="Profile Photo" class="profile-photo" />
         <div class="profile-info">
-          <span class="display-name"> {{ fullName }}</span>
+          <span class="display-name"> {{ displayName }}</span>
           <div class="profile-data">
             <span class="profile-text"> {{ posts }} Reviews</span>
             <span class="divider"></span>
@@ -104,6 +104,7 @@ export default defineComponent({
     const fullName = ref("");
     const followers = ref(0);
     const following = ref(0);
+    const displayName = ref("");
     const posts = ref(0);
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
@@ -116,6 +117,7 @@ export default defineComponent({
       profilePhoto.value = response.data.profilePhoto;
       username.value = response.data.username;
       fullName.value = response.data.fullName;
+      displayName.value = response.data.displayName;
     };
     const fetchFollowerFollowingPosts = async (id: string) => {
       const response: AxiosResponse<Stats> = await client.get(
@@ -140,8 +142,6 @@ export default defineComponent({
       followingList.value = response.data;
     };
     onMounted(async () => {
-      //const id = route.params.id as string;
-      // Can I enforce ID is always passed in?
       const id = props.id!;
       await fetchProfileInfo(id);
       await fetchFollowerFollowingPosts(id);
@@ -152,6 +152,7 @@ export default defineComponent({
       profilePhoto,
       username,
       fullName,
+      displayName,
       followers,
       following,
       posts,

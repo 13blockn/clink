@@ -8,6 +8,23 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 
+import { useAxios } from "../axiosPlugin";
+
+let displayName = "";
+
+const client = useAxios();
+
+const props = defineProps({
+  id: String,
+});
+
+const updateDisplayName = async () => {
+  if (displayName) {
+    await client.patch(`/user/profile/${props.id}`, {
+      displayName: displayName,
+    });
+  }
+};
 // defineProps({
 //   button: {
 //     type: Object, // Might need to be type Function
@@ -22,48 +39,23 @@ import { Input } from "@/components/ui/input";
       <slot name="button"> Fallback </slot>
     </PopoverTrigger>
     <PopoverContent class="w-80">
-      <div class="grid gap-4">
+      <div class="grid gap-4 bg-white">
         <div class="space-y-2">
-          <h4 class="font-medium leading-none">Dimensions</h4>
+          <h4 class="font-medium leading-none">User settings</h4>
           <p class="text-sm text-muted-foreground">
-            Set the dimensions for the layer.
+            Update your personal information here
           </p>
         </div>
         <div class="grid gap-2">
           <div class="grid grid-cols-3 items-center gap-4">
-            <Label for="width">Width</Label>
+            <Label for="displayName">Display Name</Label>
             <Input
-              id="width"
+              id="displayName"
               type="text"
               default-value="100%"
               class="col-span-2 h-8"
-            />
-          </div>
-          <div class="grid grid-cols-3 items-center gap-4">
-            <Label for="maxWidth">Max. width</Label>
-            <Input
-              id="maxWidth"
-              type="text"
-              default-value="300px"
-              class="col-span-2 h-8"
-            />
-          </div>
-          <div class="grid grid-cols-3 items-center gap-4">
-            <Label for="height">Height</Label>
-            <Input
-              id="height"
-              type="text"
-              default-value="25px"
-              class="col-span-2 h-8"
-            />
-          </div>
-          <div class="grid grid-cols-3 items-center gap-4">
-            <Label for="maxHeight">Max. height</Label>
-            <Input
-              id="maxHeight"
-              type="text"
-              default-value="none"
-              class="col-span-2 h-8"
+              @keyup.enter="updateDisplayName()"
+              v-model="displayName"
             />
           </div>
         </div>
