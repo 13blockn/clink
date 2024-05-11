@@ -52,6 +52,9 @@
         </div>
       </TabsContent>
       <TabsContent value="following">
+        <div v-if="followingList.length === 0">
+          You currently do not have any followers. Please reach out to the team to add users to your friend list
+        </div>
         <div v-for="(follow, index) in followingList" :key="index">
           <div class="user-info">
             <img

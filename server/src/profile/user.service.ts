@@ -42,7 +42,7 @@ export class UserService {
       const username = 'Frito';
       const fullName = 'Nate Block';
       const displayName = 'Pepe Frito';
-      const profilePhoto = '/src/assets/avatars/dog.jpeg'; // Fetch profile photo URL from the database, but hardcoded for now
+      const profilePhoto = '/src/assets/avatars/dog.jpeg';
       return { profilePhoto, username, fullName, displayName };
     }
   }
@@ -123,15 +123,22 @@ export class UserService {
   }
 
   async getFollowing(profileId: string): Promise<any[]> {
-    const followingList = [];
-    for (let i = 0; i < 4; i++) {
-      followingList.push({
-        userProfile: await this.getUserProfile(profileId),
-        userStats: await this.getUserStats(profileId),
-      });
-    }
+    try {
+      const user: User = await this.getUser(profileId);
 
-    return followingList;
+      const follows = [];
+      for (const followId of user.following) {
+        follows.push({
+          userProfile: await this.getUserProfile(followId),
+          userStats: await this.getUserStats(followId),
+        });
+      }
+
+      return follows;
+    } catch (error) {
+      console.error("unable to retrieve following list", profileId);
+      throw error;
+    }
   }
 
   async register(token: string) {

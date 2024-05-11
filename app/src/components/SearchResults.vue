@@ -23,6 +23,8 @@
         v-else
         :item="menuItem.menuItems[0]"
         :name="menuItem.restaurant"
+        :restaurant-name="hits[index].formatted_address"
+        description="Click this card to see full menu"
         style="cursor: pointer"
       >
       </MenuItem>
