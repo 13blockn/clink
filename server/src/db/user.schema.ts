@@ -17,7 +17,7 @@ export class User extends Document {
   @Prop({ required: false })
   fullName: string;
 
-  @Prop({ required: false })
+  @Prop({ required: true })
   avatar: string;
 
   @Prop({ required: false })

@@ -22,18 +22,14 @@ const emits = defineEmits(['displayNameUpdated']);
 
 const updateDisplayName = async () => {
   if (displayName) {
-    await client.patch(`/user/profile/${props.id}`, {
+    const response = await client.patch(`/user/profile/${props.id}`, {
       displayName: displayName,
     });
-    emits('displayNameUpdated', displayName);
+    console.log(response.data);
+    emits('displayNameUpdated', response.data.displayName);
   }
 };
-// defineProps({
-//   button: {
-//     type: Object, // Might need to be type Function
-//     required: true,
-//   }
-// })
+
 </script>
 
 <template>

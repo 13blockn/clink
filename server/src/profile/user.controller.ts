@@ -29,8 +29,8 @@ export class UserController {
   async updateProfile(
     @Param('id') userId: string,
     @Body() profileData: UpdateProfileDto,
-  ): Promise<void> {
-    await this.userService.updateProfile(userId, profileData);
+  ): Promise<Profile> {
+    return await this.userService.updateProfile(userId, profileData);
   }
 
   @Get('stats/:id')

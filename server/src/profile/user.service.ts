@@ -47,7 +47,10 @@ export class UserService {
     }
   }
 
-  async updateProfile(profileId: string, profileData: UpdateProfileDto) {
+  async updateProfile(
+    profileId: string,
+    profileData: UpdateProfileDto,
+  ): Promise<Profile> {
     try {
       const user: User = await this.getUser(profileId);
 
@@ -57,7 +60,14 @@ export class UserService {
       }
 
       console.log(user);
-      await user.save();
+      const updatedUser = await user.save();
+
+      return {
+        profilePhoto: updatedUser.avatar,
+        username: updatedUser.username,
+        fullName: updatedUser.fullName,
+        displayName: updatedUser.displayName,
+      };
     } catch (error) {
       console.error('Failed to update profile');
       throw error;
