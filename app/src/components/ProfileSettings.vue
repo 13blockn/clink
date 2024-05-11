@@ -4,7 +4,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 
@@ -18,7 +17,7 @@ const props = defineProps({
   id: String,
 });
 
-const emits = defineEmits(["displayNameUpdated"]);
+const emits = defineEmits(["profileUpdated"]);
 
 const updateDisplayName = async () => {
   if (displayName) {
@@ -26,7 +25,7 @@ const updateDisplayName = async () => {
       displayName: displayName,
     });
     console.log(response.data);
-    emits("displayNameUpdated", response.data.displayName);
+    emits("profileUpdated", response.data);
   }
 };
 
@@ -35,9 +34,8 @@ const updateAvatar = async (avatarUri: string) => {
     avatar: avatarUri,
   });
   console.log(response.data);
-  // Still need to emite response
+  emits("profileUpdated", response.data);
 };
-
 const avatarList = ["cat", "dog", "turtle"];
 </script>
 
@@ -46,7 +44,7 @@ const avatarList = ["cat", "dog", "turtle"];
     <PopoverTrigger as-child>
       <slot name="button"> Fallback </slot>
     </PopoverTrigger>
-    <PopoverContent class="w-80 p-4 bg-white">
+    <PopoverContent class="w-100 p-4 bg-white">
       <div class="grid gap-4">
         <div class="space-y-2">
           <h4 class="font-medium leading-none">User settings</h4>
@@ -68,7 +66,7 @@ const avatarList = ["cat", "dog", "turtle"];
           </div>
         </div>
         <div class="grid gap-2">
-          <div class="grid grid-cols-3 items-center gap-4">
+          <div class="grid grid-cols-4 items-center gap-4">
             <Label for="displayName">Avatars</Label>
             <div v-for="name in avatarList" :key="name">
               <img
@@ -92,5 +90,9 @@ const avatarList = ["cat", "dog", "turtle"];
   height: 64px;
 
   border-radius: 8px;
+}
+
+.avatar:hover {
+  transform: scale(1.02);
 }
 </style>

@@ -6,9 +6,8 @@
         style="width: 32px; height: 32px; cursor: pointer"
         @click="returnToSearch"
       />
-      <!-- This should be an imported component-->
       <span class="header-text"> Profile </span>
-      <ProfileSettings :id="id" @displayNameUpdated="updateDisplayName($event)">
+      <ProfileSettings :id="id" @profileUpdated="updateProfile($event)">
         <template #button>
           <img
             src="../assets/radix-icons/gear.svg"
@@ -142,8 +141,14 @@ export default defineComponent({
       followingList.value = response.data;
     };
 
-    const updateDisplayName = (updateDisplayName: string) => {
-      displayName.value = updateDisplayName;
+    const updateProfile = (profileUpdated: any) => {
+      if (profileUpdated.displayName) {
+        displayName.value = profileUpdated.displayName;
+      }
+
+      if (profileUpdated.profilePhoto) {
+        profilePhoto.value = profileUpdated.profilePhoto;
+      }
     };
     onMounted(async () => {
       const id = props.id!;
@@ -162,7 +167,7 @@ export default defineComponent({
       posts,
       previousPosts,
       followingList,
-      updateDisplayName,
+      updateProfile,
     };
   },
   props: {
@@ -236,10 +241,8 @@ export default defineComponent({
   display: flex;
   width: 64px;
   height: 64px;
-  /* padding: 8px; */
 
   border-radius: 8px;
-  /* background: url('./profile_photo_sm.jpeg') lightgray 0px 0px / 100% 147.486% no-repeat; */
 }
 
 .profile-info {
