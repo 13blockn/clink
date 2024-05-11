@@ -96,6 +96,7 @@ export default {
               v-for="item in menuItems"
               :key="item._id"
               @click="openReviewPage(item.reviewId!)"
+              class="line-item"
             >
               {{ updateString(item.name) }}
             </li>
@@ -134,6 +135,11 @@ export default {
   align-items: center;
   justify-content: center;
   width: 393px;
+}
+
+.line-item:hover {
+  background-color: var(--gray-a2);
+  cursor: pointer;
 }
 
 .icon {
