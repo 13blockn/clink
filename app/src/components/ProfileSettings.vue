@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 <template>
   <Popover>
     <PopoverTrigger as-child>
-      <Button> Click me! </Button>
+      <slot name="button"> Fallback </slot>
     </PopoverTrigger>
     <PopoverContent class="w-80">
       <div class="grid gap-4">

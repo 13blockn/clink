@@ -8,12 +8,14 @@
       />
       <!-- This should be an imported component-->
       <span class="header-text"> Profile </span>
-      <ProfileSettings> </ProfileSettings>
-      <img
-        src="../assets/radix-icons/gear.svg"
-        style="width: 32px; height: 32px; cursor: pointer"
-        @click="displayMessage"
-      />
+      <ProfileSettings>
+        <template #button>
+          <img
+            src="../assets/radix-icons/gear.svg"
+            style="width: 32px; height: 32px; cursor: pointer"
+          />
+        </template>
+      </ProfileSettings>
     </div>
     <div class="profile-container">
       <div class="user-info">
@@ -90,12 +92,10 @@ import { Profile, Stats, Post } from "../../../shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useToast } from "@/components/ui/toast/use-toast";
 import ClinkDialog from "../components/ClinkDialog.vue";
 
 import { useAxios } from "../axiosPlugin";
 import ProfileSettings from "../components/ProfileSettings.vue";
-import FullButton from "../components/FullButton.vue";
 
 export default defineComponent({
   setup(props) {
@@ -108,7 +108,6 @@ export default defineComponent({
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
     const client = useAxios();
-    const { toast } = useToast();
 
     const fetchProfileInfo = async (id: string) => {
       const response: AxiosResponse<Profile> = await client.get(
@@ -158,7 +157,6 @@ export default defineComponent({
       posts,
       previousPosts,
       followingList,
-      toast,
     };
   },
   props: {
@@ -175,12 +173,6 @@ export default defineComponent({
     ProfileSettings,
   },
   methods: {
-    displayMessage() {
-      console.log("settings clicked");
-      this.toast({
-        title: "Sorry, you can't adjust your settings just yet",
-      });
-    },
     returnToSearch() {
       console.log("back icon clicked");
       this.$router.push({

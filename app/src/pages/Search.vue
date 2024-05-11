@@ -5,7 +5,6 @@ import MenuItemModal from "../components/MenuItemModal.vue";
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import SearchResults from "../components/SearchResults.vue";
 import RestaurantMapService from "../utils/search";
-import FullButton from "../components/FullButton.vue";
 import TextField from "../components/TextField.vue";
 import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import ClinkDialog from "../components/ClinkDialog.vue";
