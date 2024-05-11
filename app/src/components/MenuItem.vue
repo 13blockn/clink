@@ -1,6 +1,7 @@
 <script lang="ts">
 import { MenuItemShared } from "../../../shared/types";
 import Badge from "./Badge.vue";
+import RatingChip from "./RatingChip.vue";
 
 export default {
   props: {
@@ -28,7 +29,7 @@ export default {
   data() {
     return { isExpanded: false };
   },
-  components: { Badge },
+  components: { Badge, RatingChip },
 };
 </script>
 
@@ -37,7 +38,7 @@ export default {
     <div class="content">
       <div class="header-row">
         <div class="header-title">{{ name }}</div>
-        <div class="rating-chip">3.8</div>
+        <RatingChip :starRating="3.8"></RatingChip>
       </div>
       <div class="restaurant-name">
         {{ restaurantName }}
@@ -99,16 +100,6 @@ export default {
   font-weight: 510;
   line-height: 26px; /* 144.444% */
   letter-spacing: -0.04px;
-}
-
-.rating-chip {
-  display: flex;
-  padding: 2px var(--Space-2, 8px);
-  align-items: center;
-  gap: var(--Space-1, 4px);
-  border-radius: var(--Radius-4-max, 8px);
-  border: 1px solid var(--amber-10);
-  background: var(--amber-4);
 }
 
 .restaurant-name {

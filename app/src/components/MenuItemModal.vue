@@ -8,7 +8,7 @@
       <div class="header-content">
         <div class="header-row">
           <div class="header-title">{{ menuItem.restaurant }}</div>
-          <div class="rating-chip">3.8</div>
+          <RatingChip :starRating="3.8"></RatingChip>
         </div>
         <FullButton
           :onClick="viewRestaurant"
@@ -32,6 +32,7 @@
 import { MenuItemWithRestaurantShared } from "../../../shared/types";
 import FullButton from "./FullButton.vue";
 import MenuItem from "./MenuItem.vue";
+import RatingChip from "./RatingChip.vue";
 
 export default {
   props: {
@@ -51,7 +52,7 @@ export default {
       });
     },
   },
-  components: { MenuItem, FullButton },
+  components: { MenuItem, FullButton, RatingChip },
 };
 </script>
 
