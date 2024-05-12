@@ -170,11 +170,11 @@ export class UserService {
         console.log('User updated:', existingUser);
       } else {
         // Create new user if doesn't exist
-        // Actual values are pretty meh from token. Need a better solution for registering that's not direct API
         const newUser: User = new this.userModel({
-          user_id: userData.sub,
+          auth0_user_id: userData.sub,
           username: userData.nickname,
           fullName: userData.name,
+          avatar: '/src/assets/avatars/dog.jpeg',
         });
         await newUser.save();
         console.log('New user created:', newUser);
