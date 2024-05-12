@@ -99,6 +99,8 @@ import ClinkDialog from "../components/ClinkDialog.vue";
 import { useAuth0 } from "@auth0/auth0-vue";
 import { useAxios } from "../axiosPlugin";
 import ProfileSettings from "../components/ProfileSettings.vue";
+import { PoundSterling } from "lucide-vue-next";
+import { useRouter } from "vue-router";
 
 export default defineComponent({
   setup(props) {
@@ -112,6 +114,7 @@ export default defineComponent({
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
     const client = useAxios();
+    const router = useRouter();
     //const code = user ? JSON.stringify(user.value, null, 2) : "";
 
     const fetchProfileInfo = async (id: string) => {
@@ -156,14 +159,17 @@ export default defineComponent({
       }
     };
     onMounted(async () => {
-      // const response = await client.get("/user/info");
-      // console.log(`Service response ${response.data}`);
-      // if (props === null || props.id === undefined) {
-      //   console.log('id undefined');
-      // }
-      // const id = props.id === null ? response.data : props.id
-      // console.log(id);
-      const id = props.id!;
+      let id = null;
+      // Props.id becomes the string "null" I think
+      if (props.id === null || props.id === undefined || props.id === "null") {
+        const response = await client.get("/user/info");
+        id = response.data;
+        const currentPath = router.currentRoute.value.path;
+        const newPath = currentPath.replace(/\/[^/]+$/, `/${id}`); // Replace null with userId
+        router.replace(newPath);
+      } else {
+        id = props.id;
+      }
       await fetchProfileInfo(id);
       await fetchFollowerFollowingPosts(id);
       await fetchPreviousPosts(id);

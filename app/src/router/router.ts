@@ -8,10 +8,9 @@ import Review from "../pages/Review.vue";
 import { authGuard } from "@auth0/auth0-vue";
 import CallbackPage from "../pages/CallbackPage.vue";
 import NotFoundPage from "../pages/NotFoundPage.vue";
-import App from "../App.vue";
 
 const routes: RouteRecordRaw[] = [
-  { path: "/", component: App },
+  { path: "/", component: HomePage },
   { path: "/home", component: HomePage },
   { path: "/search/:id?", props: true, component: SearchPage },
   { path: "/browse", component: BrowsePage, beforeEnter: authGuard },

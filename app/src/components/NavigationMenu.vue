@@ -14,7 +14,10 @@ const props = defineProps<{
       </li>
       <li><router-link to="/browse">Browse</router-link></li>
       <li>
-        <router-link :to="`/profile/${props.profileId}`">Profile</router-link>
+        <router-link v-if="$props.profileId" :to="`/profile/${props.profileId}`"
+          >Profile</router-link
+        >
+        <router-link v-else :to="`/home/`">Login</router-link>
       </li>
     </ul>
   </nav>

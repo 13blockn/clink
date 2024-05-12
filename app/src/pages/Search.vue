@@ -9,6 +9,7 @@ import TextField from "../components/TextField.vue";
 import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import ClinkDialog from "../components/ClinkDialog.vue";
 import { useToast } from "@/components/ui/toast";
+import { useAuth0 } from "@auth0/auth0-vue";
 
 const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
@@ -33,6 +34,7 @@ const restaurantMapService = new RestaurantMapService(
 );
 
 const { toast } = useToast();
+const { isAuthenticated } = useAuth0();
 
 defineProps({
   id: String,
@@ -119,7 +121,11 @@ const updateMarker = (placeResult: google.maps.places.PlaceResult) => {
         :handleSearch="handleSearchCocktails"
         placeholder="Search Clink"
       ></TextField>
-      <ClinkDialog label="Post New Review" :profileId="id"></ClinkDialog>
+      <ClinkDialog
+        v-if="isAuthenticated"
+        label="Post New Review"
+        :profileId="id"
+      ></ClinkDialog>
       <!-- <FullButton
         v-else
         :onClick="() => setSortView(true)"
