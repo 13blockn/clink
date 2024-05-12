@@ -20,9 +20,8 @@ const { isAuthenticated } = useAuth0();
 
 onMounted(async () => {
   try {
-    if (isAuthenticated.value) {
+    if (isAuthenticated) {
       const response = await client.get("/user/info");
-      console.log("on mounted app.vue profileId", response.data)
       profileId.value = response.data!;
     }
   } catch (error: any) {

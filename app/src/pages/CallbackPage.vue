@@ -18,8 +18,8 @@ const client = useAxios();
 onMounted(async () => {
   try {
     // Should be able to set URL here like I do in Profile.vue
+    // I don't think this part is as relevant as setting it in App.vue
     const response = await client.get("/user/info");
-    console.log("on mounted callback.vue profileId", response.data)
     profileId.value = response.data!;
   } catch (error: any) {
     if (error.status === "401") {
