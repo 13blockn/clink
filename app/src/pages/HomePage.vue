@@ -8,11 +8,12 @@
       label="Log In"
     ></FullButton>
     <FullButton v-else :onClick="logout" label="Log Out"></FullButton>
+    <button @click="signUp">Sign Up</button>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, ref } from "vue";
 import { useAuth0 } from "@auth0/auth0-vue";
 import FullButton from "../components/FullButton.vue";
 
@@ -22,12 +23,30 @@ export default defineComponent({
   },
   setup() {
     const { loginWithRedirect, logout, user, isAuthenticated } = useAuth0();
+    const isNewAccount = ref(false); // New account flag
+
+    const login = () => {
+      // Redirect to Auth0 login page
+      loginWithRedirect({
+        appState: { isNewAccount: true },
+      });
+    };
+
+    const signUp = () => {
+      loginWithRedirect({
+        authorizationParams: {
+          screen_hint: "signup",
+        },
+      });
+    };
 
     return {
-      login: loginWithRedirect,
+      login,
       logout,
+      signUp,
       user,
       isAuthenticated,
+      isNewAccount,
     };
   },
 });

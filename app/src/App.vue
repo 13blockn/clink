@@ -10,16 +10,20 @@
 import { onMounted, ref } from "vue";
 import NavigationMenu from "./components/NavigationMenu.vue";
 import { useAxios } from "./axiosPlugin";
+import { useAuth0 } from "@auth0/auth0-vue";
 import { Toaster } from "@/components/ui/toast";
 
 const profileId = ref<string | null>(null);
 const client = useAxios();
 
+const { isAuthenticated } = useAuth0();
+
 onMounted(async () => {
   try {
-    // Not all pages need to be authed, will have to rethink this
-    const response = await client.get("/user/info");
-    profileId.value = response.data ?? null;
+    if (isAuthenticated.value) {
+      const response = await client.get("/user/info");
+      profileId.value = response.data!;
+    }
   } catch (error: any) {
     if (error.status === "401") {
       // Potentially handle unauthed users

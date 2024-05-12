@@ -7,7 +7,10 @@ const props = defineProps<{
   <nav class="navbar">
     <ul class="nav-list">
       <li>
-        <router-link :to="`/search/${$props.profileId}`">Search</router-link>
+        <router-link v-if="props.profileId" :to="`/search/${$props.profileId}`"
+          >Search</router-link
+        >
+        <router-link v-else :to="`/search/`">Search</router-link>
       </li>
       <li><router-link to="/browse">Browse</router-link></li>
       <li>

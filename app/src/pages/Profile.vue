@@ -96,7 +96,7 @@ import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ClinkDialog from "../components/ClinkDialog.vue";
-
+import { useAuth0 } from "@auth0/auth0-vue";
 import { useAxios } from "../axiosPlugin";
 import ProfileSettings from "../components/ProfileSettings.vue";
 
@@ -112,6 +112,7 @@ export default defineComponent({
     const previousPosts = ref<Post[]>([]);
     const followingList = ref<any[]>([]);
     const client = useAxios();
+    //const code = user ? JSON.stringify(user.value, null, 2) : "";
 
     const fetchProfileInfo = async (id: string) => {
       const response: AxiosResponse<Profile> = await client.get(
@@ -155,6 +156,13 @@ export default defineComponent({
       }
     };
     onMounted(async () => {
+      // const response = await client.get("/user/info");
+      // console.log(`Service response ${response.data}`);
+      // if (props === null || props.id === undefined) {
+      //   console.log('id undefined');
+      // }
+      // const id = props.id === null ? response.data : props.id
+      // console.log(id);
       const id = props.id!;
       await fetchProfileInfo(id);
       await fetchFollowerFollowingPosts(id);

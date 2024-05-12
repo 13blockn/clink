@@ -6,9 +6,13 @@ import RestaurantView from "../pages/RestaurantView.vue";
 import Profile from "../pages/Profile.vue";
 import Review from "../pages/Review.vue";
 import { authGuard } from "@auth0/auth0-vue";
+import CallbackPage from "../pages/CallbackPage.vue";
+import NotFoundPage from "../pages/NotFoundPage.vue";
+import App from "../App.vue";
 
 const routes: RouteRecordRaw[] = [
-  { path: "/", component: HomePage },
+  { path: "/", component: App },
+  { path: "/home", component: HomePage },
   { path: "/search/:id?", props: true, component: SearchPage },
   { path: "/browse", component: BrowsePage, beforeEnter: authGuard },
   {
@@ -28,6 +32,16 @@ const routes: RouteRecordRaw[] = [
     component: RestaurantView,
     name: "RestaurantView",
     props: true,
+  },
+  {
+    path: "/callback",
+    name: "callback",
+    component: CallbackPage,
+  },
+  {
+    path: "/:catchAll(.*)",
+    name: "Not Found",
+    component: NotFoundPage,
   },
 ];
 

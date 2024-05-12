@@ -136,7 +136,7 @@ export class UserService {
 
       return follows;
     } catch (error) {
-      console.error("unable to retrieve following list", profileId);
+      console.error('unable to retrieve following list', profileId);
       throw error;
     }
   }
