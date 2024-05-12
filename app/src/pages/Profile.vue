@@ -99,7 +99,6 @@ import ClinkDialog from "../components/ClinkDialog.vue";
 import { useAuth0 } from "@auth0/auth0-vue";
 import { useAxios } from "../axiosPlugin";
 import ProfileSettings from "../components/ProfileSettings.vue";
-import { PoundSterling } from "lucide-vue-next";
 import { useRouter } from "vue-router";
 
 export default defineComponent({
@@ -167,6 +166,8 @@ export default defineComponent({
         const currentPath = router.currentRoute.value.path;
         const newPath = currentPath.replace(/\/[^/]+$/, `/${id}`); // Replace null with userId
         router.replace(newPath);
+        // TODO: Emite profileId update so the NavigationMenu can update
+        // emits("profileId", response.data);
       } else {
         id = props.id;
       }

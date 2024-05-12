@@ -1,7 +1,6 @@
 <template>
   <div class="page-layout">
     <NavigationMenu :profileId="profileId"></NavigationMenu>
-    Redirect page
     <div class="page-layout__content">
       <slot />
     </div>
@@ -18,9 +17,9 @@ const client = useAxios();
 
 onMounted(async () => {
   try {
-    // This does get hit but I think it's a different NavMenu then what's in App.vue.
-    // Therefore, the profile is still null. The URL that's about to be clicked on before authing is null
+    // Should be able to set URL here like I do in Profile.vue
     const response = await client.get("/user/info");
+    console.log("on mounted callback.vue profileId", response.data)
     profileId.value = response.data!;
   } catch (error: any) {
     if (error.status === "401") {

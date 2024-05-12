@@ -1,20 +1,26 @@
 <script setup lang="ts">
+import { useAuth0 } from '@auth0/auth0-vue';
+
 const props = defineProps<{
   profileId: string | null;
 }>();
+
+// I should be able to check if Profile ID is present, but for some reason the binding doesn't seem to work.
+const { isAuthenticated } = useAuth0();
+
 </script>
 <template>
   <nav class="navbar">
     <ul class="nav-list">
       <li>
-        <router-link v-if="props.profileId" :to="`/search/${$props.profileId}`"
+        <router-link v-if="isAuthenticated" :to="`/search/${$props.profileId}`"
           >Search</router-link
         >
         <router-link v-else :to="`/search/`">Search</router-link>
       </li>
       <li><router-link to="/browse">Browse</router-link></li>
       <li>
-        <router-link v-if="$props.profileId" :to="`/profile/${props.profileId}`"
+        <router-link v-if="isAuthenticated" :to="`/profile/${props.profileId}`"
           >Profile</router-link
         >
         <router-link v-else :to="`/home/`">Login</router-link>

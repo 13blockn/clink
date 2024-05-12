@@ -22,6 +22,7 @@ onMounted(async () => {
   try {
     if (isAuthenticated.value) {
       const response = await client.get("/user/info");
+      console.log("on mounted app.vue profileId", response.data)
       profileId.value = response.data!;
     }
   } catch (error: any) {
