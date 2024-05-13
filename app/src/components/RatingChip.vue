@@ -1,9 +1,10 @@
 <template>
   <div class="rating-chip">
-    <div class="rating-value">{{ starRating }}</div>
-    <div v-if="numReviews !== undefined" class="num-reviews">
-      ({{ numReviews }})
+    <div style="display: flex; gap: 2px" v-if="starRating">
+      <div class="rating-value">{{ starRating }}</div>
+      <div class="num-reviews">({{ numReviews }})</div>
     </div>
+    <div v-else>No reviews</div>
   </div>
 </template>
 
@@ -15,7 +16,7 @@ export default defineComponent({
   props: {
     starRating: {
       type: Number,
-      required: true,
+      required: false,
     },
     numReviews: {
       type: Number,

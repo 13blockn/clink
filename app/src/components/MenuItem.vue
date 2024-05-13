@@ -2,6 +2,8 @@
 import { MenuItemShared } from "../../../shared/types";
 import Badge from "./Badge.vue";
 import RatingChip from "./RatingChip.vue";
+import { useAxios } from "../axiosPlugin";
+import { onMounted } from "vue";
 
 export default {
   props: {
@@ -19,6 +21,31 @@ export default {
       type: String,
       required: false,
     },
+    starRating: {
+      type: Number,
+      required: false,
+    },
+    numReviews: {
+      type: Number,
+      required: false,
+    },
+  },
+  setup(props) {
+    // Ensure route is not blocked if user is not logged in.
+    const client = useAxios();
+
+    // Can't do this for the review page ATM, we already are retrieving the data in the parent component
+    const getReviews = async () => {
+      if (props.item) {
+        console.log("Has item for prop");
+        const response = await client.get(`/review/${props.item.reviewId}`);
+        console.log(response.data);
+      }
+    };
+    onMounted(async () => {
+      await getReviews();
+    });
+    return { client };
   },
   methods: {
     expandDescription() {
@@ -38,7 +65,10 @@ export default {
     <div class="content">
       <div class="header-row">
         <div class="header-title">{{ name }}</div>
-        <RatingChip :starRating="3.8"></RatingChip>
+        <RatingChip
+          :starRating="starRating"
+          :numReviews="numReviews"
+        ></RatingChip>
       </div>
       <div class="restaurant-name">
         {{ restaurantName }}

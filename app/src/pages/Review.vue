@@ -5,6 +5,8 @@
       <MenuItem
         :name="itemData?.name"
         :description="itemData?.description"
+        :starRating="itemData?.averageRating"
+        :numReviews="itemData?.numberOfReviews"
       ></MenuItem>
     </div>
     <form @submit.prevent="submitReview">
