@@ -38,6 +38,8 @@ import MenuItem from "../components/MenuItem.vue";
 import { useAxios } from "../axiosPlugin";
 
 import StarRating from "vue-star-rating";
+import { AxiosResponse } from "axios";
+import { useToast } from "@/components/ui/toast";
 
 export default {
   name: "ReviewPage",
@@ -47,6 +49,7 @@ export default {
   setup(props) {
     const itemData = ref<MenuItemReviewShared | null>(null);
     const client = useAxios();
+    const { toast } = useToast();
     const fetchData = async () => {
       try {
         const response = await client.get(`/review/${props.id}`);
@@ -58,7 +61,7 @@ export default {
     onMounted(() => {
       fetchData();
     });
-    return { itemData, client };
+    return { itemData, client, toast };
   },
   data() {
     return {
@@ -72,15 +75,23 @@ export default {
   },
   methods: {
     async submitReview() {
-      await this.client.post(`/review/${this.id}`, {
-        profileId: this.profileId,
-        reviewText: this.reviewText,
-        starRating: this.starRating,
-      });
+      try {
+        await this.client.post(`/review/${this.id}`, {
+          profileId: this.profileId,
+          reviewText: this.reviewText,
+          starRating: this.starRating,
+        });
 
-      // Reset form after submission if needed
-      this.reviewText = "";
-      this.starRating = 0;
+        this.toast({
+          title: "Review submitted successfully!",
+        });
+        this.reviewText = "";
+        this.starRating = 0;
+      } catch (error) {
+        this.toast({
+          title: "Failed to submit review",
+        });
+      }
     },
     async getReview() {
       const response = await this.client.get(`/menus?name=${this.id}`);

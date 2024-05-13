@@ -92,12 +92,15 @@ export class AppController {
   @ApiResponse({ status: 400, description: 'Bad request, invalid input data' })
   @ApiResponse({ status: 500, description: 'Internal server error' })
   @ApiBearerAuth()
-  submitReview(@Param('id') id: string, @Body() reviewData: PostReviewDto) {
+  async submitReview(
+    @Param('id') id: string,
+    @Body() reviewData: PostReviewDto,
+  ) {
     try {
       console.log(`Post Review ${id}`, reviewData);
       const { profileId, reviewText, starRating } = reviewData;
 
-      this.appService.postReview(id, profileId, reviewText, starRating);
+      await this.appService.postReview(id, profileId, reviewText, starRating);
       return { message: 'Review submitted successfully' };
     } catch (error) {
       console.error('Error submitting review:', error);

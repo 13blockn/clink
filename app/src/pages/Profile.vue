@@ -168,6 +168,7 @@ export default defineComponent({
 
       toast({
         title: "Successfully updated profile",
+        duration: 1500,
       });
     };
     onMounted(async () => {
