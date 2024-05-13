@@ -7,11 +7,16 @@
         @click="returnToSearch"
       />
       <span class="header-text"> Profile </span>
-      <ProfileSettings :id="id" @profileUpdated="updateProfile($event)">
+      <ProfileSettings
+        :id="id"
+        :popoverOpen="popoverOpen"
+        @profileUpdated="updateProfile($event)"
+      >
         <template #button>
           <img
             src="../assets/radix-icons/gear.svg"
             style="width: 32px; height: 32px; cursor: pointer"
+            @click="openPopover(true)"
           />
         </template>
       </ProfileSettings>
@@ -96,10 +101,10 @@ import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ClinkDialog from "../components/ClinkDialog.vue";
-import { useAuth0 } from "@auth0/auth0-vue";
 import { useAxios } from "../axiosPlugin";
 import ProfileSettings from "../components/ProfileSettings.vue";
 import { useRouter } from "vue-router";
+import { useToast } from "@/components/ui/toast";
 
 export default defineComponent({
   setup(props) {
@@ -114,6 +119,8 @@ export default defineComponent({
     const followingList = ref<any[]>([]);
     const client = useAxios();
     const router = useRouter();
+    const { toast } = useToast();
+    const popoverOpen = ref(false);
     //const code = user ? JSON.stringify(user.value, null, 2) : "";
 
     const fetchProfileInfo = async (id: string) => {
@@ -156,6 +163,12 @@ export default defineComponent({
       if (profileUpdated.profilePhoto) {
         profilePhoto.value = profileUpdated.profilePhoto;
       }
+
+      popoverOpen.value = false;
+
+      toast({
+        title: "Successfully updated profile",
+      });
     };
     onMounted(async () => {
       let id = null;
@@ -186,7 +199,9 @@ export default defineComponent({
       posts,
       previousPosts,
       followingList,
+      popoverOpen,
       updateProfile,
+      toast,
     };
   },
   props: {
@@ -208,6 +223,9 @@ export default defineComponent({
       this.$router.push({
         path: `/search/${this.id}`,
       });
+    },
+    openPopover(isEnabled: boolean) {
+      this.popoverOpen = isEnabled;
     },
   },
 });

@@ -15,6 +15,7 @@ const client = useAxios();
 
 const props = defineProps({
   id: String,
+  popoverOpen: Boolean,
 });
 
 const emits = defineEmits(["profileUpdated"]);
@@ -36,11 +37,12 @@ const updateAvatar = async (avatarUri: string) => {
   console.log(response.data);
   emits("profileUpdated", response.data);
 };
+
 const avatarList = ["cat", "dog", "turtle"];
 </script>
 
 <template>
-  <Popover>
+  <Popover :open="popoverOpen">
     <PopoverTrigger as-child>
       <slot name="button"> Fallback </slot>
     </PopoverTrigger>

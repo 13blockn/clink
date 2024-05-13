@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAuth0 } from '@auth0/auth0-vue';
+import { useAuth0 } from "@auth0/auth0-vue";
 
 const props = defineProps<{
   profileId: string | null;
@@ -7,7 +7,6 @@ const props = defineProps<{
 
 // I should be able to check if Profile ID is present, but for some reason the binding doesn't seem to work.
 const { isAuthenticated } = useAuth0();
-
 </script>
 <template>
   <nav class="navbar">
