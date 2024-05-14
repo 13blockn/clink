@@ -19,7 +19,6 @@ export default {
   },
   methods: {
     async handleSearchBinding() {
-      console.log(this.inputText);
       await this.handleSearch(this.inputText);
     },
     clearInputText() {

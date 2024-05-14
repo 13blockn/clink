@@ -11,6 +11,7 @@ class RestaurantMapService {
     private readonly searchResults: Ref<google.maps.places.PlaceResult[]>, // This might not be necessary any more. Just depends on if place ID is really needed.
     private readonly searchResultMenus: Ref<MenuItemWithRestaurantShared[]>,
     private readonly selectedMenuItem: Ref<MenuItemWithRestaurantShared | null>,
+    private readonly hasEmptyResult: Ref<Boolean>,
   ) {
     this.markers = [];
   }
@@ -30,6 +31,7 @@ class RestaurantMapService {
 
     this.clearMarkers();
     this.clearSearchResults();
+    this.hasEmptyResult.value = false;
 
     try {
       const { AdvancedMarkerElement, PinElement } =
@@ -43,7 +45,9 @@ class RestaurantMapService {
       const response = await client.get(
         `/menus/cocktail?input=${queryCocktail}`,
       );
-
+      if (response.data.length === 0) {
+        this.hasEmptyResult.value = true;
+      }
       let count = 0;
       for (const menuItem of response.data as MenuItemWithRestaurantShared[]) {
         count++;

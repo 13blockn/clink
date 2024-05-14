@@ -18,6 +18,7 @@ const searchResultMenus = ref<MenuItemWithRestaurantShared[]>([]);
 const mapHeight = ref("520px");
 const showSortView = ref(false);
 const userLocation = ref<GeolocationCoordinates | null>(null);
+const hasEmptyResults = ref(false);
 
 const loader = new Loader({
   apiKey: import.meta.env.VITE_GOOGLE_API_KEY,
@@ -31,6 +32,7 @@ const restaurantMapService = new RestaurantMapService(
   searchResults,
   searchResultMenus,
   selectedMenuItem,
+  hasEmptyResults,
 );
 
 const { toast } = useToast();
@@ -144,6 +146,12 @@ const updateMarker = (placeResult: google.maps.places.PlaceResult) => {
       :menus="searchResultMenus"
       @ItemHighlighted="updateMarker($event)"
     />
+    <div v-else-if="hasEmptyResults">
+      Your search did not return any results. We probably don't have access to
+      that restaurant, please reach out to 13blockn@gmail.com with your issue.
+      If you tried entering a cocktail or liquor, make sure you spelled it
+      correctly.
+    </div>
   </div>
 </template>
 

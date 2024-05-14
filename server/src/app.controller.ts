@@ -41,9 +41,9 @@ export class AppController {
   @Get('/menus/cocktail')
   @ApiOperation({
     summary:
-      'Get a list of menus from different restaurants that have a relevant cocktail',
+      'This is the main search method in the app. It will return cocktails or restaurants depending on the input',
   })
-  @ApiParam({ name: 'input', description: 'Cocktail name' })
+  @ApiParam({ name: 'input', description: 'Anything!' })
   @ApiResponse({ status: 200, description: 'A list of relevant menu subsets' })
   async getMenuItemsByCocktail(
     @Query('input') query: string,
