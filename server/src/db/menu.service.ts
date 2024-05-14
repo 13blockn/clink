@@ -147,7 +147,6 @@ export class MenuService {
       reviews.filter(Boolean).map((review) => [review.id, review]),
     );
 
-    // Sort relevantMenuItems within each cocktail by review count
     cocktails.forEach((cocktail) => {
       cocktail.relevantMenuItems.sort((item1, item2) => {
         const review1 = reviewMap.get(item1.reviewId);
@@ -156,19 +155,25 @@ export class MenuService {
         const reviewCount1 = review1 ? review1.numberOfReviews : 0;
         const reviewCount2 = review2 ? review2.numberOfReviews : 0;
 
-        return reviewCount2 - reviewCount1; // Descending order
+        return reviewCount2 - reviewCount1;
       });
     });
 
-    // Sort cocktails by the review count of their first relevant menu item
     cocktails.sort((cocktail1, cocktail2) => {
       const review1 = reviewMap.get(cocktail1.relevantMenuItems[0].reviewId);
       const review2 = reviewMap.get(cocktail2.relevantMenuItems[0].reviewId);
 
+      const averageRating1 = review1 ? review1.averageRating : 0;
+      const averageRating2 = review2 ? review2.averageRating : 0;
+
       const reviewCount1 = review1 ? review1.numberOfReviews : 0;
       const reviewCount2 = review2 ? review2.numberOfReviews : 0;
 
-      return reviewCount2 - reviewCount1; // Descending order
+      // Calculate weighted score: 75% averageRating, 25% numberOfReviews
+      const weightedScore1 = averageRating1 * 0.75 + reviewCount1 * 0.25;
+      const weightedScore2 = averageRating2 * 0.75 + reviewCount2 * 0.25;
+
+      return weightedScore2 - weightedScore1; // Descending order
     });
 
     return cocktails;
