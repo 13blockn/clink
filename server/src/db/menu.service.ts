@@ -88,6 +88,9 @@ export class MenuService {
           },
         },
       },
+      {
+        $limit: 100,
+      },
     ];
     const response = await this.menuModel.aggregate(atlasSearchQuery);
     const results: MenuItemWithRestaurantShared[] = [];
@@ -122,6 +125,53 @@ export class MenuService {
     }
 
     return results;
+  }
+
+  // This is horrible and should actually leverage mongoDB for the sorting/ranking
+  async getCocktailsWithSortedReviews(
+    query: string,
+  ): Promise<MenuItemWithRestaurantShared[]> {
+    const cocktails = await this.getCocktailsTextSearch(query);
+
+    // Fetch reviews for all relevant menu items
+    const reviewPromises = cocktails.flatMap((cocktail) =>
+      cocktail.relevantMenuItems.map((menuItem) =>
+        this.getReview(menuItem.reviewId).catch(() => null),
+      ),
+    );
+
+    const reviews = await Promise.all(reviewPromises);
+
+    // Create a map for easy lookup
+    const reviewMap = new Map(
+      reviews.filter(Boolean).map((review) => [review.id, review]),
+    );
+
+    // Sort relevantMenuItems within each cocktail by review count
+    cocktails.forEach((cocktail) => {
+      cocktail.relevantMenuItems.sort((item1, item2) => {
+        const review1 = reviewMap.get(item1.reviewId);
+        const review2 = reviewMap.get(item2.reviewId);
+
+        const reviewCount1 = review1 ? review1.numberOfReviews : 0;
+        const reviewCount2 = review2 ? review2.numberOfReviews : 0;
+
+        return reviewCount2 - reviewCount1; // Descending order
+      });
+    });
+
+    // Sort cocktails by the review count of their first relevant menu item
+    cocktails.sort((cocktail1, cocktail2) => {
+      const review1 = reviewMap.get(cocktail1.relevantMenuItems[0].reviewId);
+      const review2 = reviewMap.get(cocktail2.relevantMenuItems[0].reviewId);
+
+      const reviewCount1 = review1 ? review1.numberOfReviews : 0;
+      const reviewCount2 = review2 ? review2.numberOfReviews : 0;
+
+      return reviewCount2 - reviewCount1; // Descending order
+    });
+
+    return cocktails;
   }
 
   calculateSimilarity(str1: string, str2: string): number {

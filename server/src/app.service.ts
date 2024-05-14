@@ -23,7 +23,7 @@ export class AppService {
     return await this.menuService.getMenusByName(name);
   }
 
-  async getRestaurantsByQuery(
+  async getItemsByLiquorType(
     query: string,
   ): Promise<MenuItemWithRestaurantShared[]> {
     // I think it's only matching one LiquorType per input. This was copied pulled from ChatGPT
@@ -55,9 +55,9 @@ export class AppService {
 
     // We probably want to be a bit smarter with query context in the case where two options meet the threshold.
     if (queryContext.isCocktail) {
-      return await this.menuService.getCocktailsTextSearch(query);
+      return await this.menuService.getCocktailsWithSortedReviews(query);
     } else if (queryContext.isLiquorType) {
-      return await this.getRestaurantsByQuery(query);
+      return await this.getItemsByLiquorType(query);
     } else {
       return await this.getMenusByName(query);
     }

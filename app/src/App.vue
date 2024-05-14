@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUpdated, ref } from "vue";
+import { onMounted, ref } from "vue";
 import NavigationMenu from "./components/NavigationMenu.vue";
 import { useAxios } from "./axiosPlugin";
 import { useAuth0 } from "@auth0/auth0-vue";
