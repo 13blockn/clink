@@ -8,7 +8,28 @@
     >
       <MenuItem
         @click="viewRestaurant(index)"
-        v-if="menuItem.relevantMenuItems.length > 0"
+        v-if="
+          menuItem.relevantMenuItems.length > 0 &&
+          menuItem.relevantMenuItems[0].reviewId
+        "
+        :item="menuItem.relevantMenuItems[0]"
+        :restaurant-name="menuItem.restaurant"
+        :name="menuItem.relevantMenuItems[0].name"
+        :description="menuItem.relevantMenuItems[0].description"
+        :starRating="
+          menuItemReviews[menuItem.relevantMenuItems[0].reviewId]?.averageRating
+        "
+        :numReviews="
+          menuItemReviews[menuItem.relevantMenuItems[0].reviewId]
+            ?.numberOfReviews
+        "
+        style="cursor: pointer"
+        @mouseover="updateMarker(index)"
+      >
+      </MenuItem>
+      <MenuItem
+        @click="viewRestaurant(index)"
+        v-else-if="menuItem.relevantMenuItems.length > 0"
         :item="menuItem.relevantMenuItems[0]"
         :restaurant-name="menuItem.restaurant"
         :name="menuItem.relevantMenuItems[0].name"
@@ -16,8 +37,7 @@
         style="cursor: pointer"
         @mouseover="updateMarker(index)"
       >
-        ></MenuItem
-      >
+      </MenuItem>
       <MenuItem
         @click="viewRestaurant(index)"
         v-else
@@ -33,8 +53,14 @@
 </template>
 
 <script lang="ts">
-import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import {
+  MenuItemReviewShared,
+  MenuItemWithRestaurantShared,
+} from "../../../shared/types";
 import MenuItem from "./MenuItem.vue";
+import { useAxios } from "../axiosPlugin";
+import { onMounted, ref } from "vue";
+import { AxiosResponse } from "axios";
 
 export default {
   props: {
@@ -58,6 +84,28 @@ export default {
       // This is brittle, can't show more than one drink per restaurant in order to ensure index is correct
       this.$emit("ItemHighlighted", this.hits[index]);
     },
+  },
+  setup(props) {
+    const client = useAxios();
+    const menuItemReviews = ref<Record<string, MenuItemReviewShared>>({});
+
+    const getReviews = async () => {
+      for (const menu of props.menus) {
+        // Only look for first relevant result
+        const reviewId = menu.relevantMenuItems[0].reviewId;
+        if (reviewId) {
+          const response = await client.get(`/review/${reviewId}`);
+          menuItemReviews.value[reviewId] = response.data;
+        }
+      }
+    };
+
+    onMounted(() => {
+      getReviews();
+    });
+    return {
+      menuItemReviews,
+    };
   },
   components: { MenuItem },
 };
