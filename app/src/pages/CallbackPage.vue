@@ -15,11 +15,13 @@ import { useAxios } from "../axiosPlugin";
 const profileId = ref<string | null>(null);
 const client = useAxios();
 
+// const { isAuthenticated } = useAuth0();
+// We're not actually redirecting to here because the navigation menu that's used by the app is in App.vue
 onMounted(async () => {
   try {
-    // Should be able to set URL here like I do in Profile.vue
-    // I don't think this part is as relevant as setting it in App.vue
-    const response = await client.get("/user/info");
+    // Attempt to register user on login in case it was a signup
+    console.log("Callback reached");
+    const response = await client.post("/user/register");
     profileId.value = response.data!;
   } catch (error: any) {
     if (error.status === "401") {

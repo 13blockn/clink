@@ -141,7 +141,7 @@ export class UserService {
     }
   }
 
-  async register(token: string) {
+  async register(token: string): Promise<string> {
     const response = await axios.get(
       `https://${process.env.AUTH0_DOMAIN}/userinfo`,
       {
@@ -163,11 +163,13 @@ export class UserService {
       });
 
       if (existingUser) {
-        // Update user if exists
-        existingUser.username = userData.nickname;
-        existingUser.fullName = userData.name;
-        await existingUser.save();
-        console.log('User updated:', existingUser);
+        // Don't update user for now, this gets called on every login
+        // existingUser.username = userData.nickname;
+        // existingUser.fullName = userData.name;
+        // await existingUser.save();
+        // console.log('User updated:', existingUser);
+
+        return existingUser.profileId;
       } else {
         // Create new user if doesn't exist
         const newUser: User = new this.userModel({
@@ -178,6 +180,7 @@ export class UserService {
         });
         await newUser.save();
         console.log('New user created:', newUser);
+        return newUser.profileId;
       }
     } catch (error) {
       console.error('Error creating or updating user:', error);

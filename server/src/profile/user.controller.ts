@@ -50,10 +50,9 @@ export class UserController {
   }
 
   @Post('register')
-  async register(@Req() req: any): Promise<any> {
-    const userId = req.user.userId; // Access user ID from the request object, not really using this
+  async register(@Req() req: any): Promise<string> {
     const authToken = req.headers['authorization'].split(' ')[1];
-    await this.userService.register(authToken);
+    return await this.userService.register(authToken);
   }
 
   @Get('/info')
