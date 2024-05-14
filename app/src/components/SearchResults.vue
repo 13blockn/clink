@@ -8,36 +8,26 @@
     >
       <MenuItem
         @click="viewRestaurant(index)"
-        v-if="
-          menuItem.relevantMenuItems.length > 0 &&
-          menuItem.relevantMenuItems[0].reviewId
-        "
+        v-if="menuItem.relevantMenuItems.length > 0"
         :item="menuItem.relevantMenuItems[0]"
         :restaurant-name="menuItem.restaurant"
         :name="menuItem.relevantMenuItems[0].name"
         :description="menuItem.relevantMenuItems[0].description"
         :starRating="
-          menuItemReviews[menuItem.relevantMenuItems[0].reviewId]?.averageRating
+          menuItem.relevantMenuItems[0].reviewId
+            ? menuItemReviews[menuItem.relevantMenuItems[0].reviewId]
+                ?.averageRating
+            : undefined
         "
         :numReviews="
-          menuItemReviews[menuItem.relevantMenuItems[0].reviewId]
-            ?.numberOfReviews
+          menuItem.relevantMenuItems[0].reviewId
+            ? menuItemReviews[menuItem.relevantMenuItems[0].reviewId]
+                ?.numberOfReviews
+            : undefined
         "
         style="cursor: pointer"
         @mouseover="updateMarker(index)"
-      >
-      </MenuItem>
-      <MenuItem
-        @click="viewRestaurant(index)"
-        v-else-if="menuItem.relevantMenuItems.length > 0"
-        :item="menuItem.relevantMenuItems[0]"
-        :restaurant-name="menuItem.restaurant"
-        :name="menuItem.relevantMenuItems[0].name"
-        :description="menuItem.relevantMenuItems[0].description"
-        style="cursor: pointer"
-        @mouseover="updateMarker(index)"
-      >
-      </MenuItem>
+      />
       <MenuItem
         @click="viewRestaurant(index)"
         v-else
@@ -46,8 +36,7 @@
         :restaurant-name="hits[index].formatted_address"
         description="Click this card to see full menu"
         style="cursor: pointer"
-      >
-      </MenuItem>
+      />
     </div>
   </div>
 </template>
@@ -60,7 +49,6 @@ import {
 import MenuItem from "./MenuItem.vue";
 import { useAxios } from "../axiosPlugin";
 import { onMounted, ref } from "vue";
-import { AxiosResponse } from "axios";
 
 export default {
   props: {
