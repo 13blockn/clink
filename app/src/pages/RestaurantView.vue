@@ -22,6 +22,16 @@
           :item="menuItem"
           :name="menuItem.name"
           :description="menuItem.description"
+          :starRating="
+            menuItem.reviewId
+              ? menuItemReviews[menuItem.reviewId]?.averageRating
+              : undefined
+          "
+          :numReviews="
+            menuItem.reviewId
+              ? menuItemReviews[menuItem.reviewId]?.numberOfReviews
+              : undefined
+          "
         ></MenuItem>
       </div>
     </div>
@@ -30,13 +40,17 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { RestuarantDetailsDto } from "../../../shared/types";
+import {
+  MenuItemReviewShared,
+  RestuarantDetailsDto,
+} from "../../../shared/types";
 import { RouteLocationNormalizedLoaded, useRoute } from "vue-router";
 import MenuItem from "../components/MenuItem.vue";
 import RatingChip from "../components/RatingChip.vue";
 import { useAxios } from "../axiosPlugin";
 
 const restaurant = ref<RestuarantDetailsDto | null>(null);
+const menuItemReviews = ref<Record<string, MenuItemReviewShared>>({});
 const client = useAxios();
 
 const fetchRestaurantDetails = async () => {
@@ -46,6 +60,16 @@ const fetchRestaurantDetails = async () => {
   try {
     const response = await client.get(`/restaurant/${id}`);
     restaurant.value = response.data;
+
+    if (restaurant.value) {
+      for (const item of restaurant.value?.menu_items) {
+        const reviewId = item.reviewId;
+        if (reviewId) {
+          const response = await client.get(`/review/${reviewId}`);
+          menuItemReviews.value[reviewId] = response.data;
+        }
+      }
+    }
   } catch (error) {
     console.error("Error fetching restaurant details:", error);
   }

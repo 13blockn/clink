@@ -21,8 +21,5 @@ If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has a
 
 
 #### TODO LIST
-* Create account on log in
-* Add UI for successful or failed actions
-* Entire service crashes when review is submitted without review text
 * Add easy way to get to home page
 * Add easy way to log out
