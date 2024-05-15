@@ -23,3 +23,7 @@ If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has a
 #### TODO LIST
 * Add easy way to get to home page
 * Add easy way to log out
+
+# Current Issues with builds
+    "prebuild": "NODE_ENV=docker node update-tsconfig.js",
+I only want this to run on my docker builds, but it runs on regular build as well. For now, I just update NODE_ENV
