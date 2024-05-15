@@ -56,13 +56,13 @@ export default {
       //return response.data[0].menu_items;
     },
     updateString(input: string) {
-      const words = input.toLowerCase().split(' ');
+      const words = input.toLowerCase().split(" ");
 
-      const formattedWords = words.map(word => {
-          return word.charAt(0).toUpperCase() + word.slice(1);
+      const formattedWords = words.map((word) => {
+        return word.charAt(0).toUpperCase() + word.slice(1);
       });
 
-      return formattedWords.join(' ');
+      return formattedWords.join(" ");
     },
     openReviewPage(menuId: string) {
       this.$router.push({

@@ -1,10 +1,6 @@
 import { Body, Controller, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import { UserService } from './user.service';
-import {
-  Post as UserPost,
-  Profile,
-  Stats,
-} from 'clink/shared/profile-types';
+import { Post as UserPost, Profile, Stats } from 'clink/shared/profile-types';
 import { ApiBearerAuth, ApiBody, ApiParam } from '@nestjs/swagger';
 import { UpdateProfileDto } from './types';
 

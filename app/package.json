@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "NODE_ENV=development node update-tsconfig.js",
     "predocker:dev": "NODE_ENV=docker node update-tsconfig.js",
-    "prebuild": "NODE_ENV=development node update-tsconfig.js",
+    "prebuild": "NODE_ENV=docker node update-tsconfig.js",
     "dev": "vite",
     "docker:dev": "docker-compose up --build",
     "build": "vue-tsc && vite build",

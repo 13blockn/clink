@@ -35,12 +35,8 @@ class RestaurantMapService {
 
     try {
       const { AdvancedMarkerElement, PinElement } =
-        (await this.loader.importLibrary(
-          "marker",
-        )); // Can't seem to find the type google.maps.MarkerLibrary
-      const { PlacesService } = (await this.loader.importLibrary(
-        "places",
-      )); // Can't seem to find the type google.maps.PlaceLibrary
+        await this.loader.importLibrary("marker"); // Can't seem to find the type google.maps.MarkerLibrary
+      const { PlacesService } = await this.loader.importLibrary("places"); // Can't seem to find the type google.maps.PlaceLibrary
 
       const response = await client.get(
         `/menus/cocktail?input=${queryCocktail}`,

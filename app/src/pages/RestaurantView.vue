@@ -40,10 +40,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import {
-  MenuItemReviewShared,
-  RestuarantDetailsDto,
-} from "clink/shared/types";
+import { MenuItemReviewShared, RestuarantDetailsDto } from "clink/shared/types";
 import { RouteLocationNormalizedLoaded, useRoute } from "vue-router";
 import MenuItem from "../components/MenuItem.vue";
 import RatingChip from "../components/RatingChip.vue";

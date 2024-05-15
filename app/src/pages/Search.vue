@@ -54,13 +54,10 @@ onMounted(async () => {
       zoomControl: false,
     };
 
-    const { Map } = (await loader.importLibrary(
-      "maps",
-    ));// as google.maps.MapsLibrary;
+    const { Map } = await loader.importLibrary("maps"); // as google.maps.MapsLibrary;
     // This is loaded twice now which isn't recommended. Other usage in search.ts
-    const { AdvancedMarkerElement, PinElement } = (await loader.importLibrary(
-      "marker",
-    ));// as google.maps.MarkerLibrary;
+    const { AdvancedMarkerElement, PinElement } =
+      await loader.importLibrary("marker"); // as google.maps.MarkerLibrary;
 
     // Once both libraries are loaded, create the map
     map.value = new Map(document.getElementById("map"), mapOptions);
@@ -101,7 +98,7 @@ const handleSearchCocktails = async (query: string) => {
 };
 
 const setSortView = (isEnabled: boolean) => {
-  toast({ title: `Filtering is not implemented yet, sorry! ${isEnabled}`, });
+  toast({ title: `Filtering is not implemented yet, sorry! ${isEnabled}` });
   // showSortView.value = isEnabled;
 };
 

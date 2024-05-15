@@ -1,5 +1,5 @@
-import { App } from 'vue';
-import clinkAxiosInstance from './utils/network-client';
+import { App } from "vue";
+import clinkAxiosInstance from "./utils/network-client";
 
 const axiosPlugin = {
   install: (app: App): void => {
