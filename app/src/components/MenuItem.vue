@@ -1,5 +1,5 @@
 <script lang="ts">
-import { MenuItemShared } from "../../../shared/types";
+import { MenuItemShared } from "clink/shared/types";
 import Badge from "./Badge.vue";
 import RatingChip from "./RatingChip.vue";
 

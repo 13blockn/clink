@@ -45,7 +45,7 @@
 import {
   MenuItemReviewShared,
   MenuItemWithRestaurantShared,
-} from "../../../shared/types";
+} from "clink/shared/types";
 import MenuItem from "./MenuItem.vue";
 import { useAxios } from "../axiosPlugin";
 import { onMounted, ref } from "vue";

@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts">
-import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import { MenuItemWithRestaurantShared } from "clink/shared/types";
 import FullButton from "./FullButton.vue";
 import MenuItem from "./MenuItem.vue";
 import RatingChip from "./RatingChip.vue";

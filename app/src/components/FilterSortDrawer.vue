@@ -1,8 +1,8 @@
 <script lang="ts">
 import { SelectIcon } from "radix-vue";
-import { cocktailOptions } from "../../../shared/cocktails";
+import { cocktailOptions } from "clink/shared/cocktails";
 import Checkbox from "./shadcn-vue/Checkbox.vue";
-import { LiquorType } from "../../../shared/types";
+import { LiquorType } from "clink/shared/types";
 import ComboBox from "./ComboBox.vue";
 export default {
   // For now, hard code the data. Eventually use props to pass in filter options

@@ -1,5 +1,5 @@
 import { Ref } from "vue";
-import { MenuItemWithRestaurantShared } from "../../../shared/types";
+import { MenuItemWithRestaurantShared } from "clink/shared/types";
 import { useAxios } from "../axiosPlugin";
 
 class RestaurantMapService {

@@ -24,6 +24,7 @@
     "paths": {
       "@/components/*": ["./@/components/*"],
       "@/lib/*": ["./@/lib/*"],
+      "clink/shared/*": ["../shared/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],

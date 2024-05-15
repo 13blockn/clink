@@ -35,7 +35,7 @@
 
 <script lang="ts">
 import { onMounted, ref } from "vue";
-import { MenuItemReviewShared } from "../../../shared/types";
+import { MenuItemReviewShared } from "clink/shared/types";
 import MenuItem from "../components/MenuItem.vue";
 import { useAxios } from "../axiosPlugin";
 

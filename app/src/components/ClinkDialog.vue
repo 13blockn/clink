@@ -13,8 +13,7 @@ import { Label } from "@/components/ui/label";
 import FullButton from "./FullButton.vue";
 import TextField from "./TextField.vue";
 
-import { MenuItemShared } from "../../../shared/types";
-import { formatString } from "../../../shared/utils.ts";
+import { MenuItemShared } from "clink/shared/types";
 import { useAxios } from "../axiosPlugin";
 
 export default {
@@ -57,7 +56,13 @@ export default {
       //return response.data[0].menu_items;
     },
     updateString(input: string) {
-      return formatString(input);
+      const words = input.toLowerCase().split(' ');
+
+      const formattedWords = words.map(word => {
+          return word.charAt(0).toUpperCase() + word.slice(1);
+      });
+
+      return formattedWords.join(' ');
     },
     openReviewPage(menuId: string) {
       this.$router.push({

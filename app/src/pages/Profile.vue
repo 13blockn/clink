@@ -96,7 +96,7 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted } from "vue";
 import { AxiosResponse } from "axios";
-import { Profile, Stats, Post } from "../../../shared/profile-types";
+import { Profile, Stats, Post } from "clink/shared/profile-types";
 import FullButton from "../components/FullButton.vue";
 import Card from "../components/Card.vue";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
