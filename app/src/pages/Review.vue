@@ -39,8 +39,8 @@ import { MenuItemReviewShared } from "../../../shared/types";
 import MenuItem from "../components/MenuItem.vue";
 import { useAxios } from "../axiosPlugin";
 
+// @ts-ignore: implicit any
 import StarRating from "vue-star-rating";
-import { AxiosResponse } from "axios";
 import { useToast } from "@/components/ui/toast";
 
 export default {

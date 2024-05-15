@@ -37,10 +37,10 @@ class RestaurantMapService {
       const { AdvancedMarkerElement, PinElement } =
         (await this.loader.importLibrary(
           "marker",
-        )) as google.maps.MarkerLibrary;
+        )); // Can't seem to find the type google.maps.MarkerLibrary
       const { PlacesService } = (await this.loader.importLibrary(
         "places",
-      )) as google.maps.PlacesLibrary;
+      )); // Can't seem to find the type google.maps.PlaceLibrary
 
       const response = await client.get(
         `/menus/cocktail?input=${queryCocktail}`,
@@ -68,8 +68,8 @@ class RestaurantMapService {
             status: google.maps.places.PlacesServiceStatus,
           ) => {
             if (status === google.maps.places.PlacesServiceStatus.OK) {
-              const place = results[0];
-              this.searchResults.value.push(results[0]);
+              const place = results![0];
+              this.searchResults.value.push(results![0]);
               this.searchResultMenus.value.push(menuItem);
 
               const pinElement = new PinElement({
@@ -79,7 +79,7 @@ class RestaurantMapService {
               });
 
               const marker = new AdvancedMarkerElement({
-                position: place.geometry.location,
+                position: place.geometry!.location,
                 map: this.map.value,
                 title: place.name!,
                 content: pinElement.element,

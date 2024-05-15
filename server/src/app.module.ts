@@ -21,7 +21,7 @@ import { AuthModule } from './auth/auth.module';
     UserModule,
     AuthModule,
     ConfigModule.forRoot(), // Load environment variables from .env file
-    MongooseModule.forRoot(process.env.CONNECTION_STRING, {
+    MongooseModule.forRoot(`mongodb+srv://${process.env.MONGODB_USER}:${process.env.MONGODB_PASSWORD}@${process.env.MONGODB_APP_NAME}.kswlgwz.mongodb.net/?retryWrites=true&w=majority&appName=menu-data-experiment`, {
       dbName: 'clink',
     }),
   ],
