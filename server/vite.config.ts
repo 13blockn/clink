@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 import { VitePluginNode } from 'vite-plugin-node';
 export default defineConfig({
@@ -37,5 +38,10 @@ export default defineConfig({
         'class-validator',
         'fastify-swagger',
       ],
+  },
+  resolve: {
+    alias: {
+      'clink/shared': fileURLToPath(new URL('../shared', process.env.url))
+    },
   },
 });

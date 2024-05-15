@@ -4,7 +4,7 @@ import {
   Post as UserPost,
   Profile,
   Stats,
-} from '../../../shared/profile-types';
+} from 'clink/shared/profile-types';
 import { ApiBearerAuth, ApiBody, ApiParam } from '@nestjs/swagger';
 import { UpdateProfileDto } from './types';
 

@@ -1,4 +1,4 @@
-import { cocktailKeywords } from '../../shared/cocktails';
+import { cocktailKeywords } from 'clink/shared/cocktails';
 import { levenshteinDistance } from './db/levenshtein';
 import { LiquorType } from './types/liquors';
 

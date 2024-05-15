@@ -4,7 +4,7 @@ import {
   MenuShared,
   MenuItemWithRestaurantShared,
   RestuarantDetailsDto,
-} from '../../shared/types';
+} from 'clink/shared/types';
 import OpenAI from 'openai';
 import { LiquorType } from './types/liquors';
 import { Client, PlaceInputType } from '@googlemaps/google-maps-services-js';

@@ -6,7 +6,7 @@ import {
   MenuItemShared,
   MenuItemWithRestaurantShared,
   MenuShared,
-} from '../../../shared/types';
+} from 'clink/shared/types';
 import { levenshteinDistance } from './levenshtein';
 import {
   MenuItemReview,

@@ -1,6 +1,6 @@
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
-import { formatString } from '../../../shared/utils';
+import { formatString } from 'clink/shared/utils';
 
 export type MenuDocument = Menu & Document;
 

@@ -4,5 +4,7 @@ COPY server/package*.json ./
 RUN npm install
 COPY server/ ./
 COPY shared ./shared
+RUN npm run build
 EXPOSE 3000
-CMD ["npm", "start"]
+# Don't call npm start so that nest can still look at dist/src/server/main.js for local dev
+CMD ["node", "dist/src/main.js"]

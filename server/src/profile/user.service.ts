@@ -1,7 +1,7 @@
 // user.service.ts
 
 import { Injectable } from '@nestjs/common';
-import { Profile, Stats, Post } from '../../../shared/profile-types';
+import { Profile, Stats, Post } from 'clink/shared/profile-types';
 import { User } from 'src/db/user.schema';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';

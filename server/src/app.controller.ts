@@ -20,7 +20,7 @@ import {
   MenuItemReviewShared,
   MenuItemWithRestaurantShared,
   RestuarantDetailsDto,
-} from '../../shared/types';
+} from 'clink/shared/types';
 import { PostReviewDto } from './models/app.dto';
 
 @ApiTags('app')
