@@ -56,7 +56,7 @@ export enum LiquorType {
   SparklingWine = 'sparkling wine',
 }
 
-export class MenuItemReviewShared {
+export type MenuItemReviewShared = {
   _id: string;
 
   name: string;
@@ -67,16 +67,10 @@ export class MenuItemReviewShared {
   reviews: ReviewShared[];
 }
 
-export class ReviewShared {
+export type ReviewShared = {
   reviewerUsername: string;
   dateReviewed: Date;
   reviewText: string;
   starRating: number;
   photoUrl?: string;
-}
-
-export class PostReviewDto {
-  profileId: string;
-  reviewText: string;
-  starRating: number;
 }

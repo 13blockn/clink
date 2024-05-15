@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: vue_frontend
+    ports:
+      - "80:80"
+    env_file:
+      - ./app/.env
+    volumes:
+      - ./shared:/app/shared
+
+  backend:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: node_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./server/.env
+    volumes:
+      - ./shared:/usr/src/app/shared

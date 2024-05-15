@@ -19,9 +19,9 @@ import { AppService } from './app.service';
 import {
   MenuItemReviewShared,
   MenuItemWithRestaurantShared,
-  PostReviewDto,
   RestuarantDetailsDto,
 } from '../../shared/types';
+import { PostReviewDto } from './models/app.dto';
 
 @ApiTags('app')
 @Controller()
