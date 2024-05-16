@@ -72,10 +72,10 @@ const avatarList = ["cat", "dog", "turtle"];
             <Label for="displayName">Avatars</Label>
             <div v-for="name in avatarList" :key="name">
               <img
-                :src="`/src/assets/avatars/${name}.jpeg`"
+                :src="`/avatars/${name}.jpeg`"
                 alt="Avatar"
                 class="avatar"
-                @click="updateAvatar(`/src/assets/avatars/${name}.jpeg`)"
+                @click="updateAvatar(`/avatars/${name}.jpeg`)"
               />
             </div>
           </div>
