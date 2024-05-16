@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-backend
+  template:
+    metadata:
+      labels:
+        app: node-backend
+    spec:
+      containers:
+      - name: node-backend
+        image: gcr.io/gentle-epoch-420603/node_backend
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - secretRef:
+            name: node-backend-secret
+        volumeMounts:
+        - mountPath: /usr/src/app/shared
+          name: shared-volume
+      volumes:
+      - name: shared-volume
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-backend
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 3000
+  selector:
+    app: node-backend
