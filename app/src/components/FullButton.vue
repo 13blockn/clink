@@ -24,7 +24,7 @@ export default {
   </button>
 </template>
 
-<style>
+<style scoped>
 .button {
   display: flex;
   height: var(--Tokens-Space-button-height-4, 48px);

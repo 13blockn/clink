@@ -71,7 +71,7 @@ export default {
   </div>
 </template>
 
-<style>
+<style scoped>
 @import "@radix-ui/colors/grass.css";
 @import "@radix-ui/colors/gray.css";
 @import "@radix-ui/colors/amber.css";
@@ -104,13 +104,7 @@ export default {
   color: var(--Tokens-Colors-text, #1c2024);
   display: flex;
   flex: auto;
-  /* Typography/4/Medium */
-  font-family: "SF Pro";
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 510;
-  line-height: 26px; /* 144.444% */
-  letter-spacing: -0.04px;
+  font: var(--text-card-title);
 }
 
 .restaurant-name {
@@ -118,12 +112,7 @@ export default {
   align-self: stretch;
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/2/Regular */
-  font-family: "SF Pro";
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 20px; /* 142.857% */
+  font: var(--text-caption);
 }
 
 .description {
@@ -136,12 +125,7 @@ export default {
   color: var(--Tokens-Colors-text, #1c2024);
   text-overflow: ellipsis;
 
-  /* Typography/3/Light */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 274;
-  line-height: 24px; /* 150% */
+  font: var(--text-body);
 }
 .expanded-description {
   display: -webkit-box;
@@ -150,12 +134,7 @@ export default {
 
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/3/Light */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 274;
-  line-height: 24px; /* 150% */
+  font: var(--text-body);
 }
 
 .flavor-profile-row {

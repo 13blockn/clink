@@ -252,11 +252,7 @@ export default defineComponent({
 
 .header-text {
   color: var(--Tokens-Colors-contrast-white, #fff);
-  font-family: Inter;
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
+  font: var(--text-page-title);
 }
 .profile-container {
   display: flex;
@@ -299,13 +295,7 @@ export default defineComponent({
 
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/5/Bold */
-  font-family: "SF Pro";
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 28px; /* 140% */
-  letter-spacing: -0.08px;
+  font: var(--text-card-title);
 }
 
 .profile-data {
@@ -325,12 +315,7 @@ export default defineComponent({
   overflow: hidden;
   color: var(--Tokens-Colors-text, #1c2024);
   text-overflow: ellipsis;
-  /* Typography/3/Light */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 274;
-  line-height: 24px; /* 150% */
+  font: var(--text-body);
 }
 
 .divider {

@@ -52,7 +52,7 @@ export default defineComponent({
 });
 </script>
 
-<style>
+<style scoped>
 .home-page-container {
   display: flex;
   flex-direction: column;
@@ -62,24 +62,12 @@ export default defineComponent({
 .title {
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/5/Bold */
-  font-family: "SF Pro";
-  font-size: 40px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 56px;
-  letter-spacing: -0.16px;
+  font: var(--text-page-title);
 }
 
 .description {
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/5/Bold */
-  font-family: "SF Pro";
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 28px; /* 140% */
-  letter-spacing: -0.08px;
+  font: var(--text-body);
 }
 </style>

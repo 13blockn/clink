@@ -1,78 +1,244 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
+
+/*
+ * Clink design tokens — the single source for color, spacing, radius,
+ * border and type. shadcn-vue components read the HSL channels below
+ * (via tailwind.config.js); app components read the --color-* / --space-*
+ * / --radius-* / --text-* variables.
+ */
 @layer base {
   :root {
+    /* Color channels (HSL, consumed by Tailwind/shadcn) */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 210 12% 13%; /* #1c2024 */
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --primary: 132 50% 33%; /* #2a7e3b brand green, 5.1:1 on white */
+    --primary-hover: 133 50% 28%; /* #236a32 hover / pressed */
+    --primary-tint: 131 35% 94%; /* #eaf5ec muted tint */
+    --primary-foreground: 0 0% 100%;
+
+    --muted: 240 11% 95%; /* #f0f0f3 */
+    --muted-foreground: 220 6% 40%; /* #60646c, 5.9:1 on white */
+
+    --surface-hover: 240 20% 98%; /* #f9f9fb */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
+    --popover-foreground: 210 12% 13%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 12% 13%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --secondary: 240 11% 95%;
+    --secondary-foreground: 210 12% 13%;
+    --accent: 240 11% 95%;
+    --accent-foreground: 210 12% 13%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --border: 230 11% 89%; /* #e0e1e6 */
+    --input: 230 11% 89%;
+    --ring: 132 50% 33%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --rating: 44 90% 92%; /* #fdf3d7 chip background */
+    --rating-foreground: 40 100% 24%; /* #7a5200 chip text, 6.3:1 */
+    --star: 38 100% 38%; /* #c27c00 filled star, 3.4:1 */
+    --star-empty: 225 9% 83%; /* #d0d2d8 */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Named colors for component CSS */
+    --color-bg: hsl(var(--background));
+    --color-text: hsl(var(--foreground));
+    --color-text-muted: hsl(var(--muted-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-hover: hsl(var(--primary-hover));
+    --color-primary-tint: hsl(var(--primary-tint));
+    --color-on-primary: hsl(var(--primary-foreground));
+    --color-surface: hsl(var(--card));
+    --color-surface-hover: hsl(var(--surface-hover));
+    --color-muted: hsl(var(--muted));
+    --color-border: hsl(var(--border));
+    --color-rating-bg: hsl(var(--rating));
+    --color-rating-text: hsl(var(--rating-foreground));
+    --color-star: hsl(var(--star));
+    --color-star-empty: hsl(var(--star-empty));
 
-    --ring: 222.2 84% 4.9%;
+    /* Spacing (4px grid) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --gutter: var(--space-4);
 
-    --radius: 0.5rem;
-  }
- 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Radius & border */
+    --radius: 0.5rem; /* 8px — cards, buttons, inputs, dialogs */
+    --radius-sm: 6px;
+    --radius-full: 9999px; /* chips */
+    --border-width: 1px;
+    --border-default: var(--border-width) solid var(--color-border);
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    /* Type */
+    --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --text-page-title: 700 24px/32px var(--font-sans);
+    --text-card-title: 600 17px/24px var(--font-sans);
+    --text-body: 400 15px/22px var(--font-sans);
+    --text-caption: 400 13px/18px var(--font-sans);
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --ring: 212.7 26.8% 83.9%;
+    --control-height: 44px;
+    --nav-height: 64px;
   }
 }
- 
+
 @layer base {
   * {
     @apply border-border;
   }
+  html,
   body {
-    @apply bg-background text-foreground;
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font: var(--text-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+  a {
+    color: var(--color-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Type scale */
+  .text-page-title {
+    font: var(--text-page-title);
+    letter-spacing: -0.01em;
+  }
+  .text-card-title {
+    font: var(--text-card-title);
+  }
+  .text-body {
+    font: var(--text-body);
+  }
+  .text-caption {
+    font: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--control-height);
+    padding: 0 var(--space-5);
+    border-radius: var(--radius);
+    border: var(--border-width) solid transparent;
+    font: 600 15px/20px var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .btn-primary:hover,
+  .btn-primary:active {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+  .btn-secondary:hover {
+    background: var(--color-surface-hover);
+  }
+  .btn-block {
+    width: 100%;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: var(--color-muted);
+    color: var(--color-text);
+  }
+
+  /* Cards */
+  .surface-card {
+    width: 100%;
+    padding: var(--space-4);
+    border: var(--border-default);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    text-align: left;
+    transition: background-color 0.15s ease;
+  }
+  .surface-card.is-interactive {
+    cursor: pointer;
+  }
+  .surface-card.is-interactive:hover {
+    background: var(--color-surface-hover);
+  }
+
+  /* Chips */
+  .chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-1);
+    height: 22px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-full);
+    font: 500 12px/16px var(--font-sans);
+    white-space: nowrap;
+  }
+
+  /* Form controls */
+  .form-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font: 600 14px/20px var(--font-sans);
+    color: var(--color-text);
+  }
+  .form-control {
+    width: 100%;
+    padding: 10px var(--space-3);
+    border: var(--border-default);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: 400 16px/24px var(--font-sans);
+  }
+  .form-control:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 0;
+    border-color: transparent;
   }
 }

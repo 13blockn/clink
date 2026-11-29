@@ -46,7 +46,7 @@ export default {
   </div>
 </template>
 
-<style>
+<style scoped>
 .text-field-container {
   display: flex;
   align-items: center;
@@ -67,11 +67,6 @@ export default {
   flex: auto;
   color: var(--Neutral-color-Neutral-12, #1c2024);
 
-  /* Typography/3/Regular */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 24px; /* 150% */
+  font: 400 16px/24px var(--font-sans);
 }
 </style>

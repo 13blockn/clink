@@ -113,6 +113,6 @@ export default {
   margin-bottom: 10px;
 }
 .name {
-  font-size: large;
+  font: var(--text-body);
 }
 </style>

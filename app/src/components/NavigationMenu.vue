@@ -60,12 +60,7 @@ const { isAuthenticated } = useAuth0();
 .nav-list li a {
   color: var(--Neutral-color-Neutral-12, #1c2024);
 
-  /* Typography/3/Medium */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 510;
-  line-height: 24px; /* 150% */
+  font: var(--text-body);
 }
 
 .nav-list li a:hover {

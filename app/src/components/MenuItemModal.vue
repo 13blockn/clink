@@ -125,13 +125,7 @@ export default {
   display: flex;
   flex: auto;
 
-  /* Typography/5/Bold */
-  font-family: "SF Pro";
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 28px; /* 140% */
-  letter-spacing: -0.08px;
+  font: var(--text-page-title);
 }
 
 .rating-chip {

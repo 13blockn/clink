@@ -85,7 +85,7 @@ const avatarList = ["cat", "dog", "turtle"];
   </Popover>
 </template>
 
-<style>
+<style scoped>
 .avatar {
   display: flex;
   width: 64px;

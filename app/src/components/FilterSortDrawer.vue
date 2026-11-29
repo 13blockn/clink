@@ -92,7 +92,7 @@ export default {
   </div>
 </template>
 
-<style>
+<style scoped>
 .drawer-container {
   display: flex;
   width: 393px;
@@ -114,13 +114,7 @@ export default {
 .header-text {
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/4/Bold */
-  font-family: "SF Pro";
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 26px; /* 144.444% */
-  letter-spacing: -0.04px;
+  font: var(--text-card-title);
 }
 
 .content {
@@ -151,12 +145,7 @@ export default {
 .filter-category-header {
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/3/Bold */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 24px; /* 150% */
+  font: var(--text-card-title);
 }
 
 .filter-category-options {
@@ -180,11 +169,6 @@ export default {
 
   color: var(--Accent-color-Accent-Alpha-11, rgba(0, 37, 158, 0.8));
 
-  /* Typography/3/Medium */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 510;
-  line-height: 24px; /* 150% */
+  font: var(--text-body);
 }
 </style>

@@ -75,7 +75,7 @@ const fetchRestaurantDetails = async () => {
 onMounted(fetchRestaurantDetails);
 </script>
 
-<style>
+<style scoped>
 .restaurant-header {
   display: flex;
   padding: 0px var(--Space-3, 12px) var(--Space-3, 12px) var(--Space-3, 12px);
@@ -105,13 +105,7 @@ onMounted(fetchRestaurantDetails);
 .restaurant-top-line-text {
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/5/Bold */
-  font-family: "SF Pro";
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 28px; /* 140% */
-  letter-spacing: -0.08px;
+  font: var(--text-page-title);
 }
 
 .restaurant-bottom-line {

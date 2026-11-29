@@ -18,7 +18,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 @import "@radix-ui/colors/lime.css";
 
 .badge-container {
@@ -36,12 +36,6 @@ export default {
 
   color: var(--lime-a11, rgba(55, 73, 0, 0.83));
 
-  /* Typography/1/Medium */
-  font-family: "SF Pro";
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 510;
-  line-height: 16px; /* 133.333% */
-  letter-spacing: 0.04px;
+  font: 500 12px/16px var(--font-sans);
 }
 </style>

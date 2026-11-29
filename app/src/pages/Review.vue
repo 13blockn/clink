@@ -115,12 +115,7 @@ export default {
 .review-title {
   color: var(--Tokens-Colors-text, #1c2024);
 
-  /* Typography/3/Bold */
-  font-family: "SF Pro";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 24px; /* 150% */
+  font: var(--text-card-title);
 }
 
 .review-item-container {

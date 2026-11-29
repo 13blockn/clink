@@ -115,7 +115,7 @@ export default {
   </div>
 </template>
 
-<style>
+<style scoped>
 .dialog {
   background-color: #46a758;
 }
