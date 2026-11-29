@@ -42,6 +42,10 @@ shared/    TypeScript types and utilities shared by the frontend and backend
 *.yaml     Kubernetes ingress and cert-manager configuration
 ```
 
+### Styling
+
+The frontend is designed mobile-first at 393px wide. Colors, spacing, radii, borders and the type scale (page title, card title, body, caption) are defined once as CSS variables in `app/src/tailwind.css`, and the shadcn-vue theme variables point at the same palette. Components use those tokens and a few shared classes (`.btn`, `.surface-card`, `.chip`, `.form-control`) instead of hardcoded values, so a palette or spacing change happens in one place.
+
 ## Running locally
 
 ### Prerequisites
@@ -150,4 +154,4 @@ Run `kubectl get services` to find the external IP.
 
 ---
 
-<sub>Screenshots were taken from a local build against the real menu data. The Google Maps project is no longer active, so the map in them is drawn with OpenStreetMap instead of Google Maps.</sub>
+<sub>Screenshots were taken from a local build against the real menu data at a 393px-wide phone viewport. The Google Maps project is no longer active, so the two map screenshots (search results and the map-pin popup) draw the map with OpenStreetMap instead of Google Maps. Those two predate the latest UI polish pass; the others show the current styling.</sub>
