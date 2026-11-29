@@ -29,10 +29,10 @@ export default defineComponent({
 <style scoped>
 .rating-chip {
   display: flex;
-  padding: 2px var(--Space-2, 8px);
+  padding: 2px var(--space-2);
   align-items: center;
-  gap: var(--Space-1, 4px);
-  border-radius: var(--Radius-4-max, 8px);
+  gap: var(--space-1);
+  border-radius: var(--radius);
   background: var(--color-rating-bg);
   color: var(--color-rating-text);
 }

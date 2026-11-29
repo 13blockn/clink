@@ -82,8 +82,9 @@ export default {
 
 <style scoped>
 .item-container {
-  width: 369px; /* Fill - This probably shouldn't be specified */
-  padding: 12px;
+  width: 100%;
+  padding: var(--space-4);
+  text-align: left;
   gap: 0px;
   border-radius: 8px;
   border: 1px solid var(--color-border);

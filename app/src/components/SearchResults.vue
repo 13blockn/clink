@@ -1,6 +1,6 @@
 <template>
   <div class="search-results">
-    <h2>Search Results</h2>
+    <h2 class="results-heading">Search Results</h2>
     <div
       class="result-card"
       v-for="(menuItem, index) in menus"
@@ -103,16 +103,20 @@ export default {
 .search-results {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-3);
   align-self: stretch;
-  max-height: 300px; /* I'm not sure how to prevent this from taking the full screen height and hiding the map so I force it to be small */
+  /* Fill the space under the search field; the list scrolls, the map stays put */
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  padding: 0 var(--gutter) var(--gutter);
+}
+.results-heading {
+  margin: 0;
+  font: var(--text-card-title);
+  color: var(--color-text);
 }
 .result-card {
-  margin-bottom: 10px;
-}
-.name {
-  font: var(--text-body);
+  width: 100%;
 }
 </style>

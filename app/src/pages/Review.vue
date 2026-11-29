@@ -1,34 +1,39 @@
 <template>
   <div class="review-page">
-    <div class="review-item-container">
-      <span class="review-title">Write a Review</span>
-      <MenuItem
-        :name="itemData?.name"
-        :description="itemData?.description"
-        :starRating="itemData?.averageRating"
-        :numReviews="itemData?.numberOfReviews"
-      ></MenuItem>
-    </div>
-    <form @submit.prevent="submitReview">
+    <h1 class="text-page-title review-title">Write a Review</h1>
+    <MenuItem
+      :name="itemData?.name"
+      :description="itemData?.description"
+      :starRating="itemData?.averageRating"
+      :numReviews="itemData?.numberOfReviews"
+    ></MenuItem>
+    <form class="review-form" @submit.prevent="submitReview">
       <div class="form-group">
-        <label for="reviewText">Review</label>
+        <label class="form-label" for="reviewText">Review</label>
         <textarea
           id="reviewText"
+          class="form-control"
           v-model="reviewText"
           rows="5"
-          cols="50"
+          placeholder="What did you think of this drink?"
         ></textarea>
       </div>
       <div class="form-group">
-        <label for="starRating">Rating:</label>
+        <span class="form-label" id="starRatingLabel">Rating</span>
         <star-rating
+          aria-labelledby="starRatingLabel"
           v-model:rating="starRating"
-          :star-size="24"
+          :star-size="28"
+          :padding="4"
+          :active-color="starColor"
+          :inactive-color="starEmptyColor"
           :read-only="false"
           :show-rating="false"
         ></star-rating>
       </div>
-      <button type="submit">Submit Review</button>
+      <button type="submit" class="btn btn-primary btn-block">
+        Submit Review
+      </button>
     </form>
   </div>
 </template>
@@ -42,6 +47,7 @@ import { useAxios } from "../axiosPlugin";
 // @ts-ignore: implicit any
 import StarRating from "vue-star-rating";
 import { useToast } from "@/components/ui/toast";
+import { themeColor } from "../utils/theme";
 
 export default {
   name: "ReviewPage",
@@ -63,7 +69,9 @@ export default {
     onMounted(() => {
       fetchData();
     });
-    return { itemData, client, toast };
+    const starColor = themeColor("--color-star", "#c27c00");
+    const starEmptyColor = themeColor("--color-star-empty", "#d0d2d8");
+    return { itemData, client, toast, starColor, starEmptyColor };
   },
   data() {
     return {
@@ -108,38 +116,29 @@ export default {
 .review-page {
   display: flex;
   flex-direction: column;
-  max-width: 393px;
-  gap: 16px;
+  gap: var(--space-4);
+  padding: var(--gutter);
 }
 
 .review-title {
+  margin: 0;
   color: var(--color-text);
-
-  font: var(--text-card-title);
 }
 
-.review-item-container {
+.review-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
 }
+
 .form-group {
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
-textarea {
-  width: 100%;
-  padding: 10px;
-  border: var(--border-default);
-  border-radius: 5px;
-}
-
-button {
-  padding: 10px 20px;
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
 }
 </style>

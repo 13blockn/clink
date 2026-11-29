@@ -27,14 +27,14 @@ export default {
 <style scoped>
 .button {
   display: flex;
-  height: var(--Tokens-Space-button-height-4, 48px);
-  padding: 0px var(--Space-5, 24px);
+  height: var(--control-height);
+  padding: 0px var(--space-5);
   justify-content: center;
   align-items: center;
-  gap: var(--Space-3, 12px);
+  gap: var(--space-3);
   align-self: stretch;
 
-  border-radius: var(--Radius-4-max, 8px);
+  border-radius: var(--radius);
   background: var(--color-primary);
   color: white;
 }

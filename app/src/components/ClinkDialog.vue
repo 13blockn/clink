@@ -122,14 +122,14 @@ export default {
 
 .dialog-trigger {
   display: flex;
-  height: var(--Tokens-Space-button-height-4, 48px);
+  height: var(--control-height);
   padding: 0px 116px;
   justify-content: center;
   align-items: center;
-  gap: var(--Space-3, 12px);
+  gap: var(--space-3);
   align-self: stretch; /* This doesn't work */
 
-  border-radius: var(--Radius-4-max, 8px);
+  border-radius: var(--radius);
   background: var(--color-primary);
   color: white;
 }

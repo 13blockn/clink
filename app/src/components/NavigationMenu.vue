@@ -31,7 +31,7 @@ const { isAuthenticated } = useAuth0();
 <style scoped>
 .navbar {
   display: flex;
-  height: var(--Space-9, 64px);
+  height: var(--nav-height);
   align-items: flex-start;
   flex-shrink: 0;
   align-self: stretch;
@@ -50,7 +50,7 @@ const { isAuthenticated } = useAuth0();
 
 .nav-list li {
   display: flex;
-  padding: 0px var(--Space-4, 16px);
+  padding: 0px var(--space-4);
   justify-content: center;
   align-items: center;
   flex: 1 0 0;

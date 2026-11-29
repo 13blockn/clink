@@ -56,8 +56,8 @@
           ></Card>
         </div>
       </TabsContent>
-      <TabsContent value="following">
-        <div v-if="followingList.length === 0">
+      <TabsContent class="tab-content" value="following">
+        <div v-if="followingList.length === 0" class="empty-state">
           You currently do not have any followers. Please reach out to the team
           to add users to your friend list
         </div>
@@ -235,15 +235,16 @@ export default defineComponent({
 <style scoped>
 .account-page {
   display: flex;
-  width: 393px;
+  width: 100%;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
 
 .header {
   display: flex;
-  padding: 16px;
+  padding: var(--space-3) var(--gutter);
   justify-content: space-between;
+  align-items: center;
   align-self: stretch;
 
   border-bottom: 1px solid var(--color-primary-hover);
@@ -256,10 +257,10 @@ export default defineComponent({
 }
 .profile-container {
   display: flex;
-  padding: var(--Space-3, 12px);
+  padding: var(--gutter);
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--Space-3, 12px);
+  align-items: stretch;
+  gap: var(--space-4);
   align-self: stretch;
 
   border-bottom: 1px solid var(--color-border);
@@ -268,7 +269,7 @@ export default defineComponent({
 .user-info {
   display: flex;
   align-items: center;
-  gap: var(--Space-3, 12px);
+  gap: var(--space-3);
   align-self: stretch;
 }
 .profile-photo {
@@ -283,7 +284,7 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--Space-1, 4px);
+  gap: var(--space-1);
   flex: 1 0 0;
 }
 
@@ -302,7 +303,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   align-content: center;
-  gap: var(--Space-1, 4px) var(--Space-2, 8px);
+  gap: var(--space-1) var(--space-2);
   align-self: stretch;
   flex-wrap: wrap;
 }
@@ -324,11 +325,12 @@ export default defineComponent({
   background: var(--color-border);
 }
 .reviews-container {
-  padding: 12px;
+  padding: var(--gutter);
 }
 .tabs {
   display: flex;
-  height: var(--Space-7, 40px);
+  width: 100%;
+  height: 40px;
   align-self: stretch;
 }
 
@@ -343,11 +345,16 @@ export default defineComponent({
 .tab-content {
   display: flex;
   flex-direction: column;
-  padding: var(--Space-3, 12px);
-  flex-direction: column;
-  align-items: center;
-  gap: var(--Space-3, 12px);
+  padding: var(--space-4) 0 0;
+  align-items: stretch;
+  gap: var(--space-3);
   flex: 1 0 0;
   align-self: stretch;
+}
+
+.empty-state {
+  padding-top: var(--space-4);
+  font: var(--text-body);
+  color: var(--color-text-muted);
 }
 </style>

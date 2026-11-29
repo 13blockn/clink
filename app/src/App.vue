@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="app-shell">
     <Toaster />
     <router-view class="router-container"></router-view>
     <NavigationMenu :profileId="profileId"></NavigationMenu>
@@ -38,9 +38,18 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.router-container {
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   max-width: 393px;
-  max-height: 750px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+}
+.router-container {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 </style>

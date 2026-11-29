@@ -82,8 +82,8 @@ export default {
 
 .close-header {
   display: flex;
-  padding: var(--Space-5, 24px) var(--Space-3, 12px) var(--Space-3, 12px)
-    var(--Space-3, 12px);
+  padding: var(--space-5) var(--space-3) var(--space-3)
+    var(--space-3);
   justify-content: flex-end;
   align-items: center;
   align-self: stretch;
@@ -95,10 +95,10 @@ export default {
 }
 .header-content {
   display: flex;
-  padding: 0px var(--Space-3, 12px) var(--Space-3, 12px) var(--Space-3, 12px);
+  padding: 0px var(--space-3) var(--space-3) var(--space-3);
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--Space-3, 12px);
+  gap: var(--space-3);
   align-self: stretch;
   border-bottom: 1px solid var(--color-border);
 }

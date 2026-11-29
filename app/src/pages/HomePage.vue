@@ -56,7 +56,11 @@ export default defineComponent({
 .home-page-container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--gutter);
+  text-align: center;
 }
 
 .title {
@@ -66,8 +70,8 @@ export default defineComponent({
 }
 
 .description {
-  color: var(--color-text);
-
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
   font: var(--text-body);
 }
 </style>

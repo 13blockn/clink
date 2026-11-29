@@ -140,7 +140,7 @@ const updateMarker = (placeResult: google.maps.places.PlaceResult) => {
       :menus="searchResultMenus"
       @ItemHighlighted="updateMarker($event)"
     />
-    <div v-else-if="hasEmptyResults">
+    <div v-else-if="hasEmptyResults" class="empty-state">
       Your search did not return any results. We probably don't have access to
       that restaurant, please reach out to 13blockn@gmail.com with your issue.
       If you tried entering a cocktail or liquor, make sure you spelled it
@@ -153,29 +153,37 @@ const updateMarker = (placeResult: google.maps.places.PlaceResult) => {
 .search-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 393px;
+  align-items: stretch;
+  width: 100%;
 }
 
 .search-input-container {
   display: flex;
-  padding: var(--Space-5, 24px) var(--Space-4, 16px);
+  flex-shrink: 0;
+  padding: var(--gutter);
   flex-direction: column;
-  align-items: center;
-  gap: var(--Space-4, 16px);
-  align-self: stretch;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.empty-state {
+  padding: 0 var(--gutter) var(--gutter);
+  font: var(--text-body);
+  color: var(--color-text-muted);
 }
 .search-input {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--Space-2, 8px);
+  gap: var(--space-2);
   align-self: stretch;
 }
 
 .map-container {
   position: relative; /* Ensure relative positioning for absolutely positioned children */
+  flex-shrink: 0;
   width: 100%;
+  background: var(--color-muted);
   border-bottom: 1px solid var(--color-border);
 }
 

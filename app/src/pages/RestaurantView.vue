@@ -17,7 +17,11 @@
       </div>
     </div>
     <div class="items">
-      <div v-for="menuItem in restaurant.menu_items" :key="menuItem._id">
+      <div
+        v-for="menuItem in restaurant.menu_items"
+        :key="menuItem._id"
+        class="item-row"
+      >
         <MenuItem
           :item="menuItem"
           :name="menuItem.name"
@@ -78,10 +82,10 @@ onMounted(fetchRestaurantDetails);
 <style scoped>
 .restaurant-header {
   display: flex;
-  padding: 0px var(--Space-3, 12px) var(--Space-3, 12px) var(--Space-3, 12px);
+  padding: var(--gutter);
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--Space-3, 12px);
+  gap: var(--space-3);
   align-self: stretch;
 
   border-bottom: 1px solid var(--color-border);
@@ -90,15 +94,15 @@ onMounted(fetchRestaurantDetails);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-1);
   align-self: stretch;
 }
 
 .restaurant-top-line {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   align-self: stretch;
-  gap: var(--Space-4, 16px);
+  gap: var(--space-4);
   justify-content: space-between;
 }
 
@@ -111,29 +115,35 @@ onMounted(fetchRestaurantDetails);
 .restaurant-bottom-line {
   display: flex;
   align-items: center;
-  gap: var(--Space-2, 8px);
+  gap: var(--space-2);
   align-self: stretch;
+  font: var(--text-caption);
+  color: var(--color-text-muted);
 }
 .items {
   display: flex;
-  padding: var(--Space-3, 12px);
+  padding: var(--gutter);
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--Space-3, 12px);
+  align-items: stretch;
+  gap: var(--space-3);
   flex: 1 0 0;
   align-self: stretch;
 }
 
+.item-row {
+  width: 100%;
+}
+
 .link {
   display: flex;
-  height: var(--Tokens-Space-button-height-4, 48px);
-  padding: 0px var(--Space-5, 24px);
+  height: var(--control-height);
+  padding: 0px var(--space-5);
   justify-content: center;
   align-items: center;
-  gap: var(--Space-3, 12px);
+  gap: var(--space-3);
   align-self: stretch;
 
-  border-radius: var(--Radius-4-max, 8px);
+  border-radius: var(--radius);
   background: var(--color-primary);
   color: white;
 }
