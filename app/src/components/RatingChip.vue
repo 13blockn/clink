@@ -1,15 +1,17 @@
 <template>
-  <div class="rating-chip">
-    <div style="display: flex; gap: 2px" v-if="starRating">
-      <div class="rating-value">{{ starRating }}</div>
-      <div class="num-reviews">({{ numReviews }})</div>
-    </div>
-    <div v-else>No reviews</div>
+  <div class="chip rating-chip">
+    <template v-if="starRating">
+      <Star class="chip-star" :size="12" aria-hidden="true" />
+      <span class="rating-value">{{ formattedRating }}</span>
+      <span v-if="numReviews" class="num-reviews">({{ numReviews }})</span>
+    </template>
+    <span v-else>No reviews</span>
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from "vue";
+import { Star } from "lucide-vue-next";
 
 export default defineComponent({
   name: "RatingChip",
@@ -23,17 +25,27 @@ export default defineComponent({
       default: undefined,
     },
   },
+  computed: {
+    formattedRating(): string {
+      return this.starRating ? this.starRating.toFixed(1) : "";
+    },
+  },
+  components: { Star },
 });
 </script>
 
 <style scoped>
 .rating-chip {
-  display: flex;
-  padding: 2px var(--space-2);
-  align-items: center;
-  gap: var(--space-1);
-  border-radius: var(--radius);
   background: var(--color-rating-bg);
   color: var(--color-rating-text);
+}
+
+.chip-star {
+  color: var(--color-star);
+  fill: var(--color-star);
+}
+
+.num-reviews {
+  opacity: 0.85;
 }
 </style>

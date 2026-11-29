@@ -1,23 +1,29 @@
 <template>
   <div class="account-page">
     <div class="header">
-      <img
-        src="../assets/radix-icons/arrow-left.svg"
-        style="width: 32px; height: 32px; cursor: pointer"
+      <button
+        type="button"
+        class="header-btn"
+        aria-label="Back to search"
         @click="returnToSearch"
-      />
-      <span class="header-text"> Profile </span>
+      >
+        <img src="../assets/radix-icons/arrow-left.svg" alt="" />
+      </button>
+      <h1 class="header-text">Profile</h1>
       <ProfileSettings
         :id="id"
         :popoverOpen="popoverOpen"
         @profileUpdated="updateProfile($event)"
       >
         <template #button>
-          <img
-            src="../assets/radix-icons/gear.svg"
-            style="width: 32px; height: 32px; cursor: pointer"
+          <button
+            type="button"
+            class="header-btn"
+            aria-label="Profile settings"
             @click="openPopover(true)"
-          />
+          >
+            <img src="../assets/radix-icons/gear.svg" alt="" />
+          </button>
         </template>
       </ProfileSettings>
     </div>
@@ -47,7 +53,7 @@
         >
       </TabsList>
       <TabsContent class="tab-content" value="reviews">
-        <div class="reviews" v-for="post in previousPosts" :key="post.id">
+        <div v-for="post in previousPosts" :key="post.id">
           <Card
             :title="post.item"
             :content="post.review"
@@ -252,8 +258,35 @@ export default defineComponent({
 }
 
 .header-text {
+  margin: 0;
   color: var(--color-on-primary);
   font: var(--text-page-title);
+}
+
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.header-btn:hover {
+  background: hsl(var(--primary-foreground) / 0.15);
+}
+
+.header-btn:focus-visible {
+  outline-color: var(--color-on-primary);
+}
+
+.header-btn img {
+  width: 24px;
+  height: 24px;
+  /* The Radix icon SVGs are black; render them white on the green bar */
+  filter: brightness(0) invert(1);
 }
 .profile-container {
   display: flex;
@@ -274,10 +307,11 @@ export default defineComponent({
 }
 .profile-photo {
   display: flex;
+  flex-shrink: 0;
   width: 64px;
   height: 64px;
-
-  border-radius: 8px;
+  object-fit: cover;
+  border-radius: var(--radius);
 }
 
 .profile-info {
@@ -309,19 +343,14 @@ export default defineComponent({
 }
 
 .profile-text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-
-  overflow: hidden;
-  color: var(--color-text);
-  text-overflow: ellipsis;
-  font: var(--text-body);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  font: var(--text-caption);
 }
 
 .divider {
   width: 1px;
-  height: 20px;
+  height: 14px;
   background: var(--color-border);
 }
 .reviews-container {
@@ -336,6 +365,7 @@ export default defineComponent({
 
 .tab-trigger {
   display: flex;
+  font: 500 14px/20px var(--font-sans);
   align-items: center;
   flex: 1 0 0;
   align-self: stretch;

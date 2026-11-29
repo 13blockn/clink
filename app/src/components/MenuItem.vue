@@ -42,7 +42,7 @@ export default {
 </script>
 
 <template>
-  <div class="item-container" @click="expandDescription">
+  <div class="surface-card is-interactive menu-item" @click="expandDescription">
     <div class="content">
       <div class="header-row">
         <div class="header-title">{{ name }}</div>
@@ -51,7 +51,7 @@ export default {
           :numReviews="numReviews"
         ></RatingChip>
       </div>
-      <div class="restaurant-name">
+      <div v-if="restaurantName" class="restaurant-name">
         {{ restaurantName }}
       </div>
       <div v-if="isExpanded" class="expanded-description">
@@ -60,7 +60,7 @@ export default {
       <div v-else class="description">
         {{ description }}
       </div>
-      <div class="flavor-profile-row">
+      <div v-if="flavorProfiles?.length" class="flavor-profile-row">
         <Badge
           v-for="badge in flavorProfiles"
           :key="badge"
@@ -72,74 +72,52 @@ export default {
 </template>
 
 <style scoped>
-.item-container {
-  width: 100%;
-  padding: var(--space-4);
-  text-align: left;
-  gap: 0px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.item-container:hover {
-  background-color: var(--color-surface-hover);
-}
-
 .content {
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .header-row {
   display: flex;
   width: 100%;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .header-title {
+  flex: 1;
+  min-width: 0;
   color: var(--color-text);
-  display: flex;
-  flex: auto;
   font: var(--text-card-title);
 }
 
 .restaurant-name {
-  display: flex;
-  align-self: stretch;
-  color: var(--color-text);
-
+  color: var(--color-text-muted);
   font: var(--text-caption);
+}
+
+.description,
+.expanded-description {
+  margin-top: var(--space-1);
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: left;
 }
 
 .description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  /*align-self: stretch;*/
-
   overflow: hidden;
-  color: var(--color-text);
   text-overflow: ellipsis;
-
-  font: var(--text-body);
-}
-.expanded-description {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  /*align-self: stretch;*/
-
-  color: var(--color-text);
-
-  font: var(--text-body);
 }
 
 .flavor-profile-row {
   display: flex;
-  align-items: center;
-  align-content: center;
-  gap: 8px;
-  align-self: stretch;
   flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 </style>

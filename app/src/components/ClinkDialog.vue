@@ -74,41 +74,45 @@ export default {
 </script>
 
 <template>
-  <div class="grid place-items-center self-stretch">
+  <div class="dialog-root">
     <Dialog>
-      <DialogTrigger class="dialog-trigger">
+      <DialogTrigger class="btn btn-primary btn-block">
         {{ label }}
       </DialogTrigger>
-      <!-- There's some default styling which is forcing me to copy all of this in -->
       <DialogContent
-        class="sm:max-w-[393px] top-[50%] left-[50%] p-6 -translate-x-[50%] -translate-y-[50%] border rounded"
+        class="w-[calc(100%-32px)] max-w-[361px] gap-4 rounded-lg p-5 sm:rounded-lg"
       >
-        <DialogHeader class="flex flex-col items-center">
-          <DialogTitle> {{ label }}</DialogTitle>
-          <DialogDescription> Search Restaurant </DialogDescription>
+        <DialogHeader class="pr-8 text-left">
+          <DialogTitle class="text-card-title">{{ label }}</DialogTitle>
+          <DialogDescription class="text-caption">
+            Find a restaurant, then pick the drink you want to review.
+          </DialogDescription>
         </DialogHeader>
-        <div class="grid gap-4 py-4">
-          <div class="grid grid-cols-4 items-center gap-4">
-            <Label for="restaurant" class="text-right"> Restaurant Name </Label>
-            <!-- <TextField :handle-search="getRestaurant" placeholder="Enter input"></TextField> -->
-            <Input id="restaurant" v-model="inputText" class="col-span-3" />
-          </div>
+        <div class="search-row">
+          <Label for="restaurant" class="form-label">Restaurant name</Label>
+          <Input
+            id="restaurant"
+            v-model="inputText"
+            placeholder="e.g. Prost"
+            class="h-11 text-base"
+          />
         </div>
-        <div v-if="menuItems" class="overflow-y-auto max-h-[20vh]">
-          <h2 class="text-lg font-semibold mb-2">Menu Items:</h2>
+        <div v-if="menuItems" class="menu-list">
+          <h2 class="menu-list-title">Menu items</h2>
           <ul>
-            <li
-              v-for="item in menuItems"
-              :key="item._id"
-              @click="openReviewPage(item.reviewId!)"
-              class="line-item"
-            >
-              {{ updateString(item.name) }}
+            <li v-for="item in menuItems" :key="item._id">
+              <button
+                type="button"
+                class="line-item"
+                @click="openReviewPage(item.reviewId!)"
+              >
+                {{ updateString(item.name) }}
+              </button>
             </li>
           </ul>
         </div>
         <DialogFooter>
-          <FullButton :onClick="getRestaurant" label="submit"></FullButton>
+          <FullButton :onClick="getRestaurant" label="Find menu"></FullButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -116,39 +120,44 @@ export default {
 </template>
 
 <style scoped>
-.dialog {
-  background-color: var(--color-primary);
-}
-
-.dialog-trigger {
+.dialog-root {
   display: flex;
-  height: var(--control-height);
-  padding: 0px 116px;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-3);
-  align-self: stretch; /* This doesn't work */
-
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: white;
+  align-self: stretch;
 }
 
-.dialog-content-container {
+.search-row {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 393px;
+}
+
+.menu-list {
+  max-height: 30vh;
+  overflow-y: auto;
+  margin: 0 calc(-1 * var(--space-2));
+}
+
+.menu-list-title {
+  margin: 0 var(--space-2) var(--space-1);
+  font: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.line-item {
+  display: block;
+  width: 100%;
+  padding: 10px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: left;
+  cursor: pointer;
 }
 
 .line-item:hover {
   background-color: var(--color-surface-hover);
-  cursor: pointer;
-}
-
-.icon {
-  width: 24px;
-  height: 24px;
 }
 </style>

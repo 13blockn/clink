@@ -1,9 +1,7 @@
 <template>
-  <div class="badge-container">
-    <div class="badge">
-      {{ content }}
-    </div>
-  </div>
+  <span class="chip badge">
+    {{ content }}
+  </span>
 </template>
 
 <script lang="ts">
@@ -19,21 +17,8 @@ export default {
 </script>
 
 <style scoped>
-.badge-container {
-  display: flex;
-  align-items: flex-start;
-  background-color: var(--color-primary-tint);
-}
-
 .badge {
-  display: flex;
-  padding: 2px 8px;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-
+  background-color: var(--color-primary-tint);
   color: var(--color-primary-hover);
-
-  font: 500 12px/16px var(--font-sans);
 }
 </style>

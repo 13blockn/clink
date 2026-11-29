@@ -34,15 +34,24 @@ export default {
 
 <template>
   <div class="text-field-container">
-    <MagnifyingGlassIcon />
+    <MagnifyingGlassIcon class="field-icon" aria-hidden="true" />
     <input
       class="search-input"
       type="text"
       v-model="inputText"
       :placeholder="placeholder"
+      :aria-label="placeholder"
       @keyup.enter="handleSearchBinding"
     />
-    <Cross1Icon v-if="inputText" @click="clearInputText" />
+    <button
+      v-if="inputText"
+      type="button"
+      class="icon-btn clear-btn"
+      aria-label="Clear search"
+      @click="clearInputText"
+    >
+      <Cross1Icon aria-hidden="true" />
+    </button>
   </div>
 </template>
 
@@ -50,23 +59,41 @@ export default {
 .text-field-container {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   align-self: stretch;
-  height: 40px;
-  padding: 0px 4px;
+  height: var(--control-height);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: var(--border-default);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: border-color 0.15s ease;
+}
 
-  /* Hacks for custom input component */
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+.text-field-container:focus-within {
+  border-color: var(--color-primary);
+  outline: 1px solid var(--color-primary);
+}
+
+.field-icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
 }
 
 .search-input {
-  /* Hacks for custom input component */
+  flex: auto;
+  min-width: 0;
   border: none;
   outline: none;
-  flex: auto;
+  background: transparent;
   color: var(--color-text);
-
   font: 400 16px/24px var(--font-sans);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.clear-btn {
+  flex-shrink: 0;
 }
 </style>

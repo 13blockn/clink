@@ -1,28 +1,39 @@
 <!-- MenuItemModal.vue -->
 <template>
   <div class="modal" @click="closeModal">
-    <div class="modal-content" @click.stop>
-      <div class="close-header">
-        <span class="close" @click="closeModal">&times;</span>
-      </div>
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="menuItem.restaurant"
+      @click.stop
+    >
       <div class="header-content">
         <div class="header-row">
           <div class="header-title">{{ menuItem.restaurant }}</div>
-          <RatingChip :starRating="3.8"></RatingChip>
+          <button
+            type="button"
+            class="icon-btn close"
+            aria-label="Close"
+            @click="closeModal"
+          >
+            <X :size="18" aria-hidden="true" />
+          </button>
         </div>
+        <RatingChip :starRating="3.8"></RatingChip>
         <FullButton
           :onClick="viewRestaurant"
           label="View Restaurant"
         ></FullButton>
       </div>
       <div class="menu-items">
-        <div v-for="item in menuItem.menuItems" :key="item._id">
-          <MenuItem
-            :item="item"
-            :name="item.name"
-            :description="item.description"
-          ></MenuItem>
-        </div>
+        <MenuItem
+          v-for="item in menuItem.menuItems"
+          :key="item._id"
+          :item="item"
+          :name="item.name"
+          :description="item.description"
+        ></MenuItem>
       </div>
     </div>
   </div>
@@ -33,6 +44,7 @@ import { MenuItemWithRestaurantShared } from "clink/shared/types";
 import FullButton from "./FullButton.vue";
 import MenuItem from "./MenuItem.vue";
 import RatingChip from "./RatingChip.vue";
+import { X } from "lucide-vue-next";
 
 export default {
   props: {
@@ -52,86 +64,70 @@ export default {
       });
     },
   },
-  components: { MenuItem, FullButton, RatingChip },
+  components: { MenuItem, FullButton, RatingChip, X },
 };
 </script>
 
 <style scoped>
 .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  padding: var(--gutter);
   background-color: hsl(var(--foreground) / 0.5);
-  color: black; /* My computer/chrome's night mode messes up background color so the text becomes invisible */
-}
-.modal-content {
-  background-color: white;
-  border-radius: 8px;
-  overflow: auto;
-  max-height: 400px;
-  flex-direction: column;
-  display: flex;
-  align-items: flex-start;
-  padding: 12px;
 }
 
-.close-header {
+.modal-content {
   display: flex;
-  padding: var(--space-5) var(--space-3) var(--space-3)
-    var(--space-3);
-  justify-content: flex-end;
-  align-items: center;
-  align-self: stretch;
+  flex-direction: column;
+  width: 100%;
+  max-width: 361px;
+  max-height: 80%;
+  overflow: hidden;
+  border: var(--border-default);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px hsl(var(--foreground) / 0.16);
 }
-.close {
-  top: 10px;
-  right: 10px;
-  cursor: pointer;
-}
+
 .header-content {
   display: flex;
-  padding: 0px var(--space-3) var(--space-3) var(--space-3);
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-  align-self: stretch;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  align-self: stretch;
+  padding: var(--space-4);
+  border-bottom: var(--border-default);
 }
 
 .header-row {
   display: flex;
   width: 100%;
   align-items: flex-start;
-  gap: 16px;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .header-title {
+  flex: 1;
+  min-width: 0;
   color: var(--color-text);
-  display: flex;
-  flex: auto;
-
   font: var(--text-page-title);
 }
 
+.close {
+  flex-shrink: 0;
+  margin: -4px -8px 0 0;
+}
 
 .menu-items {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  align-self: stretch;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow-y: auto;
 }
 </style>

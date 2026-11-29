@@ -12,9 +12,12 @@
           {{ restaurant.address }}
         </div>
       </div>
-      <div class="link">
-        <a :href="restaurant.website" target="_blank">Visit Website</a>
-      </div>
+      <a
+        class="btn btn-primary btn-block"
+        :href="restaurant.website"
+        target="_blank"
+        >Visit Website</a
+      >
     </div>
     <div class="items">
       <div
@@ -134,17 +137,4 @@ onMounted(fetchRestaurantDetails);
   width: 100%;
 }
 
-.link {
-  display: flex;
-  height: var(--control-height);
-  padding: 0px var(--space-5);
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-3);
-  align-self: stretch;
-
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: white;
-}
 </style>

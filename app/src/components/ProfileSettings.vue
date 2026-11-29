@@ -91,7 +91,8 @@ const avatarList = ["cat", "dog", "turtle"];
   width: 64px;
   height: 64px;
 
-  border-radius: 8px;
+  border-radius: var(--radius);
+  cursor: pointer;
 }
 
 .avatar:hover {

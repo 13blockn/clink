@@ -1,14 +1,16 @@
 <template>
   <div class="home-page-container">
-    <div class="title">Welcome to clink</div>
-    <div class="description">This app does cool things</div>
+    <h1 class="title">Welcome to Clink</h1>
+    <p class="description">Discover and review cocktails at Chicago bars.</p>
     <FullButton
       v-if="!isAuthenticated"
       :onClick="login"
       label="Log In"
     ></FullButton>
     <FullButton v-else :onClick="logout" label="Log Out"></FullButton>
-    <button @click="signUp">Sign Up</button>
+    <button type="button" class="btn btn-secondary btn-block" @click="signUp">
+      Sign Up
+    </button>
   </div>
 </template>
 
@@ -64,13 +66,14 @@ export default defineComponent({
 }
 
 .title {
+  margin: 0;
   color: var(--color-text);
 
   font: var(--text-page-title);
 }
 
 .description {
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
   color: var(--color-text-muted);
   font: var(--text-body);
 }

@@ -1,14 +1,5 @@
 <script lang="ts">
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { ref } from "vue";
-const isExpanded = ref(false);
+import { Star } from "lucide-vue-next";
 
 export default {
   props: {
@@ -40,108 +31,105 @@ export default {
     },
   },
   data() {
-    return { isExpanded: false };
+    return { isExpanded: false, maxStars: 5 };
   },
-  components: {
-    Card,
-    CardTitle,
-    CardHeader,
-    CardDescription,
-    CardContent,
-    CardFooter,
-  },
+  components: { Star },
 };
 </script>
 
 <template>
-  <Card class="item-container">
-    <CardHeader class="header-row">
-      <CardTitle class="header-title">
-        {{ title }}
-        <div class="ratings-container">
-          <div v-for="index in rating" :key="index">
-            <img src="../assets/radix-icons/star.svg" />
-          </div>
-        </div>
-      </CardTitle>
-      <CardDescription class="restaurant-name" v-if="description">{{
-        description
-      }}</CardDescription>
-    </CardHeader>
-    <CardContent
-      :class="{ description: !isExpanded, 'expanded-description': isExpanded }"
-      @click="expandDescription"
-    >
+  <div class="surface-card is-interactive" @click="expandDescription">
+    <div class="header-row">
+      <div class="header-title">{{ title }}</div>
+      <div
+        v-if="rating"
+        class="ratings-container"
+        role="img"
+        :aria-label="`Rated ${rating} out of ${maxStars}`"
+      >
+        <Star
+          v-for="index in maxStars"
+          :key="index"
+          class="star"
+          :class="{ 'star--filled': index <= rating }"
+          :size="16"
+          :stroke-width="1.5"
+          aria-hidden="true"
+        />
+      </div>
+    </div>
+    <div v-if="description" class="restaurant-name">{{ description }}</div>
+    <div :class="isExpanded ? 'expanded-description' : 'description'">
       {{ content }}
-    </CardContent>
-    <CardFooter v-if="footer">
+    </div>
+    <div v-if="footer" class="footer">
       {{ footer }}
-    </CardFooter>
-  </Card>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.item-container {
-  width: 100%;
-  padding: var(--space-4);
-  text-align: left;
-  gap: 0px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.content {
-  gap: 8px;
+.surface-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .header-row {
   display: flex;
   width: 100%;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .header-title {
+  flex: 1;
+  min-width: 0;
   color: var(--color-text);
-  display: flex;
-  flex: auto;
-  justify-content: space-between;
-  align-self: stretch;
   font: var(--text-card-title);
 }
 
 .ratings-container {
   display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.star {
+  color: var(--color-star-empty);
+  fill: transparent;
+}
+
+.star--filled {
+  color: var(--color-star);
+  fill: var(--color-star);
 }
 
 .restaurant-name {
-  display: flex;
-  align-self: stretch;
-  color: var(--color-text);
-
+  color: var(--color-text-muted);
   font: var(--text-caption);
+}
+
+.description,
+.expanded-description {
+  margin-top: var(--space-1);
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: left;
 }
 
 .description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  /*align-self: stretch;*/
-
   overflow: hidden;
-  color: var(--color-text);
   text-overflow: ellipsis;
-
-  font: var(--text-body);
 }
-.expanded-description {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  /*align-self: stretch;*/
 
-  color: var(--color-text);
-
-  font: var(--text-body);
+.footer {
+  margin-top: var(--space-2);
+  font: var(--text-caption);
+  color: var(--color-text-muted);
 }
 </style>

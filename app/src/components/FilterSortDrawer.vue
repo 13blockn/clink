@@ -95,14 +95,14 @@ export default {
 <style scoped>
 .drawer-container {
   display: flex;
-  width: 393px;
+  width: 100%;
   flex-direction: column;
   align-items: flex-start;
 }
 
 .header {
   display: flex;
-  padding: 24px 12px 12px 12px;
+  padding: var(--space-5) var(--gutter) var(--space-3);
   justify-content: space-between;
   align-items: center;
   align-self: stretch;
@@ -119,7 +119,7 @@ export default {
 
 .content {
   display: flex;
-  padding: 12px;
+  padding: var(--gutter);
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;

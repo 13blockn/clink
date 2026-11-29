@@ -9,7 +9,7 @@ const props = defineProps<{
 const { isAuthenticated } = useAuth0();
 </script>
 <template>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main">
     <ul class="nav-list">
       <li>
         <router-link v-if="isAuthenticated" :to="`/search/${$props.profileId}`"
@@ -31,39 +31,48 @@ const { isAuthenticated } = useAuth0();
 <style scoped>
 .navbar {
   display: flex;
-  height: var(--nav-height);
-  align-items: flex-start;
   flex-shrink: 0;
-  align-self: stretch;
-
-  border-top: 1px solid var(--color-border);
+  height: var(--nav-height);
+  border-top: var(--border-default);
   background: var(--color-bg);
 }
 
 .nav-list {
   display: flex;
-  align-items: center;
-  flex: 1 0 0;
-  align-self: stretch;
-  padding-inline-start: 0px;
+  flex: 1;
+  margin: 0;
+  padding: 0 var(--space-2);
+  list-style: none;
 }
 
 .nav-list li {
   display: flex;
-  padding: 0px var(--space-4);
-  justify-content: center;
-  align-items: center;
-  flex: 1 0 0;
-  align-self: stretch;
+  flex: 1;
 }
 
 .nav-list li a {
-  color: var(--color-text);
-
-  font: var(--text-body);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-2) var(--space-1);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font: 500 15px/20px var(--font-sans);
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .nav-list li a:hover {
-  text-decoration: underline;
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.nav-list li a.router-link-active {
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+  font-weight: 600;
 }
 </style>
