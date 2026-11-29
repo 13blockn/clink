@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: vue-frontend
-        image: gcr.io/gentle-epoch-420603/vue_frontend
+        image: gcr.io/gentle-epoch-420603/vue_frontend:latest
         ports:
         - containerPort: 80
         envFrom:

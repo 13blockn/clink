@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: node-backend
-        image: gcr.io/gentle-epoch-420603/node_backend
+        image: gcr.io/gentle-epoch-420603/node_backend:latest
         ports:
         - containerPort: 3000
         envFrom:
