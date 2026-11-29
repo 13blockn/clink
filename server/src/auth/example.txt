@@ -1,0 +1,21 @@
+
+// Example response upon creating a new account
+{
+  "sub": "auth0|000000000000000000000000",
+  "nickname": "jane.doe",
+  "name": "jane.doe@example.com",
+  "picture": "https://s.gravatar.com/avatar/00000000000000000000000000000000?s=480&r=pg&d=https%3A%2F%2Fcdn.auth0.com%2Favatars%2Fjd.png",
+  "updated_at": "2024-04-24T02:43:09.728Z"
+}
+
+// Example response for google auth login
+{
+  "sub": "google-oauth2|000000000000000000000",
+  "given_name": "Jane",
+  "family_name": "Doe",
+  "nickname": "jane.doe",
+  "name": "Jane Doe",
+  "picture": "https://lh3.googleusercontent.com/a/example-avatar=s96-c",
+  "locale": "en",
+  "updated_at": "2024-04-24T02:44:49.441Z"
+}
