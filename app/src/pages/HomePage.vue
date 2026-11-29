@@ -60,13 +60,13 @@ export default defineComponent({
 }
 
 .title {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-page-title);
 }
 
 .description {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-body);
 }

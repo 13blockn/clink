@@ -33,7 +33,7 @@ export default defineComponent({
   align-items: center;
   gap: var(--Space-1, 4px);
   border-radius: var(--Radius-4-max, 8px);
-  border: 1px solid var(--amber-10);
-  background: var(--amber-4);
+  background: var(--color-rating-bg);
+  color: var(--color-rating-text);
 }
 </style>

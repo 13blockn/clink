@@ -1,6 +1,7 @@
 import { Ref } from "vue";
 import { MenuItemWithRestaurantShared } from "clink/shared/types";
 import { useAxios } from "../axiosPlugin";
+import { pinColors } from "./theme";
 
 class RestaurantMapService {
   private markers: any[];
@@ -68,11 +69,7 @@ class RestaurantMapService {
               this.searchResults.value.push(results![0]);
               this.searchResultMenus.value.push(menuItem);
 
-              const pinElement = new PinElement({
-                background: "#34A853",
-                glyphColor: "#006400",
-                borderColor: "#006400",
-              });
+              const pinElement = new PinElement(pinColors());
 
               const marker = new AdvancedMarkerElement({
                 position: place.geometry!.location,

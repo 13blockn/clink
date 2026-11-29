@@ -56,7 +56,7 @@ export default {
   padding: 0px 4px;
 
   /* Hacks for custom input component */
-  border: 1px solid var(--Neutral-color-Neutral-Alpha-6, rgba(1, 1, 46, 0.13));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
 }
 
@@ -65,7 +65,7 @@ export default {
   border: none;
   outline: none;
   flex: auto;
-  color: var(--Neutral-color-Neutral-12, #1c2024);
+  color: var(--color-text);
 
   font: 400 16px/24px var(--font-sans);
 }

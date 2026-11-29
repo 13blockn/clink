@@ -19,12 +19,10 @@ export default {
 </script>
 
 <style scoped>
-@import "@radix-ui/colors/lime.css";
-
 .badge-container {
   display: flex;
   align-items: flex-start;
-  background-color: var(--lime-a3);
+  background-color: var(--color-primary-tint);
 }
 
 .badge {
@@ -34,7 +32,7 @@ export default {
   align-items: center;
   gap: 4px;
 
-  color: var(--lime-a11, rgba(55, 73, 0, 0.83));
+  color: var(--color-primary-hover);
 
   font: 500 12px/16px var(--font-sans);
 }

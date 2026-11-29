@@ -72,21 +72,17 @@ export default {
 </template>
 
 <style scoped>
-@import "@radix-ui/colors/grass.css";
-@import "@radix-ui/colors/gray.css";
-@import "@radix-ui/colors/amber.css";
-
 .item-container {
   width: 369px; /* Fill - This probably shouldn't be specified */
   padding: 12px;
   gap: 0px;
   border-radius: 8px;
-  border: 1px solid var(--gray-a6, #01012e22);
-  background: var(--Panel-default, #ffffffcc);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .item-container:hover {
-  background-color: var(--gray-a2);
+  background-color: var(--color-surface-hover);
 }
 
 .content {
@@ -101,7 +97,7 @@ export default {
 }
 
 .header-title {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
   display: flex;
   flex: auto;
   font: var(--text-card-title);
@@ -110,7 +106,7 @@ export default {
 .restaurant-name {
   display: flex;
   align-self: stretch;
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-caption);
 }
@@ -122,7 +118,7 @@ export default {
   /*align-self: stretch;*/
 
   overflow: hidden;
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
   text-overflow: ellipsis;
 
   font: var(--text-body);
@@ -132,7 +128,7 @@ export default {
   -webkit-box-orient: vertical;
   /*align-self: stretch;*/
 
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-body);
 }

@@ -43,21 +43,4 @@ onMounted(async () => {
   max-height: 750px;
   overflow-y: auto;
 }
-.settings-icon {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  cursor: pointer;
-}
-
-.dev-menu {
-  position: fixed;
-  top: 60px; /* Adjust as needed */
-  right: 20px;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
 </style>

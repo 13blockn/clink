@@ -246,12 +246,12 @@ export default defineComponent({
   justify-content: space-between;
   align-self: stretch;
 
-  border-bottom: 1px solid var(--Accent-color-Accent-11, #297c3b);
-  background: var(--Accent-color-Accent-9, #46a758);
+  border-bottom: 1px solid var(--color-primary-hover);
+  background: var(--color-primary);
 }
 
 .header-text {
-  color: var(--Tokens-Colors-contrast-white, #fff);
+  color: var(--color-on-primary);
   font: var(--text-page-title);
 }
 .profile-container {
@@ -262,7 +262,7 @@ export default defineComponent({
   gap: var(--Space-3, 12px);
   align-self: stretch;
 
-  border-bottom: 1px solid var(--Neutral-color-Neutral-6, #dddde3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .user-info {
@@ -293,7 +293,7 @@ export default defineComponent({
   flex-direction: column;
   justify-content: center;
 
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-card-title);
 }
@@ -313,7 +313,7 @@ export default defineComponent({
   -webkit-line-clamp: 1;
 
   overflow: hidden;
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
   text-overflow: ellipsis;
   font: var(--text-body);
 }
@@ -321,7 +321,7 @@ export default defineComponent({
 .divider {
   width: 1px;
   height: 20px;
-  background: var(--Neutral-color-Neutral-Alpha-8, rgba(0, 8, 47, 0.28));
+  background: var(--color-border);
 }
 .reviews-container {
   padding: 12px;

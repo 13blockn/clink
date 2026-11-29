@@ -117,7 +117,7 @@ export default {
 
 <style scoped>
 .dialog {
-  background-color: #46a758;
+  background-color: var(--color-primary);
 }
 
 .dialog-trigger {
@@ -130,7 +130,7 @@ export default {
   align-self: stretch; /* This doesn't work */
 
   border-radius: var(--Radius-4-max, 8px);
-  background: var(--Accent-color-Accent-9, #46a758);
+  background: var(--color-primary);
   color: white;
 }
 
@@ -143,7 +143,7 @@ export default {
 }
 
 .line-item:hover {
-  background-color: var(--gray-a2);
+  background-color: var(--color-surface-hover);
   cursor: pointer;
 }
 

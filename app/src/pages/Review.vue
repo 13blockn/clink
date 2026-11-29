@@ -113,7 +113,7 @@ export default {
 }
 
 .review-title {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-card-title);
 }
@@ -130,14 +130,14 @@ export default {
 textarea {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ccc;
+  border: var(--border-default);
   border-radius: 5px;
 }
 
 button {
   padding: 10px 20px;
-  background-color: #007bff;
-  color: #fff;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
   border: none;
   border-radius: 5px;
   cursor: pointer;

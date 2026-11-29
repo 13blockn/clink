@@ -10,6 +10,7 @@ import FilterSortDrawer from "../components/FilterSortDrawer.vue";
 import ClinkDialog from "../components/ClinkDialog.vue";
 import { useToast } from "@/components/ui/toast";
 import { useAuth0 } from "@auth0/auth0-vue";
+import { pinColors } from "../utils/theme";
 
 const map = shallowRef<google.maps.Map | null>(null); // Map isn't rerendering when I move away from the page.
 const selectedMenuItem = ref<MenuItemWithRestaurantShared | null>(null);
@@ -70,11 +71,7 @@ onMounted(async () => {
           userLocation.value.longitude,
         );
 
-        const pinElement = new PinElement({
-          background: "green",
-          glyphColor: "white",
-          borderColor: "#006400", // Dark green
-        });
+        const pinElement = new PinElement(pinColors());
 
         map.value?.setCenter(gCoords);
         new AdvancedMarkerElement({
@@ -179,7 +176,7 @@ const updateMarker = (placeResult: google.maps.places.PlaceResult) => {
 .map-container {
   position: relative; /* Ensure relative positioning for absolutely positioned children */
   width: 100%;
-  border-bottom: 1px solid var(--Neutral-color-Neutral-8, #b9bbc6);
+  border-bottom: 1px solid var(--color-border);
 }
 
 #map {

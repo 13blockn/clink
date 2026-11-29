@@ -84,7 +84,7 @@ onMounted(fetchRestaurantDetails);
   gap: var(--Space-3, 12px);
   align-self: stretch;
 
-  border-bottom: 1px solid var(--Neutral-color-Neutral-6, #dddde3);
+  border-bottom: 1px solid var(--color-border);
 }
 .restaurant-info {
   display: flex;
@@ -103,7 +103,7 @@ onMounted(fetchRestaurantDetails);
 }
 
 .restaurant-top-line-text {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-page-title);
 }
@@ -134,7 +134,7 @@ onMounted(fetchRestaurantDetails);
   align-self: stretch;
 
   border-radius: var(--Radius-4-max, 8px);
-  background: var(--Accent-color-Accent-9, #46a758);
+  background: var(--color-primary);
   color: white;
 }
 </style>

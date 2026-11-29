@@ -35,7 +35,7 @@ export default {
   align-self: stretch;
 
   border-radius: var(--Radius-4-max, 8px);
-  background: var(--Accent-color-Accent-9, #46a758);
+  background: var(--color-primary);
   color: white;
 }
 

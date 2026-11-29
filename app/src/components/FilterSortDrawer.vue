@@ -107,12 +107,12 @@ export default {
   align-items: center;
   align-self: stretch;
 
-  border-bottom: 1px solid var(--Neutral-color-Neutral-6, #dddde3);
-  background: var(--Panel-solid, #fff);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .header-text {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-card-title);
 }
@@ -143,7 +143,7 @@ export default {
 }
 
 .filter-category-header {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-card-title);
 }
@@ -157,7 +157,7 @@ export default {
   align-self: stretch;
 
   border-radius: 4px;
-  background: var(--Panel-solid, #fff);
+  background: var(--color-surface);
 }
 
 .load-more {
@@ -167,7 +167,7 @@ export default {
   align-items: flex-start;
   gap: 4px;
 
-  color: var(--Accent-color-Accent-Alpha-11, rgba(0, 37, 158, 0.8));
+  color: var(--color-primary);
 
   font: var(--text-body);
 }

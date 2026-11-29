@@ -57,8 +57,6 @@ export default {
 </script>
 
 <style scoped>
-@import "@radix-ui/colors/amber.css";
-
 .modal {
   display: flex;
   justify-content: center;
@@ -68,7 +66,7 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: hsl(var(--foreground) / 0.5);
   color: black; /* My computer/chrome's night mode messes up background color so the text becomes invisible */
 }
 .modal-content {
@@ -102,7 +100,7 @@ export default {
   align-items: flex-start;
   gap: var(--Space-3, 12px);
   align-self: stretch;
-  border-bottom: 1px solid var(--Neutral-color-Neutral-6, #dddde3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .header {
@@ -121,22 +119,13 @@ export default {
 }
 
 .header-title {
-  color: var(--Tokens-Colors-text, #1c2024);
+  color: var(--color-text);
   display: flex;
   flex: auto;
 
   font: var(--text-page-title);
 }
 
-.rating-chip {
-  display: flex;
-  padding: 2px var(--Space-2, 8px);
-  align-items: center;
-  gap: var(--Space-1, 4px);
-  border-radius: var(--Radius-4-max, 8px);
-  border: 1px solid var(--amber-10);
-  background: var(--amber-4);
-}
 
 .menu-items {
   display: flex;

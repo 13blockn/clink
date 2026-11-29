@@ -36,8 +36,8 @@ const { isAuthenticated } = useAuth0();
   flex-shrink: 0;
   align-self: stretch;
 
-  border-top: 1px solid var(--Neutral-color-Neutral-4, #ebebef);
-  background: rgba(255, 255, 255, 0);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
 }
 
 .nav-list {
@@ -58,7 +58,7 @@ const { isAuthenticated } = useAuth0();
 }
 
 .nav-list li a {
-  color: var(--Neutral-color-Neutral-12, #1c2024);
+  color: var(--color-text);
 
   font: var(--text-body);
 }
